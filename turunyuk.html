@@ -811,6 +811,17 @@
                   Simpan
                 </button>
               </div>
+              <div class="bg-white border border-[#E6EBE3] rounded-xl p-2.5 space-y-1.5">
+                <p class="text-[11px] font-bold text-[#36734E]">Hitung kalori otomatis (opsional)</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <select id="inline-habit-act" onchange="updateAutoCal('inline', true)" class="touch-target col-span-3 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]">
+                    <option value="">Pilih jenis olahraga</option>
+                  </select>
+                  <input type="number" id="inline-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('inline')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                </div>
+                <p id="inline-habit-calc-note" class="text-[11px] text-[#718174] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
+              </div>
+
               <label class="flex items-center gap-2 text-xs text-[#718174] cursor-pointer">
                 <input type="checkbox" id="inline-habit-recovery" class="w-4 h-4 rounded accent-[#36734E]" />
                 <span>Aktifkan pengingat jeda pemulihan otot jika dilakukan kemarin</span>
@@ -1182,21 +1193,30 @@
             <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
           </label>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
             <div>
-              <label for="notif-water-interval" class="block text-xs font-bold text-[#20392C] mb-1">Interval Minum (jam)</label>
-              <select id="notif-water-interval" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]">
-                <option value="1">Setiap 1 jam</option>
-                <option value="2">Setiap 2 jam</option>
-                <option value="3">Setiap 3 jam</option>
-                <option value="0">Nonaktif</option>
-              </select>
+              <p class="text-xs sm:text-sm font-bold text-[#20392C]">Notifikasi Progres Harian</p>
+              <p class="text-[11px] text-[#718174]">Satu notifikasi senyap di panel HP: sisa kalori, protein, air, dan kebiasaan. Diperbarui tiap kamu mencatat.</p>
+            </div>
+            <input type="checkbox" id="notif-progress" onchange="toggleProgressNotification()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="notif-water-interval" class="block text-xs font-bold text-[#20392C] mb-1">Pengingat Minum (menit)</label>
+              <input type="number" id="notif-water-interval" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 90" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <p class="text-[11px] text-[#718174] mt-1">Isi 0 untuk menonaktifkan.</p>
             </div>
             <div>
               <label for="notif-weight-hour" class="block text-xs font-bold text-[#20392C] mb-1">Jam Ingat Timbang</label>
-              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]" />
+              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
             </div>
-            <div class="flex items-end">
+            <div>
+              <label for="notif-progress-refresh" class="block text-xs font-bold text-[#20392C] mb-1">Segarkan Notif Progres (menit)</label>
+              <input type="number" id="notif-progress-refresh" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 15" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <p class="text-[11px] text-[#718174] mt-1">0 = hanya saat kamu mencatat.</p>
+            </div>
+            <div class="flex items-start sm:pt-[22px]">
               <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition">
                 Uji Notifikasi
               </button>
@@ -1268,6 +1288,17 @@
                     ✕
                   </button>
                 </div>
+              </div>
+
+              <div class="bg-white border border-[#E6EBE3] rounded-xl p-2.5 space-y-1.5">
+                <p class="text-[11px] font-bold text-[#36734E]">Hitung kalori otomatis (opsional)</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <select id="cfg-habit-act" onchange="updateAutoCal('cfg', true)" class="touch-target col-span-3 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]">
+                    <option value="">Pilih jenis olahraga</option>
+                  </select>
+                  <input type="number" id="cfg-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('cfg')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                </div>
+                <p id="cfg-habit-calc-note" class="text-[11px] text-[#718174] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
               </div>
 
               <label class="flex items-center gap-2 text-xs text-[#20392C] cursor-pointer select-none">
@@ -2246,6 +2277,71 @@
       document.getElementById('inline-add-habit-box').classList.toggle('hidden');
     }
 
+    // ---------- Hitung kalori olahraga otomatis ----------
+    // Kalori NETTO (di atas metabolisme istirahat, karena kalori dasar sudah dihitung di target harian).
+    // Lari/jalan: kkal ≈ faktor × berat(kg) × jarak(km). Lainnya: (MET − 1) × berat(kg) × jam.
+    const EXERCISE_TYPES = {
+      lari:     { label: 'Lari / jogging',        unit: 'km',    perKmKg: 1.0 },
+      jalan:    { label: 'Jalan kaki',            unit: 'km',    perKmKg: 0.5 },
+      sepeda:   { label: 'Bersepeda',             unit: 'menit', met: 6.0 },
+      kekuatan: { label: 'Latihan kekuatan / squat', unit: 'menit', met: 3.5 },
+      hiit:     { label: 'HIIT / senam kardio',   unit: 'menit', met: 8.0 },
+      renang:   { label: 'Renang',                unit: 'menit', met: 6.0 },
+      olahraga: { label: 'Badminton / futsal',    unit: 'menit', met: 7.0 },
+      yoga:     { label: 'Yoga / peregangan',     unit: 'menit', met: 2.5 }
+    };
+
+    function calcExerciseKcal(type, amount, weightKg) {
+      const t = EXERCISE_TYPES[type];
+      if (!t || !(amount > 0) || !(weightKg > 0)) return 0;
+      if (t.perKmKg) return Math.round(t.perKmKg * weightKg * amount);
+      return Math.round((t.met - 1) * weightKg * (amount / 60));
+    }
+
+    function initAutoCalSelects() {
+      ['inline', 'cfg'].forEach(p => {
+        const sel = document.getElementById(`${p}-habit-act`);
+        if (!sel || sel.options.length > 1) return;
+        Object.entries(EXERCISE_TYPES).forEach(([k, t]) => {
+          const o = document.createElement('option');
+          o.value = k;
+          o.textContent = `${t.label} (${t.unit})`;
+          sel.appendChild(o);
+        });
+      });
+    }
+
+    function updateAutoCal(p, typeChanged) {
+      const sel = document.getElementById(`${p}-habit-act`);
+      const amtEl = document.getElementById(`${p}-habit-amt`);
+      const note = document.getElementById(`${p}-habit-calc-note`);
+      const calEl = document.getElementById(`${p}-habit-cal`);
+      const t = EXERCISE_TYPES[sel.value];
+      if (!t) {
+        note.textContent = 'Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.';
+        amtEl.placeholder = 'Jumlah';
+        return;
+      }
+      amtEl.placeholder = t.unit === 'km' ? 'Jarak (km)' : 'Durasi (menit)';
+      const amount = parseFloat(amtEl.value);
+      if (!(amount > 0)) {
+        note.textContent = t.unit === 'km' ? 'Isi jarak dalam km.' : 'Isi durasi dalam menit.';
+        return;
+      }
+      const w = getCurrentWeight();
+      const kcal = calcExerciseKcal(sel.value, amount, w);
+      calEl.value = kcal;
+      note.textContent = `≈ ${kcal} kkal terbakar (berat ${Math.round(w * 10) / 10} kg). Yang masuk jatah makan: +${Math.round(kcal * 0.5)} kkal.`;
+    }
+
+    function resetAutoCal(p) {
+      const sel = document.getElementById(`${p}-habit-act`);
+      const amt = document.getElementById(`${p}-habit-amt`);
+      if (sel) sel.value = '';
+      if (amt) amt.value = '';
+      if (sel) updateAutoCal(p);
+    }
+
     function addInlineHabit() {
       const titleEl = document.getElementById('inline-habit-title');
       const calEl = document.getElementById('inline-habit-cal');
@@ -2271,6 +2367,7 @@
       titleEl.value = '';
       calEl.value = '';
       recEl.checked = false;
+      resetAutoCal('inline');
       document.getElementById('inline-add-habit-box').classList.add('hidden');
       renderAll();
       showToast(`Kebiasaan "${title}" ditambahkan.`, 'success');
@@ -2993,6 +3090,7 @@
       editingHabitId = id;
       document.getElementById('cfg-habit-title').value = h.title;
       document.getElementById('cfg-habit-cal').value = h.bonusCalories || 0;
+      resetAutoCal('cfg');
       document.getElementById('cfg-habit-recovery').checked = Boolean(h.recoveryWarning);
       document.getElementById('btn-save-habit-cfg').textContent = 'Update';
       document.getElementById('btn-cancel-edit-habit').classList.remove('hidden');
@@ -3002,6 +3100,7 @@
       editingHabitId = null;
       document.getElementById('cfg-habit-title').value = '';
       document.getElementById('cfg-habit-cal').value = '';
+      resetAutoCal('cfg');
       document.getElementById('cfg-habit-recovery').checked = false;
       document.getElementById('btn-save-habit-cfg').textContent = 'Simpan';
       document.getElementById('btn-cancel-edit-habit').classList.add('hidden');
@@ -3863,16 +3962,18 @@
     function getNotifPrefs() {
       try {
         const raw = localStorage.getItem(NOTIF_PREF_KEY);
-        if (!raw) return { enabled: false, waterIntervalHours: 2, weightReminderTime: '07:00', calorieAlert: true };
+        if (!raw) return { enabled: false, waterIntervalMinutes: 120, weightReminderTime: '07:00', calorieAlert: true, progressNotif: false, progressRefreshMinutes: 0 };
         const p = JSON.parse(raw);
         return {
           enabled: Boolean(p.enabled),
-          waterIntervalHours: p.waterIntervalHours != null ? Number(p.waterIntervalHours) : 2,
+          waterIntervalMinutes: p.waterIntervalMinutes != null ? Number(p.waterIntervalMinutes) : (p.waterIntervalHours != null ? Number(p.waterIntervalHours) * 60 : 120),
           weightReminderTime: p.weightReminderTime || '07:00',
-          calorieAlert: p.calorieAlert !== false
+          calorieAlert: p.calorieAlert !== false,
+          progressNotif: Boolean(p.progressNotif),
+          progressRefreshMinutes: p.progressRefreshMinutes != null ? Number(p.progressRefreshMinutes) : 0
         };
       } catch (e) {
-        return { enabled: false, waterIntervalHours: 2, weightReminderTime: '07:00', calorieAlert: true };
+        return { enabled: false, waterIntervalMinutes: 120, weightReminderTime: '07:00', calorieAlert: true, progressNotif: false, progressRefreshMinutes: 0 };
       }
     }
 
@@ -3954,7 +4055,14 @@
 
     function saveNotificationPrefs() {
       const prefs = getNotifPrefs();
-      prefs.waterIntervalHours = Number(document.getElementById('notif-water-interval').value);
+      const clampMin = (id, fallback) => {
+        const v = parseInt(document.getElementById(id).value, 10);
+        return isNaN(v) ? fallback : Math.min(720, Math.max(0, v));
+      };
+      prefs.waterIntervalMinutes = clampMin('notif-water-interval', 120);
+      prefs.progressRefreshMinutes = clampMin('notif-progress-refresh', 0);
+      document.getElementById('notif-water-interval').value = prefs.waterIntervalMinutes;
+      document.getElementById('notif-progress-refresh').value = prefs.progressRefreshMinutes;
       prefs.weightReminderTime = document.getElementById('notif-weight-hour').value || '07:00';
       setNotifPrefs(prefs);
       showToast('Preferensi waktu pengingat disimpan.', 'info');
@@ -4040,12 +4148,111 @@
       const prefs = getNotifPrefs();
       if (!card.contains(document.activeElement)) {
         document.getElementById('notif-enabled').checked = prefs.enabled;
-        document.getElementById('notif-water-interval').value = String(prefs.waterIntervalHours);
+        document.getElementById('notif-progress').checked = prefs.progressNotif && ('Notification' in window) && Notification.permission === 'granted';
+        document.getElementById('notif-water-interval').value = String(prefs.waterIntervalMinutes);
+        document.getElementById('notif-progress-refresh').value = String(prefs.progressRefreshMinutes);
         document.getElementById('notif-weight-hour').value = prefs.weightReminderTime;
       }
     }
 
+    // ---------- Notifikasi progres harian (satu notifikasi, diperbarui di tempat) ----------
+    const PROGRESS_NOTIF_TAG = 'turunyuk-progress';
+    let _progressNotifSig = '';
+    let _progressNotifTimer = null;
+    let _progressLastPost = 0;
+
+    function buildProgressNotifContent() {
+      const iso = formatDateISO(new Date());
+      const log = getDayLog(iso);
+      const nut = getDayNutritionSummary(iso);
+      const hab = getDayHabitSummary(iso);
+      const rem = Math.round(nut.remainingCalories);
+      const title = rem >= 0
+        ? `Sisa ${rem.toLocaleString('id-ID')} kkal hari ini`
+        : `Lewat ${Math.abs(rem).toLocaleString('id-ID')} kkal dari batas`;
+      const fmtL = ml => (ml / 1000).toFixed(1).replace('.', ',');
+      const line1 = `Protein ${Math.round(nut.usedProtein)}/${Math.round(nut.targetProt)} g · Air ${fmtL(log.waterMl)}/${fmtL(waterTarget())} L`;
+      const weightTxt = log.weight != null ? `Berat ${String(Number(log.weight)).replace('.', ',')} kg` : 'Berat belum dicatat';
+      const line2 = `Kebiasaan ${hab.completedCount}/${hab.totalCount} · ${weightTxt}`;
+      return { title, body: `${line1}\n${line2}`, sig: `${iso}|${title}|${line1}|${line2}` };
+    }
+
+    async function closeProgressNotification() {
+      _progressNotifSig = '';
+      try {
+        if (!navigator.serviceWorker) return;
+        const reg = await navigator.serviceWorker.ready;
+        const list = await reg.getNotifications({ tag: PROGRESS_NOTIF_TAG });
+        list.forEach(n => n.close());
+      } catch (e) {}
+    }
+
+    function updateProgressNotification(force) {
+      clearTimeout(_progressNotifTimer);
+      _progressNotifTimer = setTimeout(async () => {
+        const prefs = getNotifPrefs();
+        const granted = ('Notification' in window) && Notification.permission === 'granted';
+        if (!prefs.progressNotif || !granted) {
+          if (_progressNotifSig) closeProgressNotification();
+          return;
+        }
+        const c = buildProgressNotifContent();
+        if (!force && c.sig === _progressNotifSig) return;
+        _progressNotifSig = c.sig;
+        _progressLastPost = Date.now();
+        const opts = {
+          body: c.body,
+          tag: PROGRESS_NOTIF_TAG,
+          renotify: false,
+          silent: true,
+          requireInteraction: true,
+          icon: 'icons/icon-192.png',
+          badge: 'icons/favicon.png',
+          data: { url: './' }
+        };
+        try {
+          if (navigator.serviceWorker) {
+            const reg = await navigator.serviceWorker.ready;
+            if (reg && typeof reg.showNotification === 'function') {
+              await reg.showNotification(c.title, opts);
+              return;
+            }
+          }
+          new Notification(c.title, opts);
+        } catch (e) {}
+      }, 600);
+    }
+
+    async function toggleProgressNotification() {
+      const cb = document.getElementById('notif-progress');
+      const prefs = getNotifPrefs();
+      if (cb.checked) {
+        const granted = await requestNotifPermissionIfNeeded();
+        if (!granted) {
+          cb.checked = false;
+          prefs.progressNotif = false;
+          setNotifPrefs(prefs);
+          showToast('Izin notifikasi belum diberikan. Aktifkan di pengaturan browser/HP.', 'error');
+          renderNotificationCard();
+          return;
+        }
+        prefs.progressNotif = true;
+        setNotifPrefs(prefs);
+        showToast('Notifikasi progres harian aktif.', 'success');
+        updateProgressNotification(true);
+      } else {
+        prefs.progressNotif = false;
+        setNotifPrefs(prefs);
+        closeProgressNotification();
+        showToast('Notifikasi progres dimatikan.', 'info');
+      }
+    }
+
     function runScheduledNotificationTick() {
+      const pp = getNotifPrefs();
+      const refreshDue = pp.progressNotif && pp.progressRefreshMinutes > 0 &&
+        (Date.now() - _progressLastPost) >= pp.progressRefreshMinutes * 60000;
+      updateProgressNotification(refreshDue);
       const prefs = getNotifPrefs();
       if (!prefs.enabled) return;
       const now = new Date();
@@ -4054,8 +4261,8 @@
 
       // 1. Pengingat air minum berkala (07:00 - 21:00)
       const hr = now.getHours();
-      if (prefs.waterIntervalHours > 0 && hr >= 7 && hr <= 21 && todayLog.waterMl < waterTarget()) {
-        const gapMs = prefs.waterIntervalHours * 3600 * 1000;
+      if (prefs.waterIntervalMinutes > 0 && hr >= 7 && hr <= 21 && todayLog.waterMl < waterTarget()) {
+        const gapMs = prefs.waterIntervalMinutes * 60 * 1000;
         const wKey = `water_${todayIso}`;
         if (!wasNotifSentRecently(wKey, gapMs)) {
           markNotifSent(wKey);
@@ -4114,6 +4321,7 @@
       renderBodyCard();
       renderSleepWater();
       renderNotificationCard();
+      updateProgressNotification();
 
       if (!document.getElementById('tab-progres').classList.contains('hidden')) {
         renderProgressTab();
@@ -4139,6 +4347,7 @@
     });
   
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.error)); }
+      initAutoCalSelects();
   </script>
 </body>
 </html>
