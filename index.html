@@ -184,6 +184,15 @@
     details[open] .accordion-chevron {
       transform: rotate(180deg);
     }
+  
+    /* Toast & Banner Notifikasi Tambahan */
+    .notif-banner {
+      background-color: #EDF4EA;
+      border: 1px solid #C6DF8A;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
   </style>
 </head>
 <body class="bg-[#F5F7F1] text-[#20392C] min-h-screen pb-28 md:pb-12 selection:bg-[#C6DF8A] selection:text-[#20392C]">
@@ -551,6 +560,52 @@
               <p id="home-rec-activity" class="text-sm sm:text-base font-extrabold text-[#20392C] mt-1">0 kkal</p>
             </div>
           </div>
+        </div>
+
+        <!-- 7B. PENGATURAN NOTIFIKASI & PENGINGAT -->
+        <div id="notif-settings-card" class="card-main space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Notifikasi & Pengingat</h2>
+              <p class="text-xs text-[#718174] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori saat aplikasi terbuka.</p>
+            </div>
+            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Izin Belum Dicek</span>
+          </div>
+
+          <div id="notif-inapp-alerts" class="space-y-2"></div>
+
+          <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-[#20392C]">Aktifkan Pengingat Otomatis</p>
+              <p class="text-[11px] text-[#718174]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
+            </div>
+            <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="notif-water-interval" class="block text-xs font-bold text-[#20392C] mb-1">Interval Minum (jam)</label>
+              <select id="notif-water-interval" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]">
+                <option value="1">Setiap 1 jam</option>
+                <option value="2">Setiap 2 jam</option>
+                <option value="3">Setiap 3 jam</option>
+                <option value="0">Nonaktif</option>
+              </select>
+            </div>
+            <div>
+              <label for="notif-weight-hour" class="block text-xs font-bold text-[#20392C] mb-1">Jam Ingat Timbang</label>
+              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition">
+                Uji Notifikasi
+              </button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-[#718174] leading-relaxed">
+            Catatan: Notifikasi browser/HP bekerja paling baik saat halaman atau PWA terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
+          </p>
         </div>
 
       </section>
@@ -3640,6 +3695,285 @@
       }
     }
 
+    
+    /* ===== Fitur Notifikasi Browser & Alert In-App ===== */
+    const NOTIF_PREF_KEY = 'turunyuk_notif_prefs_v1';
+    const NOTIF_SENT_KEY = 'turunyuk_notif_sent_v1';
+
+    function getNotifPrefs() {
+      try {
+        const raw = localStorage.getItem(NOTIF_PREF_KEY);
+        if (!raw) return { enabled: false, waterIntervalHours: 2, weightReminderTime: '07:00', calorieAlert: true };
+        const p = JSON.parse(raw);
+        return {
+          enabled: Boolean(p.enabled),
+          waterIntervalHours: p.waterIntervalHours != null ? Number(p.waterIntervalHours) : 2,
+          weightReminderTime: p.weightReminderTime || '07:00',
+          calorieAlert: p.calorieAlert !== false
+        };
+      } catch (e) {
+        return { enabled: false, waterIntervalHours: 2, weightReminderTime: '07:00', calorieAlert: true };
+      }
+    }
+
+    function setNotifPrefs(prefs) {
+      try {
+        localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(prefs));
+      } catch (e) {}
+    }
+
+    function getSentLog() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTIF_SENT_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markNotifSent(key) {
+      const log = getSentLog();
+      log[key] = Date.now();
+      localStorage.setItem(NOTIF_SENT_KEY, JSON.stringify(log));
+    }
+
+    function wasNotifSentRecently(key, minGapMs) {
+      const log = getSentLog();
+      const last = log[key] || 0;
+      return (Date.now() - last) < minGapMs;
+    }
+
+    function updateNotifBadge() {
+      const badge = document.getElementById('notif-permission-badge');
+      if (!badge) return;
+      if (!('Notification' in window)) {
+        badge.textContent = 'Browser Tidak Mendukung';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        badge.textContent = 'Izin Aktif';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]';
+      } else if (Notification.permission === 'denied') {
+        badge.textContent = 'Diblokir Browser';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#C76B65]/15 text-[#C76B65]';
+      } else {
+        badge.textContent = 'Belum Diizinkan';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#D69A50]/20 text-[#20392C]';
+      }
+    }
+
+    async function requestNotifPermissionIfNeeded() {
+      if (!('Notification' in window)) return false;
+      if (Notification.permission === 'granted') return true;
+      if (Notification.permission === 'denied') return false;
+      const res = await Notification.requestPermission();
+      updateNotifBadge();
+      return res === 'granted';
+    }
+
+    async function toggleNotificationsEnabled() {
+      const cb = document.getElementById('notif-enabled');
+      const prefs = getNotifPrefs();
+      if (cb.checked) {
+        const granted = await requestNotifPermissionIfNeeded();
+        prefs.enabled = true;
+        setNotifPrefs(prefs);
+        if (!granted) {
+          showToast('Pengingat di dalam aplikasi aktif. Untuk notifikasi sistem, izinkan notifikasi di browser.', 'info');
+        } else {
+          showToast('Notifikasi pengingat diaktifkan!', 'success');
+          dispatchSystemNotification('Turun Yuk', 'Notifikasi pengingat harian sudah aktif.');
+        }
+      } else {
+        prefs.enabled = false;
+        setNotifPrefs(prefs);
+        showToast('Pengingat otomatis dijeda.', 'info');
+      }
+      renderNotificationCard();
+    }
+
+    function saveNotificationPrefs() {
+      const prefs = getNotifPrefs();
+      prefs.waterIntervalHours = Number(document.getElementById('notif-water-interval').value);
+      prefs.weightReminderTime = document.getElementById('notif-weight-hour').value || '07:00';
+      setNotifPrefs(prefs);
+      showToast('Preferensi waktu pengingat disimpan.', 'info');
+    }
+
+    function dispatchSystemNotification(title, body, tag = 'turunyuk-reminder') {
+      const prefs = getNotifPrefs();
+      if (!prefs.enabled) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(reg => {
+            if (reg && typeof reg.showNotification === 'function') {
+              reg.showNotification(title, {
+                body,
+                tag,
+                renotify: true,
+                icon: 'icons/icon-192.png',
+                badge: 'icons/favicon.png'
+              });
+            } else {
+              new Notification(title, { body, tag });
+            }
+          }).catch(() => {
+            new Notification(title, { body, tag });
+          });
+        } else {
+          new Notification(title, { body, tag });
+        }
+      } catch (e) {}
+    }
+
+    async function sendTestNotification() {
+      const granted = await requestNotifPermissionIfNeeded();
+      showToast('Uji notifikasi: pengingat Turun Yuk berjalan normal!', 'success');
+      if (granted) {
+        const prefs = getNotifPrefs();
+        if (!prefs.enabled) {
+          prefs.enabled = true;
+          setNotifPrefs(prefs);
+          document.getElementById('notif-enabled').checked = true;
+        }
+        dispatchSystemNotification('Turun Yuk — Uji Notifikasi', 'Jika pesan ini muncul, notifikasi perangkatmu sudah siap.', 'turunyuk-test');
+      } else {
+        showToast('Notifikasi sistem belum diizinkan browser, tetapi toast/banner di aplikasi tetap muncul.', 'info');
+      }
+      renderNotificationCard();
+    }
+
+    function getActiveInAppAlerts() {
+      const todayIso = formatDateISO(new Date());
+      const todayLog = getDayLog(todayIso);
+      const nut = getDayNutritionSummary(todayIso);
+      const targetWater = waterTarget();
+      const alerts = [];
+
+      if (nut.remainingCalories < 0) {
+        alerts.push({
+          title: 'Kalori Hari Ini Melebihi Batas',
+          desc: `Asupan sudah ${nut.usedCalories} kkal (lebih ${Math.abs(nut.remainingCalories)} kkal dari batas ${nut.allowedCalories} kkal).`,
+          actionLabel: 'Cek Makan',
+          action: () => openQuickLogSection('sec-catat-makanan')
+        });
+      }
+
+      const nowHr = new Date().getHours();
+      if (nowHr >= 10 && todayLog.waterMl < Math.round(targetWater * 0.5)) {
+        alerts.push({
+          title: 'Hidrasi Masih Rendah',
+          desc: `Baru tercatat ${todayLog.waterMl} ml dari target ${targetWater} ml. Tambah 1 gelas air sekarang?`,
+          actionLabel: '+1 Gelas',
+          action: () => { addWater(250); showToast('+1 gelas air (250 ml) dicatat!', 'success'); }
+        });
+      }
+
+      if (nowHr >= 6 && nowHr <= 12 && todayLog.weight === null) {
+        alerts.push({
+          title: 'Belum Catat Berat Pagi',
+          desc: 'Timbang setelah ke toilet sebelum sarapan agar tren rata-rata 7 hari tetap akurat.',
+          actionLabel: 'Catat BB',
+          action: () => openQuickLogSection('sec-catat-berat')
+        });
+      }
+
+      return alerts;
+    }
+
+    function renderNotificationCard() {
+      const card = document.getElementById('notif-settings-card');
+      if (!card) return;
+      updateNotifBadge();
+      const prefs = getNotifPrefs();
+      if (!card.contains(document.activeElement)) {
+        document.getElementById('notif-enabled').checked = prefs.enabled;
+        document.getElementById('notif-water-interval').value = String(prefs.waterIntervalHours);
+        document.getElementById('notif-weight-hour').value = prefs.weightReminderTime;
+      }
+
+      const alertsEl = document.getElementById('notif-inapp-alerts');
+      const alerts = getActiveInAppAlerts();
+      if (!alerts.length) {
+        alertsEl.innerHTML = '';
+        return;
+      }
+      alertsEl.innerHTML = alerts.map((a, idx) => `
+        <div class="notif-banner flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-[#28563A]">${escapeHTML(a.title)}</p>
+            <p class="text-xs text-[#20392C]/85 mt-0.5 leading-snug">${escapeHTML(a.desc)}</p>
+          </div>
+          <button type="button" onclick="triggerInAppAlertAction(${idx})" class="touch-target px-3 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white text-xs font-bold shrink-0 transition">
+            ${escapeHTML(a.actionLabel)}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function triggerInAppAlertAction(idx) {
+      const alerts = getActiveInAppAlerts();
+      if (alerts[idx] && typeof alerts[idx].action === 'function') {
+        alerts[idx].action();
+      }
+    }
+
+    function runScheduledNotificationTick() {
+      const prefs = getNotifPrefs();
+      if (!prefs.enabled) return;
+      const now = new Date();
+      const todayIso = formatDateISO(now);
+      const todayLog = getDayLog(todayIso);
+
+      // 1. Pengingat air minum berkala (07:00 - 21:00)
+      const hr = now.getHours();
+      if (prefs.waterIntervalHours > 0 && hr >= 7 && hr <= 21 && todayLog.waterMl < waterTarget()) {
+        const gapMs = prefs.waterIntervalHours * 3600 * 1000;
+        const wKey = `water_${todayIso}`;
+        if (!wasNotifSentRecently(wKey, gapMs)) {
+          markNotifSent(wKey);
+          dispatchSystemNotification(
+            'Waktunya Minum Air',
+            `Baru ${todayLog.waterMl} ml / ${waterTarget()} ml hari ini. Yuk minum 1 gelas air!`,
+            'turunyuk-water'
+          );
+        }
+      }
+
+      // 2. Pengingat berat badan pagi sesuai jam pilihan
+      const [remH, remM] = (prefs.weightReminderTime || '07:00').split(':').map(Number);
+      if (todayLog.weight === null && !isNaN(remH) && !isNaN(remM)) {
+        const nowMins = hr * 60 + now.getMinutes();
+        const remMins = remH * 60 + remM;
+        if (nowMins >= remMins && nowMins <= remMins + 60) {
+          const bbKey = `weight_${todayIso}`;
+          if (!wasNotifSentRecently(bbKey, 20 * 3600 * 1000)) {
+            markNotifSent(bbKey);
+            dispatchSystemNotification(
+              'Pengingat Timbang Berat Badan',
+              'Jangan lupa catat berat badan pagimu di aplikasi Turun Yuk.',
+              'turunyuk-weight'
+            );
+          }
+        }
+      }
+
+      // 3. Pengingat batas kalori terlampaui
+      const nut = getDayNutritionSummary(todayIso);
+      if (prefs.calorieAlert && nut.remainingCalories < 0) {
+        const calKey = `cal_${todayIso}`;
+        if (!wasNotifSentRecently(calKey, 6 * 3600 * 1000)) {
+          markNotifSent(calKey);
+          dispatchSystemNotification(
+            'Batas Kalori Harian Terlewati',
+            `Sudah ${nut.usedCalories} kkal (lebih ${Math.abs(nut.remainingCalories)} kkal dari batas ${nut.allowedCalories} kkal).`,
+            'turunyuk-calorie'
+          );
+        }
+      }
+    }
+
     function renderAll() {
       syncAutoTargets();
       renderHomeTab();
@@ -3652,6 +3986,7 @@
       renderDeficitCard(false);
       renderBodyCard();
       renderSleepWater();
+      renderNotificationCard();
 
       if (!document.getElementById('tab-progres').classList.contains('hidden')) {
         renderProgressTab();
@@ -3668,6 +4003,8 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      runScheduledNotificationTick();
+      setInterval(runScheduledNotificationTick, 60000);
       renderAll();
       if (!studioState.onboardingCompleted) {
         openOnboardingModal();
