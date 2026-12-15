@@ -440,6 +440,10 @@
               <div id="home-cal-bonus-pill" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#28563A] text-[11px] font-bold">
                 <span>+0 kkal bonus aktivitas</span>
               </div>
+              <div id="home-last-meal-row" class="mt-2 pt-2 border-t border-[#E6EBE3] flex flex-wrap items-center gap-2 text-xs text-[#718174]">
+                <span id="home-last-meal-text">Makan terakhir: belum tercatat</span>
+                <button type="button" onclick="adjustLastMealTime()" class="text-[11px] font-bold text-[#36734E] hover:underline shrink-0">Ubah jam</button>
+              </div>
             </div>
             <button type="button" onclick="openQuickLogSection('sec-catat-makanan')" class="touch-target px-4 py-2.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs sm:text-sm transition shrink-0">
               Catat Makanan
@@ -1234,7 +1238,7 @@
           <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
             <div>
               <p class="text-xs sm:text-sm font-bold text-[#20392C]">Notifikasi Progres Harian</p>
-              <p class="text-[11px] text-[#718174]">Satu notifikasi senyap di panel HP: sisa kalori, protein, air, dan kebiasaan. Diperbarui tiap kamu mencatat.</p>
+              <p class="text-[11px] text-[#718174]">Satu notifikasi senyap di panel HP: sisa jatah kalori, timer makan terakhir, dan berat. Diperbarui tiap kamu mencatat.</p>
             </div>
             <input type="checkbox" id="notif-progress" onchange="toggleProgressNotification()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
           </label>
@@ -1472,6 +1476,7 @@
     function createInitialState() {
       return {
         onboardingCompleted: false,
+        lastMealAt: null,
         goals: { ...RECOMMENDED_GOALS },
         foodPresets: DEFAULT_FOOD_PRESETS.map(item => ({ ...item })),
         habits: DEFAULT_HABITS.map(item => ({ ...item })),
@@ -1508,6 +1513,7 @@
 
         return {
           onboardingCompleted: Boolean(parsed.onboardingCompleted),
+          lastMealAt: typeof parsed.lastMealAt === 'string' ? parsed.lastMealAt : null,
           goals: mergedGoals,
           foodPresets,
           habits,
@@ -2093,6 +2099,81 @@
       if (actBonusSub) {
         actBonusSub.textContent = nut.bonusCal > 0 ? `+${nut.bonusCal} kuota makan` : 'Belum ada olahraga';
       }
+
+      renderHomeLastMealTimer();
+    }
+
+    function recordLastMealNow(customDate = new Date()) {
+      const dt = customDate instanceof Date ? customDate : new Date(customDate);
+      if (isNaN(dt.getTime())) return;
+      studioState.lastMealAt = dt.toISOString();
+      saveStudioState();
+    }
+
+    function formatElapsedSince(isoString) {
+      if (!isoString) return null;
+      const past = new Date(isoString).getTime();
+      if (isNaN(past)) return null;
+
+      const diffMins = Math.max(0, Math.floor((Date.now() - past) / 60000));
+      const hours = Math.floor(diffMins / 60);
+      const mins = diffMins % 60;
+
+      if (hours === 0 && mins === 0) return 'baru saja';
+      if (hours === 0) return `${mins} menit lalu`;
+      if (mins === 0) return `${hours} jam lalu`;
+      return `${hours} jam ${mins} menit lalu`;
+    }
+
+    function formatClockHM(isoString) {
+      const dt = new Date(isoString);
+      if (isNaN(dt.getTime())) return '';
+      return dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.');
+    }
+
+    function renderHomeLastMealTimer() {
+      const el = document.getElementById('home-last-meal-text');
+      if (!el) return;
+
+      const lastMealAt = studioState.lastMealAt;
+      if (!lastMealAt) {
+        el.textContent = 'Makan terakhir: belum tercatat';
+        return;
+      }
+
+      const clock = formatClockHM(lastMealAt);
+      const elapsed = formatElapsedSince(lastMealAt);
+      el.innerHTML = `Makan terakhir <strong class="text-[#20392C]">${clock}</strong> • <strong class="text-[#36734E]">${elapsed}</strong> belum makan`;
+    }
+
+    function adjustLastMealTime() {
+      const currentHM = studioState.lastMealAt ? formatClockHM(studioState.lastMealAt).replace('.', ':') : '';
+      const input = prompt('Masukkan jam makan terakhir (format JJ:MM, misal 19:15):', currentHM);
+      if (!input) return;
+
+      const match = input.trim().match(/^(\d{1,2})[:.](\d{2})$/);
+      if (!match) {
+        showToast('Format jam harus JJ:MM (contoh: 19:15).', 'error');
+        return;
+      }
+
+      const hh = Number(match[1]);
+      const mm = Number(match[2]);
+      if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+        showToast('Jam tidak valid.', 'error');
+        return;
+      }
+
+      const chosen = new Date();
+      chosen.setHours(hh, mm, 0, 0);
+      if (chosen.getTime() > Date.now()) {
+        chosen.setDate(chosen.getDate() - 1);
+      }
+
+      recordLastMealNow(chosen);
+      renderHomeLastMealTimer();
+      updateProgressNotification(true);
+      showToast(`Jam makan terakhir diatur ke ${String(hh).padStart(2, '0')}.${String(mm).padStart(2, '0')}.`, 'success');
     }
 
     /**
@@ -2269,6 +2350,7 @@
         protein: Number(preset.protein) || 0,
         qty: 1
       });
+      recordLastMealNow();
       saveStudioState();
       renderAll();
       showToast(`+ ${preset.name} (${preset.calories} kkal)`, 'success');
@@ -2294,6 +2376,7 @@
 
       const log = ensureDayLog(activeDate);
       log.foods.push({ name, calories, protein: Math.max(0, protein), qty: 1 });
+      recordLastMealNow();
       saveStudioState();
 
       nameEl.value = '';
@@ -2777,6 +2860,7 @@
 
       const log = ensureDayLog(activeDate);
       log.foods.push({ name: `${name} (Scan AI)`, calories, protein, qty: aiQty });
+      recordLastMealNow();
       saveStudioState();
       renderAll();
       closeAiPreviewCard();
@@ -3424,6 +3508,7 @@
 
           studioState = {
             onboardingCompleted: true,
+            lastMealAt: typeof incoming.lastMealAt === 'string' ? incoming.lastMealAt : null,
             goals: { ...RECOMMENDED_GOALS, ...incoming.goals },
             foodPresets: Array.isArray(incoming.foodPresets) && incoming.foodPresets.length > 0
               ? incoming.foodPresets
@@ -3742,11 +3827,16 @@
       (ex.habitIds || []).forEach(id => {
         if (!log.completedHabits.includes(id)) log.completedHabits.push(id);
       });
+      let addedFood = false;
       diaryItems.forEach(it => {
         const c = Math.round(it.calories * it.qty), pr = Math.round(it.protein * it.qty);
         if (it.kind === 'activity') log.activities.push({ name: it.name, kcal: c, source: 'Catatan Bebas AI' });
-        else log.foods.push({ name: it.name, calories: c, protein: pr, qty: it.qty });
+        else {
+          log.foods.push({ name: it.name, calories: c, protein: pr, qty: it.qty });
+          addedFood = true;
+        }
       });
+      if (addedFood) recordLastMealNow();
       syncSW(log);
       diaryItems = [];
       diaryExtra = {};
@@ -4377,16 +4467,24 @@
       const iso = formatDateISO(new Date());
       const log = getDayLog(iso);
       const nut = getDayNutritionSummary(iso);
-      const hab = getDayHabitSummary(iso);
       const rem = Math.round(nut.remainingCalories);
       const title = rem >= 0
-        ? `Sisa ${rem.toLocaleString('id-ID')} kkal hari ini`
-        : `Lewat ${Math.abs(rem).toLocaleString('id-ID')} kkal dari batas`;
-      const fmtL = ml => (ml / 1000).toFixed(1).replace('.', ',');
-      const line1 = `Protein ${Math.round(nut.usedProtein)}/${Math.round(nut.targetProt)} g · Air ${fmtL(log.waterMl)}/${fmtL(waterTarget())} L`;
-      const weightTxt = log.weight != null ? `Berat ${String(Number(log.weight)).replace('.', ',')} kg` : 'Berat belum dicatat';
-      const line2 = `Kebiasaan ${hab.completedCount}/${hab.totalCount} · ${weightTxt}`;
-      return { title, body: `${line1}\n${line2}`, sig: `${iso}|${title}|${line1}|${line2}` };
+        ? `Sisa jatah kalori: ${rem.toLocaleString('id-ID')} kkal`
+        : `Lewat batas kalori: +${Math.abs(rem).toLocaleString('id-ID')} kkal`;
+
+      let mealTxt = 'Makan terakhir: belum tercatat';
+      if (studioState.lastMealAt) {
+        const clock = formatClockHM(studioState.lastMealAt);
+        const elapsed = formatElapsedSince(studioState.lastMealAt);
+        mealTxt = `Makan terakhir: ${clock} (${elapsed})`;
+      }
+
+      const weightTxt = log.weight != null
+        ? `Berat: ${String(Number(log.weight)).replace('.', ',')} kg`
+        : 'Berat: belum dicatat';
+
+      const body = `${mealTxt}\n${weightTxt}`;
+      return { title, body, sig: `${iso}|${title}|${mealTxt}|${weightTxt}` };
     }
 
     async function closeProgressNotification() {
@@ -4550,7 +4648,10 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       runScheduledNotificationTick();
-      setInterval(runScheduledNotificationTick, 60000);
+      setInterval(() => {
+        renderHomeLastMealTimer();
+        runScheduledNotificationTick();
+      }, 60000);
       renderAll();
       if (!studioState.onboardingCompleted) {
         openOnboardingModal();
