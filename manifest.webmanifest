@@ -1,0 +1,18 @@
+{
+  "id": "./turunyuk.html",
+  "name": "Turun Yuk!",
+  "short_name": "Turun Yuk",
+  "description": "Pelacak berat badan, kalori, dan kebiasaan sehat harian.",
+  "lang": "id",
+  "start_url": "./turunyuk.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7F1",
+  "theme_color": "#F5F7F1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
