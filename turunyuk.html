@@ -867,6 +867,7 @@
             <p class="font-bold text-[#20392C]">Menganalisis foto makanan...</p>
             <p class="text-[#718174] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
           </div>
+          <button type="button" onclick="cancelAiScan()" class="touch-target ml-auto shrink-0 px-3 py-1.5 rounded-lg bg-[#F5F7F1] border border-[#E6EBE3] text-xs font-bold text-[#20392C] hover:bg-[#E5EFE2] transition">Batal</button>
         </div>
 
         <!-- Hasil Scan AI (Dapat Diedit) -->
@@ -2483,13 +2484,14 @@
       });
     }
 
-    async function postGeminiWithRetry(url, payload, retries = 3) {
+    async function postGeminiWithRetry(url, payload, retries = 1, signal) {
       let waitMs = 1000;
       for (let i = 0; i <= retries; i++) {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal
         });
         if (res.ok) return res.json();
 
@@ -2508,6 +2510,18 @@
     /* ===== Kamera tab Scan: viewfinder, Shutter, galeri ===== */
     let scanStream = null;
     let scanCamStarting = false;
+    let scanAbortCtrl = null;
+    let scanCancelled = false;
+    let scanTimedOut = false;
+
+    function cancelAiScan() {
+      scanCancelled = true;
+      if (scanAbortCtrl) scanAbortCtrl.abort();
+      document.getElementById('ai-scan-loading').classList.add('hidden');
+      setScanPanelVisible(true);
+      if (isScanTabActive()) startScanCamera();
+      showToast('Scan dibatalkan.', 'info');
+    }
 
     function isScanTabActive() {
       const sec = document.getElementById('tab-scan');
@@ -2624,13 +2638,15 @@
       setScanPanelVisible(false);
       stopScanCamera();
       let scanOk = false;
+      scanCancelled = false;
+      scanTimedOut = false;
 
       try {
         const compressed = await compressPhotoFile(file, 800, 0.8);
         document.getElementById('ai-preview-img').src = compressed.dataUrl;
 
         const apiKey = getSavedGeminiKey();
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const buildEndpoint = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
         const payload = {
           contents: [
@@ -2677,7 +2693,37 @@
           }
         };
 
-        const data = await postGeminiWithRetry(endpoint, payload);
+        const models = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
+        let data = null;
+        let lastErr = null;
+        for (const model of models) {
+          if (scanCancelled) break;
+          scanAbortCtrl = new AbortController();
+          const timer = setTimeout(() => {
+            scanTimedOut = true;
+            scanAbortCtrl.abort();
+          }, 20000);
+          try {
+            data = await postGeminiWithRetry(buildEndpoint(model), payload, 1, scanAbortCtrl.signal);
+            lastErr = null;
+            break;
+          } catch (e) {
+            lastErr = e;
+            if (scanCancelled) break;
+            const authIssue = /API key|401|403|PERMISSION_DENIED/i.test(e.message || '');
+            if (authIssue) break;
+            // timeout / layanan sibuk: coba model cadangan
+            scanTimedOut = false;
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+        if (scanCancelled) return;
+        if (!data) {
+          const e = lastErr || new Error('Layanan AI tidak merespons.');
+          if (e.name === 'AbortError') throw new Error('Layanan AI terlalu lama merespons. Periksa sinyal lalu coba lagi.');
+          throw e;
+        }
         const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!rawJson) throw new Error('Respon AI kosong.');
 
@@ -2707,6 +2753,7 @@
         scanOk = true;
         showToast('Analisis foto selesai! Silakan periksa sebelum disimpan.', 'success');
       } catch (err) {
+        if (scanCancelled) return;
         console.error('AI Scan Error:', err);
         const authIssue = /API key|401|403|PERMISSION_DENIED/i.test(err.message || '');
         if (authIssue) {
