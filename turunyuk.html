@@ -371,7 +371,7 @@
         <header class="flex items-center justify-between gap-3 pt-1">
           <div class="min-w-0">
             <p id="home-time-greeting" class="text-xs font-semibold text-[#718174]">Selamat pagi</p>
-            <h1 id="home-user-title" class="text-xl sm:text-2xl font-extrabold text-[#20392C] tracking-tight truncate">Halo, Sahabat Sehat</h1>
+            <h1 id="home-user-title" class="text-xl sm:text-2xl font-extrabold text-[#20392C] tracking-tight truncate">Ringkasan Hari Ini</h1>
             <p id="home-active-date-display" class="text-xs font-medium text-[#36734E] mt-0.5">-</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -425,6 +425,24 @@
               <p id="hero-goal-weight" class="text-sm sm:text-base font-bold mt-0.5">75.0 kg</p>
             </div>
           </div>
+        </div>
+
+        <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
+        <div class="card-main p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#20392C]">Catat Instan</span>
+            <span class="text-[11px] text-[#718174]">Tulis singkat atau foto makanan, langsung beres</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="home-quick-drop-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: Nasi ayam + teh tawar, lari 3 km, BB 82.4..." class="touch-target flex-1 min-w-0 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <button type="button" onclick="triggerHomePhotoScan()" aria-label="Scan Foto Makanan" title="Foto makanan" class="touch-target w-11 h-11 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] flex items-center justify-center shrink-0 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">
+              Catat
+            </button>
+          </div>
+          <div id="home-quick-drop-result" class="hidden pt-1"></div>
         </div>
 
         <!-- 3. KARTU NUTRISI HARIAN -->
@@ -501,7 +519,7 @@
 
         <!-- 5. FOKUS HARI INI (Next Step Card) -->
         <div id="next-step-card" class="card-insight space-y-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#36734E]">Fokus Hari Ini</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#36734E]">Status &amp; Observasi</p>
           <div id="ns-list" class="space-y-3"></div>
         </div>
 
@@ -1078,7 +1096,7 @@
         <div class="card-insight space-y-2">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#36734E]"></span>
-            <h2 class="text-base font-extrabold text-[#20392C]">Insight Mingguan</h2>
+            <h2 class="text-base font-extrabold text-[#20392C]">Pola &amp; Observasi</h2>
           </div>
           <p id="weekly-insight-text" class="text-xs sm:text-sm text-[#20392C] leading-relaxed">
             Mulai catat berat badan dan makananmu selama beberapa hari agar sistem bisa merangkum pola perjalananmu secara akurat.
@@ -1188,34 +1206,7 @@
           </button>
         </div>
 
-        <!-- 3. AI DAN INTEGRASI -->
-        <div class="card-main space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">AI & Integrasi (Gemini API)</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Aktifkan analisis foto makanan & catatan bebas dengan API Key dari Google AI Studio.</p>
-            </div>
-            <span id="cust-apikey-status-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]">Mode Bawaan</span>
-          </div>
 
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="password" id="cust-gemini-key" placeholder="Tempel Gemini API Key (AIzaSy...)" class="touch-target flex-1 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2.5 text-sm font-mono text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-            <div class="grid grid-cols-4 sm:flex gap-1.5">
-              <button type="button" onclick="toggleCustKeyVisibility()" id="btn-cust-key-vis" class="touch-target px-3 py-2.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-bold transition">
-                Lihat
-              </button>
-              <button type="button" onclick="testGeminiKey()" class="touch-target px-3 py-2.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">
-                Tes Key
-              </button>
-              <button type="button" onclick="saveCustGeminiKey()" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
-                Simpan
-              </button>
-              <button type="button" onclick="clearCustGeminiKey()" class="touch-target px-3 py-2.5 rounded-xl bg-[#F5F7F1] hover:bg-[#C76B65]/15 text-[#C76B65] text-xs font-bold transition">
-                Hapus
-              </button>
-            </div>
-          </div>
-        </div>
 
         <!-- 3B. NOTIFIKASI & PENGINGAT -->
         <div id="notif-settings-card" class="card-main space-y-3.5">
@@ -1355,38 +1346,74 @@
           </div>
         </details>
 
-        <!-- 6. DATA DAN PRIVASI -->
-        <div class="card-main space-y-3.5">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Data & Privasi</h2>
-            <p class="text-xs text-[#718174] mt-0.5">Semua catatan tersimpan aman di perangkatmu. Cadangkan kapan saja ke file JSON.</p>
+        <!-- 6. PENGATURAN LANJUTAN (API KEY & CADANGAN DATA) -->
+        <details class="card-main group">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <div>
+              <h2 class="text-base font-extrabold text-[#20392C]">Pengaturan Lanjutan &amp; Cadangan Data</h2>
+              <p class="text-xs text-[#718174] mt-0.5">Koneksi AI Gemini, Export/Import JSON, dan reset data perangkat.</p>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </summary>
+
+          <div class="space-y-4 mt-4 pt-4 border-t border-[#E6EBE3]">
+            <!-- AI Key -->
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs font-bold text-[#20392C]">Koneksi AI (Gemini API Key)</p>
+                <span id="cust-apikey-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E]">Mode Bawaan</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="password" id="cust-gemini-key" placeholder="Tempel Gemini API Key (AIzaSy...)" class="touch-target flex-1 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2 text-xs font-mono text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                <div class="grid grid-cols-4 sm:flex gap-1.5">
+                  <button type="button" onclick="toggleCustKeyVisibility()" id="btn-cust-key-vis" class="touch-target px-3 py-2 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-bold transition">
+                    Lihat
+                  </button>
+                  <button type="button" onclick="testGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">
+                    Tes
+                  </button>
+                  <button type="button" onclick="saveCustGeminiKey()" class="touch-target px-3.5 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
+                    Simpan
+                  </button>
+                  <button type="button" onclick="clearCustGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#F5F7F1] hover:bg-[#C76B65]/15 text-[#C76B65] text-xs font-bold transition">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Export / Import / Demo / Reset -->
+            <div class="pt-3 border-t border-[#E6EBE3] space-y-3">
+              <p class="text-xs font-bold text-[#20392C]">Cadangan &amp; Pemulihan Data</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="exportBackupJSON()" class="touch-target py-2.5 px-3 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] text-[#20392C] font-bold text-xs transition flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  Export JSON
+                </button>
+
+                <label class="touch-target py-2.5 px-3 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] text-[#20392C] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                  <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span>Import JSON</span>
+                  <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+                </label>
+
+                <button type="button" onclick="loadDemoDataset()" class="touch-target py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  Contoh 14 Hari
+                </button>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-[#718174]">Hapus semua catatan di browser ini:</span>
+                <button type="button" onclick="confirmResetStudioData()" class="touch-target px-3.5 py-2 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold text-xs transition shrink-0">
+                  Reset Data
+                </button>
+              </div>
+            </div>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button type="button" onclick="exportBackupJSON()" class="touch-target py-2.5 px-4 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] text-[#20392C] font-bold text-xs transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              Export JSON
-            </button>
-
-            <label class="touch-target py-2.5 px-4 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] text-[#20392C] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
-              <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-              <span>Import JSON</span>
-              <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
-            </label>
-
-            <button type="button" onclick="loadDemoDataset()" class="touch-target py-2.5 px-4 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              Muat Contoh 14 Hari
-            </button>
-          </div>
-
-          <div class="pt-3 border-t border-[#E6EBE3] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <p class="text-xs text-[#718174]">Ingin mengulang dari awal dengan data kosong?</p>
-            <button type="button" onclick="confirmResetStudioData()" class="touch-target px-4 py-2.5 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold text-xs transition shrink-0">
-              Reset Seluruh Data
-            </button>
-          </div>
-        </div>
+        </details>
 
       </section>
 
@@ -1475,7 +1502,7 @@
 
     function createInitialState() {
       return {
-        onboardingCompleted: false,
+        onboardingCompleted: true,
         lastMealAt: null,
         goals: { ...RECOMMENDED_GOALS },
         foodPresets: DEFAULT_FOOD_PRESETS.map(item => ({ ...item })),
@@ -1996,7 +2023,7 @@
 
       // 1. Header Personal
       document.getElementById('home-time-greeting').textContent = getTimeOfDayGreeting();
-      document.getElementById('home-user-title').textContent = g.userName ? g.userName : 'Perjalanan Sehatmu';
+      document.getElementById('home-user-title').textContent = g.userName ? g.userName : 'Ringkasan Hari Ini';
       document.getElementById('home-active-date-display').textContent = formatFullDateID(activeDate);
       document.getElementById('sidebar-date-label').textContent = formatDateID(activeDate, true);
       document.getElementById('sidebar-goal-badge').textContent = `${g.startWeight} → ${g.targetWeight} kg`;
@@ -2918,15 +2945,18 @@
       document.getElementById('kpi-consistency-score').textContent = `${a.avgConsistencyPct}%`;
       document.getElementById('kpi-consistency-sub').textContent = `${a.consistentDays} dari ${a.totalDays} hari konsisten`;
 
-      // Insight Mingguan Berbasis Data Aktual
+      // Pola & Observasi Tajam Berbasis Data Aktual
       const insightEl = document.getElementById('weekly-insight-text');
       if (a.series.length < 3) {
-        insightEl.textContent = `Baru ada ${a.series.length} catatan berat badan. Teruskan mencatat secara rutin selama 3–7 hari ke depan agar pola perubahan berat badanmu terlihat jelas.`;
+        insightEl.textContent = `Tercatat ${a.series.length} titik data berat badan. Butuh minimal 3 hari data untuk membaca pola tren rata-rata 7 hari secara objektif.`;
       } else {
         const direction = a.lostSoFar > 0
-          ? `turun ${a.lostSoFar.toFixed(1)} kg dari berat awal`
-          : (a.lostSoFar < 0 ? `naik ${Math.abs(a.lostSoFar).toFixed(1)} kg dari berat awal` : 'stabil di berat awal');
-        insightEl.textContent = `Berdasarkan ${a.series.length} catatan berat badanmu, rata-rata 7 hari saat ini berada di ${a.currentAvg7.toFixed(1)} kg (${direction}). Kamu sudah mengumpulkan ${a.consistentDays} hari konsisten dengan skor kebiasaan rata-rata ${a.avgConsistencyPct}%.`;
+          ? `selisih -${a.lostSoFar.toFixed(1)} kg dari titik awal`
+          : (a.lostSoFar < 0 ? `selisih +${Math.abs(a.lostSoFar).toFixed(1)} kg dari titik awal` : 'berada di titik awal');
+        const fluktuasi = a.diffFromAvg7 !== 0
+          ? ` Angka harian terakhir ${a.diffFromAvg7 > 0 ? '+' : ''}${a.diffFromAvg7.toFixed(1)} kg terhadap rata-rata 7 hari (fluktuasi cairan normal).`
+          : '';
+        insightEl.textContent = `Dari ${a.series.length} titik pengamatan, tren 7 hari berada di ${a.currentAvg7.toFixed(1)} kg (${direction}). Konsistensi tercatat pada ${a.consistentDays} hari (${a.avgConsistencyPct}%).${fluktuasi}`;
       }
 
       renderProgressSvgChart(a);
@@ -3682,6 +3712,126 @@
       return { ex, rest };
     }
 
+
+    async function submitHomeQuickDrop() {
+      const inp = document.getElementById('home-quick-drop-input');
+      const btn = document.getElementById('btn-home-quick-drop');
+      const resBox = document.getElementById('home-quick-drop-result');
+      const text = (inp ? inp.value : '').trim();
+      if (!text) {
+        showToast('Ketik makanan, aktivitas, atau berat badan dulu.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      let data = null;
+      const key = getSavedGeminiKey();
+      const hl = studioState.habits.filter(h => !['hab_tidur', 'hab_air'].includes(h.id));
+
+      if (key) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`;
+          const item = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, name: { type: 'STRING' }, qty: { type: 'NUMBER' }, calories: { type: 'INTEGER' }, protein: { type: 'INTEGER' } } };
+          const payload = {
+            contents: [{
+              role: 'user',
+              parts: [{
+                text: `Baca catatan harian berbahasa Indonesia ini dan isi: weight (kg, hanya jika disebut), sleepHours (jam tidur semalam, hanya jika disebut), waterMl (total minum dalam ml; 1 gelas=250, 1 botol=600; hanya jika disebut), habitIds (id kebiasaan yang jelas sudah dilakukan dari daftar: ${hl.map(h => h.id + ' = ' + h.title).join('; ')}), dan items. Untuk items makanan: kind="food", qty=jumlah porsi, calories dan protein untuk 1 porsi. Untuk aktivitas fisik: kind="activity", qty=1, calories=perkiraan kkal terbakar total (berat badan ${getCurrentWeight().toFixed(1)} kg), protein=0. Jangan masukkan air putih sebagai makanan. Catatan: ${text}`
+              }]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  weight: { type: 'NUMBER' },
+                  sleepHours: { type: 'NUMBER' },
+                  waterMl: { type: 'INTEGER' },
+                  habitIds: { type: 'ARRAY', items: { type: 'STRING' } },
+                  items: { type: 'ARRAY', items: item }
+                }
+              }
+            }
+          };
+          const r = await postGeminiWithRetry(endpoint, payload);
+          data = JSON.parse(r?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+        } catch (e) {
+          console.warn('QuickDrop AI fallback to offline:', e);
+        }
+      }
+
+      if (!data) {
+        const x = extractExtras(text);
+        data = Object.assign({}, x.ex, { items: offlineDiary(x.rest) });
+      }
+
+      const log = ensureDayLog(activeDate);
+      const summaryParts = [];
+      let addedFood = false;
+
+      if (data.weight >= 25 && data.weight <= 300) {
+        log.weight = Number(Number(data.weight).toFixed(1));
+        summaryParts.push(`BB ${log.weight} kg`);
+      }
+      if (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) {
+        log.sleepHours = Number(data.sleepHours);
+        summaryParts.push(`Tidur ${log.sleepHours}j`);
+      }
+      if (data.waterMl > 0) {
+        const wMl = Math.round(Number(data.waterMl));
+        log.waterMl = (log.waterMl || 0) + wMl;
+        summaryParts.push(`Minum +${wMl}ml`);
+      }
+      (data.habitIds || []).filter(id => hl.some(h => h.id === id)).forEach(id => {
+        if (!log.completedHabits.includes(id)) {
+          log.completedHabits.push(id);
+          const hObj = hl.find(h => h.id === id);
+          if (hObj) summaryParts.push(hObj.title);
+        }
+      });
+      (data.items || []).forEach(it => {
+        const qty = Number(it.qty) || 1;
+        const c = Math.round((Number(it.calories) || 0) * qty);
+        const pr = Math.round((Number(it.protein) || 0) * qty);
+        const name = it.name || 'Catatan';
+        if (it.kind === 'activity') {
+          log.activities.push({ name, kcal: c, source: 'Catat Instan' });
+          summaryParts.push(`${name} (-${c} kkal)`);
+        } else {
+          log.foods.push({ name, calories: c, protein: pr, qty });
+          summaryParts.push(`${name} (${c} kkal)`);
+          addedFood = true;
+        }
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Catat';
+
+      if (summaryParts.length === 0) {
+        showToast('Belum terbaca. Coba tulis lebih spesifik (mis: Nasi telur, Lari 3 km, BB 82).', 'error');
+        return;
+      }
+
+      if (addedFood) recordLastMealNow();
+      syncSW(log);
+      saveStudioState();
+      inp.value = '';
+      renderAll();
+
+      if (resBox) {
+        resBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2 bg-[#E5EFE2]/80 border border-[#C6DF8A] rounded-xl px-3 py-2 text-xs text-[#20392C]">
+            <span class="truncate"><strong>Tersimpan:</strong> ${escapeHTML(summaryParts.join(' • '))}</span>
+            <button type="button" onclick="openQuickLogSection('sec-catat-makanan')" class="font-bold text-[#36734E] hover:underline shrink-0">Edit</button>
+          </div>
+        `;
+        resBox.classList.remove('hidden');
+      }
+      showToast('Tercatat langsung ke hari ini!', 'success');
+    }
+
     async function analyzeDiaryText() {
       const text = document.getElementById('txt-diary').value.trim();
       if (!text) {
@@ -3926,11 +4076,11 @@
       const log = getDayLog(activeDate);
       const items = [];
 
-      // Langkah utama (satu, berurutan menurut prioritas)
+      // Observasi netral tanpa nada menggurui
       if (bodyMissing()) {
         items.push({
-          title: 'Lengkapi data profil tubuhmu',
-          desc: 'Isi tanggal lahir, tinggi, dan jenis kelamin agar umur & target kalori terhitung otomatis.',
+          title: 'Data profil tubuh belum lengkap',
+          desc: 'Opsional: isi tanggal lahir dan tinggi badan jika ingin target kalori dihitung otomatis.',
           label: 'Atur',
           action: () => {
             switchTab('profil');
@@ -3939,29 +4089,26 @@
         });
       } else if (log.weight == null) {
         items.push({
-          title: 'Timbang berat badan pagi ini',
-          desc: 'Catat sebelum sarapan untuk memantau tren rata-rata 7 hari.',
-          label: 'Catat',
+          title: 'Berat badan hari ini belum tercatat',
+          desc: 'Satu angka pagi hari cukup untuk menjaga akurasi tren rata-rata 7 hari.',
+          label: 'Isi Berat',
           action: () => openQuickLogSection('sec-catat-berat')
         });
       } else if (!log.foods.length) {
         items.push({
-          title: 'Catat makananmu hari ini',
-          desc: 'Gunakan preset cepat, scan foto AI, atau catatan bebas.',
+          title: 'Catatan makan hari ini masih kosong',
+          desc: 'Ketik singkat di kotak Catat Instan di atas atau unggah foto makanan.',
           label: 'Catat',
-          action: () => openQuickLogSection('sec-catat-makanan')
-        });
-      } else if (getDayHabitSummary(activeDate).completedCount === 0) {
-        items.push({
-          title: 'Centang satu kebiasaan baik hari ini',
-          desc: 'Langkah kecil yang konsisten membawa perubahan besar.',
-          label: 'Lihat',
-          action: () => openQuickLogSection('sec-catat-aktivitas')
+          action: () => {
+            const inp = document.getElementById('home-quick-drop-input');
+            if (inp) inp.focus();
+          }
         });
       } else {
+        const hab = getDayHabitSummary(activeDate);
         items.push({
-          title: 'Semua pencatatan inti hari ini selesai!',
-          desc: 'Pertahankan ritme positifmu dan pastikan minum cukup air.',
+          title: 'Catatan inti hari ini sudah masuk',
+          desc: `${log.foods.length} entri makanan • ${hab.completedCount}/${hab.totalCount} kebiasaan tercatat.`,
           label: null,
           action: null
         });
