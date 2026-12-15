@@ -505,20 +505,9 @@
         </div>
 
         <!-- 5. FOKUS HARI INI (Next Step Card) -->
-        <div id="next-step-card" class="card-insight flex items-center justify-between gap-3.5">
-          <div class="flex items-start gap-3 min-w-0">
-            <div id="ns-icon-box" class="w-10 h-10 rounded-2xl bg-[#36734E] text-white flex items-center justify-center shrink-0 mt-0.5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-[#36734E]">Fokus Hari Ini</p>
-              <p id="ns-title" class="text-sm sm:text-base font-extrabold text-[#20392C] mt-0.5 leading-snug">-</p>
-              <p id="ns-sub" class="text-xs text-[#718174] mt-0.5 leading-relaxed">-</p>
-            </div>
-          </div>
-          <button id="ns-btn" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">
-            Mulai
-          </button>
+        <div id="next-step-card" class="card-insight space-y-3">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#36734E]">Fokus Hari Ini</p>
+          <div id="ns-list" class="space-y-3"></div>
         </div>
 
         <!-- 6. KEBIASAAN HARIAN (Ringkas di Beranda) -->
@@ -562,52 +551,6 @@
           </div>
         </div>
 
-        <!-- 7B. PENGATURAN NOTIFIKASI & PENGINGAT -->
-        <div id="notif-settings-card" class="card-main space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Notifikasi & Pengingat</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori saat aplikasi terbuka.</p>
-            </div>
-            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Izin Belum Dicek</span>
-          </div>
-
-          <div id="notif-inapp-alerts" class="space-y-2"></div>
-
-          <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-[#20392C]">Aktifkan Pengingat Otomatis</p>
-              <p class="text-[11px] text-[#718174]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
-            </div>
-            <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
-          </label>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label for="notif-water-interval" class="block text-xs font-bold text-[#20392C] mb-1">Interval Minum (jam)</label>
-              <select id="notif-water-interval" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]">
-                <option value="1">Setiap 1 jam</option>
-                <option value="2">Setiap 2 jam</option>
-                <option value="3">Setiap 3 jam</option>
-                <option value="0">Nonaktif</option>
-              </select>
-            </div>
-            <div>
-              <label for="notif-weight-hour" class="block text-xs font-bold text-[#20392C] mb-1">Jam Ingat Timbang</label>
-              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]" />
-            </div>
-            <div class="flex items-end">
-              <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition">
-                Uji Notifikasi
-              </button>
-            </div>
-          </div>
-
-          <p class="text-[11px] text-[#718174] leading-relaxed">
-            Catatan: Notifikasi browser/HP bekerja paling baik saat halaman atau PWA terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
-          </p>
-        </div>
-
       </section>
 
       <!-- =================================================================== -->
@@ -636,79 +579,34 @@
           </div>
         </div>
 
-        <!-- 2. BERAT BADAN -->
-        <div id="sec-catat-berat" class="card-main space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
+        <!-- 2. CATATAN BEBAS AI (Expandable / Accordion terbuka default agar mudah ditemukan) -->
+        <details open class="card-main group">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Berat Badan Pagi</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Timbang setelah bangun & ke toilet sebelum makan.</p>
+              <h2 class="text-base font-extrabold text-[#20392C]">Catatan Bebas AI</h2>
+              <p class="text-xs text-[#718174] mt-0.5">Tulis cerita harimu sekaligus, biar sistem pecah otomatis.</p>
             </div>
-            <span id="weight-saved-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Belum dicatat</span>
-          </div>
+            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </summary>
 
-          <div class="flex items-stretch gap-2.5">
-            <div class="relative flex-1">
-              <input type="number" step="0.1" min="30" max="250" id="morning-weight-input" placeholder="82.5" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-4 py-3 text-2xl font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white pr-12" />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-[#718174]">kg</span>
-            </div>
-            <button type="button" onclick="saveMorningWeight()" class="touch-target px-6 py-3 rounded-2xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition shrink-0">
-              Simpan
+          <div class="space-y-3 mt-3.5 pt-3.5 border-t border-[#E6EBE3]">
+            <textarea id="txt-diary" rows="3" placeholder="Contoh: BB 82,4. Sarapan nasi goreng + telur, siang soto ayam, lari 3 km, tidur 7 jam, minum 8 gelas, tanpa gorengan" class="w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-3.5 py-3 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white leading-relaxed"></textarea>
+            <p id="diary-key-hint" class="text-xs"></p>
+            <button id="btn-diary" type="button" onclick="analyzeDiaryText()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
+              Analisis Catatan
             </button>
+            <div id="diary-preview" class="hidden space-y-2.5"></div>
           </div>
+        </details>
 
-          <div class="bg-[#F5F7F1] rounded-2xl p-3 flex items-center justify-between text-xs">
-            <span class="text-[#718174]">Rata-rata 7 hari (tren stabil):</span>
-            <span id="card-avg7-weight" class="font-extrabold text-[#36734E] text-sm">83.0 kg</span>
+        <!-- SCAN FOTO MAKANAN AI -->
+        <div id="sec-catat-scan" class="card-main space-y-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Scan Makanan</h2>
+            <p class="text-xs text-[#718174] mt-0.5">Foto makananmu, AI hitung perkiraan kalori & protein.</p>
           </div>
-          <!-- Elemen compatibility untuk fungsi lama -->
-          <span id="card-diff-avg7" class="hidden">0.0 kg</span>
-          <span id="card-rem-target" class="hidden">8.0 kg</span>
-        </div>
-
-        <!-- 3. MAKANAN DAN NUTRISI -->
-        <div id="sec-catat-makanan" class="card-main space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Makanan & Nutrisi</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Scan foto makanan, pilih preset cepat, atau isi manual.</p>
-            </div>
-            <span id="ai-api-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]">
-              <span class="w-2 h-2 rounded-full bg-[#36734E]"></span>
-              <span id="ai-api-badge-text">AI Siap</span>
-            </span>
-          </div>
-
-          <!-- Ringkasan Kalori & Protein -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-[#F5F7F1] rounded-2xl p-3.5">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-[#20392C]">Kalori</span>
-                <span id="food-cal-status" class="font-bold text-[#36734E]">Sisa 1850 kkal</span>
-              </div>
-              <div class="flex items-baseline justify-between mb-2">
-                <p class="text-lg font-extrabold text-[#20392C]"><span id="food-cal-used">0</span> <span class="text-xs font-normal text-[#718174]">/ <span id="food-cal-limit">1850</span> kkal</span></p>
-                <span id="food-cal-bonus-info" class="text-[11px] text-[#718174]">Dasar 1850</span>
-              </div>
-              <div class="w-full h-2.5 bg-[#E6EBE3] rounded-full overflow-hidden">
-                <div id="food-cal-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-
-            <div class="bg-[#F5F7F1] rounded-2xl p-3.5">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-[#20392C]">Protein</span>
-                <span id="food-prot-status" class="font-bold text-[#D69A50]">Kurang 115g</span>
-              </div>
-              <div class="flex items-baseline justify-between mb-2">
-                <p class="text-lg font-extrabold text-[#20392C]"><span id="food-prot-used">0</span> <span class="text-xs font-normal text-[#718174]">/ <span id="food-prot-target">115</span> g</span></p>
-                <span id="food-prot-pct" class="text-[11px] text-[#718174]">0%</span>
-              </div>
-              <div class="w-full h-2.5 bg-[#E6EBE3] rounded-full overflow-hidden">
-                <div id="food-prot-bar" class="h-full bg-[#5C8D70] rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-
           <!-- Scan Foto AI -->
           <div class="bg-[#E5EFE2]/60 border border-[#C6DF8A] rounded-2xl p-3.5">
             <label for="ai-food-camera-input" class="touch-target w-full py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition flex items-center justify-center gap-2.5 cursor-pointer select-none shadow-sm">
@@ -767,6 +665,80 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- 2. BERAT BADAN -->
+        <div id="sec-catat-berat" class="card-main space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Berat Badan Pagi</h2>
+              <p class="text-xs text-[#718174] mt-0.5">Timbang setelah bangun & ke toilet sebelum makan.</p>
+            </div>
+            <span id="weight-saved-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Belum dicatat</span>
+          </div>
+
+          <div class="flex items-stretch gap-2.5">
+            <div class="relative flex-1">
+              <input type="number" step="0.1" min="30" max="250" id="morning-weight-input" placeholder="82.5" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-4 py-3 text-2xl font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white pr-12" />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-[#718174]">kg</span>
+            </div>
+            <button type="button" onclick="saveMorningWeight()" class="touch-target px-6 py-3 rounded-2xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition shrink-0">
+              Simpan
+            </button>
+          </div>
+
+          <div class="bg-[#F5F7F1] rounded-2xl p-3 flex items-center justify-between text-xs">
+            <span class="text-[#718174]">Rata-rata 7 hari (tren stabil):</span>
+            <span id="card-avg7-weight" class="font-extrabold text-[#36734E] text-sm">83.0 kg</span>
+          </div>
+          <!-- Elemen compatibility untuk fungsi lama -->
+          <span id="card-diff-avg7" class="hidden">0.0 kg</span>
+          <span id="card-rem-target" class="hidden">8.0 kg</span>
+        </div>
+
+        <!-- 3. MAKANAN DAN NUTRISI -->
+        <div id="sec-catat-makanan" class="card-main space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Makanan & Nutrisi</h2>
+              <p class="text-xs text-[#718174] mt-0.5">Pilih preset cepat atau isi manual.</p>
+            </div>
+            <span id="ai-api-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]">
+              <span class="w-2 h-2 rounded-full bg-[#36734E]"></span>
+              <span id="ai-api-badge-text">AI Siap</span>
+            </span>
+          </div>
+
+          <!-- Ringkasan Kalori & Protein -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-[#F5F7F1] rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-[#20392C]">Kalori</span>
+                <span id="food-cal-status" class="font-bold text-[#36734E]">Sisa 1850 kkal</span>
+              </div>
+              <div class="flex items-baseline justify-between mb-2">
+                <p class="text-lg font-extrabold text-[#20392C]"><span id="food-cal-used">0</span> <span class="text-xs font-normal text-[#718174]">/ <span id="food-cal-limit">1850</span> kkal</span></p>
+                <span id="food-cal-bonus-info" class="text-[11px] text-[#718174]">Dasar 1850</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#E6EBE3] rounded-full overflow-hidden">
+                <div id="food-cal-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="bg-[#F5F7F1] rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-[#20392C]">Protein</span>
+                <span id="food-prot-status" class="font-bold text-[#D69A50]">Kurang 115g</span>
+              </div>
+              <div class="flex items-baseline justify-between mb-2">
+                <p class="text-lg font-extrabold text-[#20392C]"><span id="food-prot-used">0</span> <span class="text-xs font-normal text-[#718174]">/ <span id="food-prot-target">115</span> g</span></p>
+                <span id="food-prot-pct" class="text-[11px] text-[#718174]">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#E6EBE3] rounded-full overflow-hidden">
+                <div id="food-prot-bar" class="h-full bg-[#5C8D70] rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
 
           <!-- Preset Makanan Cepat -->
           <div>
@@ -800,28 +772,6 @@
             </div>
           </div>
         </div>
-
-        <!-- 4. CATATAN BEBAS AI (Expandable / Accordion terbuka default agar mudah ditemukan) -->
-        <details open class="card-main group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <div>
-              <h2 class="text-base font-extrabold text-[#20392C]">Catatan Bebas AI</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Tulis cerita harimu sekaligus, biar sistem pecah otomatis.</p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
-              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-          </summary>
-
-          <div class="space-y-3 mt-3.5 pt-3.5 border-t border-[#E6EBE3]">
-            <textarea id="txt-diary" rows="3" placeholder="Contoh: BB 82,4. Sarapan nasi goreng + telur, siang soto ayam, lari 3 km, tidur 7 jam, minum 8 gelas, tanpa gorengan" class="w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-3.5 py-3 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white leading-relaxed"></textarea>
-            <p id="diary-key-hint" class="text-xs"></p>
-            <button id="btn-diary" type="button" onclick="analyzeDiaryText()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
-              Analisis Catatan
-            </button>
-            <div id="diary-preview" class="hidden space-y-2.5"></div>
-          </div>
-        </details>
 
         <!-- 5. TIDUR DAN HIDRASI -->
         <details open id="sec-catat-pemulihan" class="card-main group">
@@ -1208,6 +1158,50 @@
           </div>
         </div>
 
+        <!-- 3B. NOTIFIKASI & PENGINGAT -->
+        <div id="notif-settings-card" class="card-main space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Notifikasi & Pengingat</h2>
+              <p class="text-xs text-[#718174] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori saat aplikasi terbuka.</p>
+            </div>
+            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Izin Belum Dicek</span>
+          </div>
+
+          <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-[#20392C]">Aktifkan Pengingat Otomatis</p>
+              <p class="text-[11px] text-[#718174]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
+            </div>
+            <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="notif-water-interval" class="block text-xs font-bold text-[#20392C] mb-1">Interval Minum (jam)</label>
+              <select id="notif-water-interval" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]">
+                <option value="1">Setiap 1 jam</option>
+                <option value="2">Setiap 2 jam</option>
+                <option value="3">Setiap 3 jam</option>
+                <option value="0">Nonaktif</option>
+              </select>
+            </div>
+            <div>
+              <label for="notif-weight-hour" class="block text-xs font-bold text-[#20392C] mb-1">Jam Ingat Timbang</label>
+              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C]" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition">
+                Uji Notifikasi
+              </button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-[#718174] leading-relaxed">
+            Catatan: Notifikasi browser/HP bekerja paling baik saat halaman atau PWA terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
+          </p>
+        </div>
+
         <!-- 4. KELOLA PRESET MAKANAN (Accordion) -->
         <details class="card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
@@ -1322,7 +1316,7 @@
 
   <!-- Mobile Bottom Navigation Bar (4 Tab Utama) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E6EBE3] shadow-[0_-4px_20px_rgba(32,57,44,0.05)]" aria-label="Navigasi Utama Mobile">
-    <div class="max-w-lg mx-auto grid grid-cols-4 px-2 py-1.5 gap-1">
+    <div class="max-w-lg mx-auto grid grid-cols-5 items-end px-2 py-1.5 gap-1">
       <button type="button" id="nav-btn-beranda" onclick="switchTab('beranda')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#E5EFE2] text-[#36734E] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         <span>Beranda</span>
@@ -1332,6 +1326,14 @@
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span>Catat</span>
       </button>
+
+      <!-- Tombol Scan Makanan (tengah) -->
+      <div class="flex flex-col items-center justify-end">
+        <button type="button" id="nav-btn-scan" onclick="triggerHomePhotoScan()" aria-label="Scan Makanan" class="touch-target -mt-7 w-14 h-14 rounded-full bg-[#36734E] hover:bg-[#28563A] active:scale-95 text-white flex items-center justify-center shadow-lg ring-4 ring-white transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
+        <span class="text-[11px] font-bold text-[#36734E] mt-0.5">Scan</span>
+      </div>
 
       <button type="button" id="nav-btn-progres" onclick="switchTab('progres')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#718174] hover:text-[#20392C] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -1806,10 +1808,8 @@
 
     function triggerHomePhotoScan() {
       switchTab('catat');
-      setTimeout(() => {
-        const inp = document.getElementById('ai-food-camera-input');
-        if (inp) inp.click();
-      }, 100);
+      const inp = document.getElementById('ai-food-camera-input');
+      if (inp) inp.click();
     }
 
     function quickAddWaterFromHome() {
@@ -3414,46 +3414,71 @@
 
     function renderNextStep() {
       const log = getDayLog(activeDate);
-      let t, s, actionFn = null, btnLabel = 'Mulai';
+      const items = [];
 
+      // Langkah utama (satu, berurutan menurut prioritas)
       if (bodyMissing()) {
-        t = 'Lengkapi data profil tubuhmu';
-        s = 'Isi umur, tinggi, dan jenis kelamin agar target kalori & protein pas.';
-        btnLabel = 'Atur';
-        actionFn = () => {
-          switchTab('profil');
-          setTimeout(() => document.getElementById('body-card').scrollIntoView({ behavior: 'smooth' }), 100);
-        };
+        items.push({
+          title: 'Lengkapi data profil tubuhmu',
+          desc: 'Isi umur, tinggi, dan jenis kelamin agar target kalori & protein pas.',
+          label: 'Atur',
+          action: () => {
+            switchTab('profil');
+            setTimeout(() => document.getElementById('body-card').scrollIntoView({ behavior: 'smooth' }), 100);
+          }
+        });
       } else if (log.weight == null) {
-        t = 'Timbang berat badan pagi ini';
-        s = 'Catat sebelum sarapan untuk memantau tren rata-rata 7 hari.';
-        btnLabel = 'Catat';
-        actionFn = () => openQuickLogSection('sec-catat-berat');
+        items.push({
+          title: 'Timbang berat badan pagi ini',
+          desc: 'Catat sebelum sarapan untuk memantau tren rata-rata 7 hari.',
+          label: 'Catat',
+          action: () => openQuickLogSection('sec-catat-berat')
+        });
       } else if (!log.foods.length) {
-        t = 'Catat makananmu hari ini';
-        s = 'Gunakan preset cepat, scan foto AI, atau catatan bebas.';
-        btnLabel = 'Catat';
-        actionFn = () => openQuickLogSection('sec-catat-makanan');
+        items.push({
+          title: 'Catat makananmu hari ini',
+          desc: 'Gunakan preset cepat, scan foto AI, atau catatan bebas.',
+          label: 'Catat',
+          action: () => openQuickLogSection('sec-catat-makanan')
+        });
       } else if (getDayHabitSummary(activeDate).completedCount === 0) {
-        t = 'Centang satu kebiasaan baik hari ini';
-        s = 'Langkah kecil yang konsisten membawa perubahan besar.';
-        btnLabel = 'Lihat';
-        actionFn = () => openQuickLogSection('sec-catat-aktivitas');
+        items.push({
+          title: 'Centang satu kebiasaan baik hari ini',
+          desc: 'Langkah kecil yang konsisten membawa perubahan besar.',
+          label: 'Lihat',
+          action: () => openQuickLogSection('sec-catat-aktivitas')
+        });
       } else {
-        t = 'Semua pencatatan inti hari ini selesai!';
-        s = 'Pertahankan ritme positifmu dan pastikan minum cukup air.';
+        items.push({
+          title: 'Semua pencatatan inti hari ini selesai!',
+          desc: 'Pertahankan ritme positifmu dan pastikan minum cukup air.',
+          label: null,
+          action: null
+        });
       }
 
-      document.getElementById('ns-title').textContent = t;
-      document.getElementById('ns-sub').textContent = s;
-      const b = document.getElementById('ns-btn');
-      if (actionFn) {
-        b.style.display = '';
-        b.textContent = btnLabel;
-        b.onclick = actionFn;
-      } else {
-        b.style.display = 'none';
-      }
+      // Peringatan (kalori berlebih, air rendah) ikut satu daftar yang sama
+      getActiveInAppAlerts().forEach(a => items.push({
+        title: a.title, desc: a.desc, label: a.actionLabel, action: a.action
+      }));
+
+      window._focusActions = items.map(i => i.action);
+      const list = document.getElementById('ns-list');
+      if (!list) return;
+      list.innerHTML = items.map((it, i) => `
+        <div class="flex items-center justify-between gap-3.5 ${i > 0 ? 'pt-3 border-t border-[#36734E]/15' : ''}">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-extrabold text-[#20392C] leading-snug">${escapeHTML(it.title)}</p>
+            <p class="text-xs text-[#718174] mt-0.5 leading-relaxed">${escapeHTML(it.desc)}</p>
+          </div>
+          ${it.action ? `<button type="button" onclick="runFocusAction(${i})" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">${escapeHTML(it.label)}</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function runFocusAction(i) {
+      const fn = (window._focusActions || [])[i];
+      if (typeof fn === 'function') fn();
     }
 
     function renderDeficitCard(fromUI) {
@@ -3870,15 +3895,6 @@
         });
       }
 
-      if (nowHr >= 6 && nowHr <= 12 && todayLog.weight === null) {
-        alerts.push({
-          title: 'Belum Catat Berat Pagi',
-          desc: 'Timbang setelah ke toilet sebelum sarapan agar tren rata-rata 7 hari tetap akurat.',
-          actionLabel: 'Catat BB',
-          action: () => openQuickLogSection('sec-catat-berat')
-        });
-      }
-
       return alerts;
     }
 
@@ -3893,30 +3909,7 @@
         document.getElementById('notif-weight-hour').value = prefs.weightReminderTime;
       }
 
-      const alertsEl = document.getElementById('notif-inapp-alerts');
-      const alerts = getActiveInAppAlerts();
-      if (!alerts.length) {
-        alertsEl.innerHTML = '';
-        return;
-      }
-      alertsEl.innerHTML = alerts.map((a, idx) => `
-        <div class="notif-banner flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-xs font-extrabold text-[#28563A]">${escapeHTML(a.title)}</p>
-            <p class="text-xs text-[#20392C]/85 mt-0.5 leading-snug">${escapeHTML(a.desc)}</p>
-          </div>
-          <button type="button" onclick="triggerInAppAlertAction(${idx})" class="touch-target px-3 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white text-xs font-bold shrink-0 transition">
-            ${escapeHTML(a.actionLabel)}
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function triggerInAppAlertAction(idx) {
-      const alerts = getActiveInAppAlerts();
-      if (alerts[idx] && typeof alerts[idx].action === 'function') {
-        alerts[idx].action();
-      }
+      renderNextStep();
     }
 
     function runScheduledNotificationTick() {
