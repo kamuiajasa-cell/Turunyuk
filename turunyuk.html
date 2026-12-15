@@ -619,75 +619,12 @@
           </div>
         </details>
 
-        <!-- 4. KARTU SCAN MAKANAN -->
-        <div id="sec-catat-scan" class="card-main space-y-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Scan Makanan</h2>
-            <p class="text-xs text-[#718174] mt-0.5">Foto makananmu, AI hitung perkiraan kalori & protein.</p>
-          </div>
-          <label for="ai-food-camera-input" class="touch-target w-full py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition flex items-center justify-center gap-2.5 cursor-pointer select-none shadow-sm">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span>Scan Foto Makanan (AI)</span>
-              <input type="file" id="ai-food-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiFoodScan(event)" />
-            </label>
-
-            <!-- Loading Scan AI -->
-            <div id="ai-scan-loading" class="hidden mt-3 p-3.5 rounded-xl bg-[#F5F7F1] border border-[#E6EBE3] flex items-center gap-3">
-              <div class="w-6 h-6 rounded-full border-2 border-[#36734E] border-t-transparent spinner-ring shrink-0"></div>
-              <div class="text-xs">
-                <p class="font-bold text-[#20392C]">Menganalisis foto makanan...</p>
-                <p class="text-[#718174] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
-              </div>
-            </div>
-
-            <!-- Pratinjau Hasil Scan AI (Dapat Diedit) -->
-            <div id="ai-preview-card" class="hidden mt-3 p-4 rounded-2xl bg-[#F5F7F1] border border-[#36734E]/30 space-y-3 tab-fade">
-              <div class="flex items-start gap-3">
-                <img id="ai-preview-img" src="" alt="Foto makanan" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[#E6EBE3] shrink-0" />
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E5EFE2] text-[#36734E]">Hasil Scan (Bisa Diedit)</span>
-                    <button type="button" onclick="closeAiPreviewCard()" class="text-xs font-semibold text-[#718174] hover:text-[#20392C]">Batal</button>
-                  </div>
-                  <input type="text" id="ai-preview-name" class="touch-target w-full mt-1.5 bg-white border border-[#E6EBE3] rounded-xl px-3 py-1.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-                  <p id="ai-preview-note" class="text-xs text-[#718174] mt-1 leading-relaxed"></p>
-                </div>
-              </div>
-
-              <div id="ai-preview-breakdown" class="hidden bg-white rounded-xl p-2.5 text-xs text-[#20392C] space-y-1"></div>
-
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-xs font-semibold text-[#718174] mb-1">Kalori (kkal)</label>
-                  <input type="number" id="ai-preview-cal" class="touch-target w-full bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-sm font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-[#718174] mb-1">Protein (gram)</label>
-                  <input type="number" id="ai-preview-prot" class="touch-target w-full bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-sm font-extrabold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between bg-white rounded-xl px-3.5 py-2">
-                <span class="text-xs font-bold text-[#20392C]">Jumlah porsi</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="updateAiQty(-0.5)" class="touch-target w-11 h-11 rounded-xl bg-[#F5F7F1] border border-[#E6EBE3] text-base font-bold text-[#20392C]">−</button>
-                  <span id="ai-qty-label" class="w-12 text-center font-extrabold text-sm text-[#20392C]">×1</span>
-                  <button type="button" onclick="updateAiQty(0.5)" class="touch-target w-11 h-11 rounded-xl bg-[#F5F7F1] border border-[#E6EBE3] text-base font-bold text-[#20392C]">+</button>
-                </div>
-              </div>
-
-              <button type="button" onclick="addAiPreviewToLog()" class="touch-target w-full py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
-                Simpan ke Catatan Makanan
-              </button>
-            </div>
-        </div>
-
-<!-- 5. KARTU NUTRISI & MAKANAN -->
+        <!-- 5. KARTU NUTRISI & MAKANAN -->
         <div id="sec-catat-makanan" class="card-main space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Makanan & Nutrisi</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Scan foto, pilih preset cepat, atau isi manual.</p>
+              <p class="text-xs text-[#718174] mt-0.5">Pilih preset cepat atau isi manual. Scan foto ada di tab Scan.</p>
             </div>
             <span id="ai-api-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]">
               <span class="w-2 h-2 rounded-full bg-[#36734E]"></span>
@@ -875,6 +812,106 @@
             </div>
           </div>
         </details>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB SCAN: KAMERA + UPLOAD GALERI + HASIL SCAN AI                    -->
+      <!-- =================================================================== -->
+      <section id="tab-scan" class="hidden space-y-4 tab-fade">
+
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Scan Makanan</h2>
+          <p class="text-xs text-[#718174] mt-0.5">Foto atau pilih gambar makananmu, AI hitung perkiraan kalori &amp; protein.</p>
+        </div>
+
+        <!-- Panel Kamera (Viewfinder + Shutter + Galeri) -->
+        <div id="scan-camera-panel" class="space-y-4">
+          <div class="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-[#20392C] aspect-[3/4] max-h-[60vh] shadow-sm">
+            <video id="scan-video" class="absolute inset-0 w-full h-full object-cover" autoplay playsinline muted></video>
+
+            <div class="absolute inset-6 rounded-2xl border-2 border-white/40 pointer-events-none"></div>
+
+            <div id="scan-cam-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-8 gap-2 bg-[#20392C]">
+              <svg class="w-10 h-10 text-white/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <p class="text-sm font-bold text-white">Pratinjau kamera tidak tersedia</p>
+              <p class="text-xs text-white/70 leading-relaxed">Tekan Shutter untuk membuka kamera bawaan HP, atau pilih foto lewat tombol galeri.</p>
+            </div>
+
+            <div id="scan-flash" class="absolute inset-0 bg-white pointer-events-none opacity-0 transition-opacity duration-300"></div>
+          </div>
+
+          <div class="grid grid-cols-3 items-center max-w-md mx-auto px-4">
+            <div class="flex justify-start">
+              <button type="button" onclick="openScanGallery()" aria-label="Pilih foto dari galeri" class="touch-target w-14 h-14 rounded-2xl bg-white border border-[#E6EBE3] text-[#36734E] hover:bg-[#F5F7F1] active:scale-95 flex items-center justify-center shadow-sm transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </button>
+            </div>
+            <div class="flex justify-center">
+              <button type="button" onclick="captureScanPhoto()" aria-label="Shutter: ambil foto makanan" class="w-20 h-20 rounded-full bg-white ring-4 ring-[#36734E] active:scale-95 transition flex items-center justify-center shadow-md">
+                <span class="w-[60px] h-[60px] rounded-full bg-[#36734E]"></span>
+              </button>
+            </div>
+            <div></div>
+          </div>
+          <p class="text-center text-[11px] text-[#718174]">Shutter untuk foto langsung &bull; ikon gambar untuk pilih dari galeri</p>
+
+          <input type="file" id="ai-food-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiFoodScan(event)" />
+          <input type="file" id="ai-food-gallery-input" accept="image/*" class="hidden" onchange="handleAiFoodScan(event)" />
+        </div>
+
+        <!-- Loading Scan AI -->
+        <div id="ai-scan-loading" class="hidden p-3.5 rounded-xl bg-white border border-[#E6EBE3] flex items-center gap-3">
+          <div class="w-6 h-6 rounded-full border-2 border-[#36734E] border-t-transparent spinner-ring shrink-0"></div>
+          <div class="text-xs">
+            <p class="font-bold text-[#20392C]">Menganalisis foto makanan...</p>
+            <p class="text-[#718174] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
+          </div>
+        </div>
+
+        <!-- Hasil Scan AI (Dapat Diedit) -->
+        <div id="ai-preview-card" class="hidden card-main space-y-3 tab-fade">
+          <div class="flex items-start gap-3">
+            <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E6EBE3] shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E5EFE2] text-[#36734E]">Hasil Scan (Bisa Diedit)</span>
+                <button type="button" onclick="closeAiPreviewCard()" class="text-xs font-semibold text-[#718174] hover:text-[#20392C]">Batal</button>
+              </div>
+              <input type="text" id="ai-preview-name" class="touch-target w-full mt-1.5 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-1.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <p id="ai-preview-note" class="text-xs text-[#718174] mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div id="ai-preview-breakdown" class="hidden bg-[#F5F7F1] rounded-xl p-2.5 text-xs text-[#20392C] space-y-1"></div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-[#718174] mb-1">Kalori (kkal)</label>
+              <input type="number" id="ai-preview-cal" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-sm font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#718174] mb-1">Protein (gram)</label>
+              <input type="number" id="ai-preview-prot" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-sm font-extrabold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-[#F5F7F1] rounded-xl px-3.5 py-2">
+            <span class="text-xs font-bold text-[#20392C]">Jumlah porsi</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateAiQty(-0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6EBE3] text-base font-bold text-[#20392C]">−</button>
+              <span id="ai-qty-label" class="w-12 text-center font-extrabold text-sm text-[#20392C]">×1</span>
+              <button type="button" onclick="updateAiQty(0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6EBE3] text-base font-bold text-[#20392C]">+</button>
+            </div>
+          </div>
+
+          <button type="button" onclick="addAiPreviewToLog()" class="touch-target w-full py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
+            Simpan ke Catatan Makanan
+          </button>
+          <button type="button" onclick="closeAiPreviewCard()" class="touch-target w-full py-2.5 px-4 rounded-xl bg-white border border-[#E6EBE3] text-[#20392C] font-bold text-sm hover:bg-[#F5F7F1] transition">
+            Scan Lagi
+          </button>
+        </div>
 
       </section>
 
@@ -1840,12 +1877,21 @@
         'kustomisasi': 'profil'
       };
       const targetTab = aliasMap[tabName] || tabName;
-      const tabs = ['beranda', 'catat', 'progres', 'profil'];
+      const tabs = ['beranda', 'catat', 'scan', 'progres', 'profil'];
 
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const mobBtn = document.getElementById(`nav-btn-${t}`);
         const deskBtn = document.getElementById(`desk-nav-${t}`);
+
+        if (t === 'scan') {
+          if (sec) sec.classList.toggle('hidden', t !== targetTab);
+          if (mobBtn) {
+            mobBtn.className = 'touch-target -mt-7 w-14 h-14 rounded-full active:scale-95 text-white flex items-center justify-center shadow-lg ring-4 ring-white transition ' +
+              (t === targetTab ? 'bg-[#20392C]' : 'bg-[#36734E] hover:bg-[#28563A]');
+          }
+          return;
+        }
 
         if (t === targetTab) {
           if (sec) sec.classList.remove('hidden');
@@ -1859,6 +1905,11 @@
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (targetTab === 'scan') {
+        startScanCamera();
+      } else {
+        stopScanCamera();
+      }
       if (targetTab === 'progres') {
         renderProgressTab();
       } else if (targetTab === 'profil') {
@@ -1880,9 +1931,7 @@
     }
 
     function triggerHomePhotoScan() {
-      switchTab('catat');
-      const inp = document.getElementById('ai-food-camera-input');
-      if (inp) inp.click();
+      switchTab('scan');
     }
 
     function quickAddWaterFromHome() {
@@ -2456,14 +2505,125 @@
       }
     }
 
-    async function handleAiFoodScan(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
+    /* ===== Kamera tab Scan: viewfinder, Shutter, galeri ===== */
+    let scanStream = null;
+    let scanCamStarting = false;
 
+    function isScanTabActive() {
+      const sec = document.getElementById('tab-scan');
+      return !!sec && !sec.classList.contains('hidden');
+    }
+
+    function setScanPanelVisible(visible) {
+      const panel = document.getElementById('scan-camera-panel');
+      if (panel) panel.classList.toggle('hidden', !visible);
+    }
+
+    async function startScanCamera() {
+      const panel = document.getElementById('scan-camera-panel');
+      if (!panel || panel.classList.contains('hidden')) return;
+      if (scanStream || scanCamStarting) return;
+
+      const video = document.getElementById('scan-video');
+      const fallback = document.getElementById('scan-cam-fallback');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fallback.classList.remove('hidden');
+        return;
+      }
+
+      scanCamStarting = true;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1280 } },
+          audio: false
+        });
+        if (!isScanTabActive() || panel.classList.contains('hidden')) {
+          stream.getTracks().forEach(tr => tr.stop());
+          return;
+        }
+        scanStream = stream;
+        video.srcObject = stream;
+        await video.play().catch(() => {});
+        fallback.classList.add('hidden');
+      } catch (err) {
+        console.warn('Kamera tidak bisa dibuka:', err);
+        fallback.classList.remove('hidden');
+      } finally {
+        scanCamStarting = false;
+      }
+    }
+
+    function stopScanCamera() {
+      if (scanStream) {
+        scanStream.getTracks().forEach(tr => tr.stop());
+        scanStream = null;
+      }
+      const video = document.getElementById('scan-video');
+      if (video) video.srcObject = null;
+    }
+
+    function openScanGallery() {
+      const inp = document.getElementById('ai-food-gallery-input');
+      if (inp) inp.click();
+    }
+
+    function captureScanPhoto() {
+      const video = document.getElementById('scan-video');
+      if (!scanStream || !video || !video.videoWidth) {
+        // Pratinjau kamera tidak aktif: buka kamera bawaan perangkat
+        const inp = document.getElementById('ai-food-camera-input');
+        if (inp) inp.click();
+        return;
+      }
+
+      const flash = document.getElementById('scan-flash');
+      if (flash) {
+        flash.style.opacity = '0.8';
+        setTimeout(() => { flash.style.opacity = '0'; }, 120);
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          showToast('Gagal mengambil foto. Coba lagi.', 'error');
+          return;
+        }
+        runAiFoodScan(blob);
+      }, 'image/jpeg', 0.9);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopScanCamera();
+      } else if (isScanTabActive()) {
+        startScanCamera();
+      }
+    });
+    window.addEventListener('pagehide', stopScanCamera);
+
+    async function handleAiFoodScan(event) {
+      const input = event.target;
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        await runAiFoodScan(file);
+      } finally {
+        input.value = '';
+      }
+    }
+
+    async function runAiFoodScan(file) {
       const loadingEl = document.getElementById('ai-scan-loading');
       const previewEl = document.getElementById('ai-preview-card');
       loadingEl.classList.remove('hidden');
       previewEl.classList.add('hidden');
+      setScanPanelVisible(false);
+      stopScanCamera();
+      let scanOk = false;
 
       try {
         const compressed = await compressPhotoFile(file, 800, 0.8);
@@ -2544,6 +2704,7 @@
         }
 
         previewEl.classList.remove('hidden');
+        scanOk = true;
         showToast('Analisis foto selesai! Silakan periksa sebelum disimpan.', 'success');
       } catch (err) {
         console.error('AI Scan Error:', err);
@@ -2555,7 +2716,10 @@
         }
       } finally {
         loadingEl.classList.add('hidden');
-        event.target.value = '';
+        if (!scanOk) {
+          setScanPanelVisible(true);
+          if (isScanTabActive()) startScanCamera();
+        }
       }
     }
 
@@ -2574,6 +2738,8 @@
 
     function closeAiPreviewCard() {
       document.getElementById('ai-preview-card').classList.add('hidden');
+      setScanPanelVisible(true);
+      if (isScanTabActive()) startScanCamera();
     }
 
     /**
