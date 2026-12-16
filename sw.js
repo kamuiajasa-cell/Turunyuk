@@ -36,5 +36,5 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     if (r.ok) msgs = await r.json();
   } catch (err) {}
   if (!msgs.length) msgs = [{ title: 'Turun Yuk', body: 'Ada pengingat untukmu.', tag: 'turunyuk-reminder' }];
-  await Promise.all(msgs.map(m => self.registration.showNotification(m.title, { body: m.body, tag: m.tag, renotify: true, icon: 'icons/apple-touch-icon.png', badge: 'icons/badge-96.png' })));
+  await Promise.all(msgs.map(m => self.registration.showNotification(m.title, { body: m.body, tag: m.tag, renotify: !m.silent, silent: !!m.silent, requireInteraction: !!m.silent, data: { url: './' }, icon: 'icons/apple-touch-icon.png', badge: 'icons/badge-96.png' })));
 })()));

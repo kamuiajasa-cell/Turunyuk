@@ -569,7 +569,7 @@
         <!-- 3b. GARIS WAKTU MAKAN -->
         <div class="card-main space-y-3">
           <div class="flex items-baseline justify-between gap-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Garis Waktu Makan</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Catatan Waktu Makan</p>
             <span id="home-meal-timeline-sub" class="text-[11px] text-[#76736A]"></span>
           </div>
           <div id="home-meal-timeline"></div>
@@ -2362,7 +2362,7 @@
       if (sessions.length === 0) {
         if (subEl) subEl.textContent = '';
         el.innerHTML = `<p class="text-xs text-[#76736A] py-3 text-center bg-[#F0EEE6] rounded-2xl">${
-          log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada garis waktunya.' : 'Belum ada makanan yang dicatat. Jam makan akan muncul di sini.'
+          log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada catatan waktunya.' : 'Belum ada makanan yang dicatat. Jam makan akan muncul di sini.'
         }</p>`;
         return;
       }
@@ -2403,7 +2403,7 @@
       }
       html += '</div>';
       if (untimed > 0) {
-        html += `<p class="text-[11px] text-[#76736A] mt-3">${untimed} item lama tanpa jam tidak ditampilkan di garis waktu.</p>`;
+        html += `<p class="text-[11px] text-[#76736A] mt-3">${untimed} item lama tanpa jam tidak ditampilkan di catatan waktu.</p>`;
       }
       el.innerHTML = html;
     }
@@ -4874,6 +4874,10 @@
         const res = await pushPost('sync', {
           endpoint: s.endpoint,
           offset: -new Date().getTimezoneOffset(),
+          progressMin: prefs.progressNotif ? prefs.progressRefreshMinutes : 0,
+          progressDay: today,
+          progress: (c => ({ title: c.title, body: c.pushBody }))(buildProgressNotifContent()),
+          progressNew: { title: `${Math.round(studioState.goals.dailyCalories).toLocaleString('id-ID')} kkal tersisa`, body: 'Belum ada catatan hari ini' },
           waterMin: prefs.waterIntervalMinutes,
           weightTime: prefs.weightReminderTime,
           lastWater: w.at || 0,
@@ -5098,7 +5102,8 @@
         : 'Berat belum dicatat';
 
       const body = `${mealTxt} • ${weightTxt}`;
-      return { title, body, sig: `${iso}|${title}|${mealTxt}|${weightTxt}` };
+      const pushBody = studioState.lastMealAt && log.foods.length ? `Makan ${formatClockHM(studioState.lastMealAt)} • ${weightTxt}` : `Belum makan • ${weightTxt}`;
+      return { title, body, pushBody, sig: `${iso}|${title}|${mealTxt}|${weightTxt}` };
     }
 
     async function closeProgressNotification() {
@@ -5162,12 +5167,14 @@
         }
         prefs.progressNotif = true;
         setNotifPrefs(prefs);
+        schedulePushSync();
         showToast('Notifikasi progres harian aktif.', 'success');
         updateProgressNotification(true);
       } else {
         prefs.progressNotif = false;
         setNotifPrefs(prefs);
         closeProgressNotification();
+        schedulePushSync();
         showToast('Notifikasi progres dimatikan.', 'info');
       }
     }

@@ -1,4 +1,4 @@
-// Web Push Turun Yuk: pengingat minum (05.00–21.00) & timbang
+// Web Push Turun Yuk: pengingat minum, jatah kalori (05.00–21.00) & timbang
 const HOSTS = ['fcm.googleapis.com', '.push.services.mozilla.com', '.push.apple.com', '.notify.windows.com'];
 const enc = new TextEncoder();
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -47,6 +47,15 @@ async function check(env, name) {
     state.weight = day;
     msgs.push({ title: 'Waktunya Timbang', body: 'Catat berat badan pagimu di Turun Yuk.', tag: 'turunyuk-weight' });
   }
+  const every = sub.progressMin || 0;
+  if (every > 0 && mins >= 300 && mins <= 1260) {
+    const start = now - (mins - 300) * 60000;
+    if (now - Math.max(start, state.progress || 0) >= every * 60000 - 60000) {
+      state.progress = now;
+      const p = sub.progressDay === day ? sub.progress : sub.progressNew;
+      if (p) msgs.push({ title: p.title, body: p.body, tag: 'turunyuk-progress', silent: true });
+    }
+  }
   if (msgs.length) await notify(env, id, sub.endpoint, state, msgs);
 }
 
@@ -66,7 +75,8 @@ export default {
     if (!b || !okEndpoint(b.endpoint)) return json({ error: 'data tidak valid' }, 400);
     const id = await idOf(b.endpoint);
     if (path === '/api/sync') {
-      const rec = JSON.stringify({ endpoint: b.endpoint, offset: Number(b.offset) || 0, waterMin: Number(b.waterMin) || 0, weightTime: String(b.weightTime || '07:00').slice(0, 5), lastWater: Number(b.lastWater) || 0, waterDone: String(b.waterDone || '').slice(0, 10), weighed: String(b.weighed || '').slice(0, 10) });
+      const txt = p => p && { title: String(p.title || '').slice(0, 80), body: String(p.body || '').slice(0, 160) };
+      const rec = JSON.stringify({ progressMin: Number(b.progressMin) || 0, progressDay: String(b.progressDay || '').slice(0, 10), progress: txt(b.progress), progressNew: txt(b.progressNew),  endpoint: b.endpoint, offset: Number(b.offset) || 0, waterMin: Number(b.waterMin) || 0, weightTime: String(b.weightTime || '07:00').slice(0, 5), lastWater: Number(b.lastWater) || 0, waterDone: String(b.waterDone || '').slice(0, 10), weighed: String(b.weighed || '').slice(0, 10) });
       if ((await env.PUSH.get('sub:' + id)) !== rec) await env.PUSH.put('sub:' + id, rec);
       return json({ ok: true });
     }
