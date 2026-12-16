@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F5F7F1" />
+  <meta name="theme-color" content="#FAF9F5" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="icons/favicon.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -22,15 +22,15 @@
         extend: {
           colors: {
             wellness: {
-              bg: '#F5F7F1',
+              bg: '#F0EEE6',
               surface: '#FFFFFF',
               primary: '#36734E',
               primaryDark: '#28563A',
               softGreen: '#E5EFE2',
               accentLime: '#C6DF8A',
-              textMain: '#20392C',
-              textSub: '#718174',
-              border: '#E6EBE3',
+              textMain: '#2A2823',
+              textSub: '#76736A',
+              border: '#E6E3D8',
               warning: '#D69A50',
               danger: '#C76B65'
             }
@@ -44,15 +44,15 @@
   </script>
   <style>
     :root {
-      --bg-main: #F5F7F1;
+      --bg-main: #F0EEE6;
       --surface: #FFFFFF;
       --primary: #36734E;
       --primary-dark: #28563A;
       --soft-green: #E5EFE2;
       --accent-lime: #C6DF8A;
-      --text-main: #20392C;
-      --text-sub: #718174;
-      --border-subtle: #E6EBE3;
+      --text-main: #2A2823;
+      --text-sub: #76736A;
+      --border-subtle: #E6E3D8;
       --warning: #D69A50;
       --danger: #C76B65;
     }
@@ -88,7 +88,7 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #F5F7F1;
+      background: #F0EEE6;
     }
     ::-webkit-scrollbar-thumb {
       background: #CBD5C8;
@@ -196,23 +196,51 @@
     }
   
 
+
+    /* ===== Tema minimalis (gaya hangat & datar) ===== */
+    html, body { background-color: #FAF9F5 !important; }
+    ::-webkit-scrollbar-track { background: #FAF9F5; }
+    body, button, input, select, textarea, svg text {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+    h1, h2, h3 { letter-spacing: -0.01em; }
+    .card-hero {
+      background: #36734E !important;
+      border-radius: 20px;
+      box-shadow: none !important;
+    }
+    .card-main, .card-secondary {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E3D8;
+      border-radius: 18px;
+      box-shadow: none !important;
+    }
+    .card-insight {
+      background-color: #F5F3EB !important;
+      border: 1px solid #E6E3D8 !important;
+      border-radius: 18px;
+    }
+    .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+    .rounded-\[24px\] { border-radius: 20px !important; }
+    #confirm-modal > div, #meal-time-modal > div, #onboarding-modal > div { box-shadow: 0 8px 30px rgba(42,40,35,.12) !important; }
+    input[type="range"]::-webkit-slider-thumb { box-shadow: none; }
   </style>
 </head>
-<body class="bg-[#F5F7F1] text-[#20392C] min-h-screen pb-28 md:pb-12 selection:bg-[#C6DF8A] selection:text-[#20392C]">
+<body class="bg-[#F0EEE6] text-[#2A2823] min-h-screen pb-28 md:pb-12 selection:bg-[#C6DF8A] selection:text-[#2A2823]">
 
   <!-- Container Notifikasi Toast -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Modal Konfirmasi Custom -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#20392C]/50 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6EBE3] rounded-[24px] max-w-md w-full p-5 sm:p-6 shadow-2xl">
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-md w-full p-5 sm:p-6 shadow-2xl">
       <div class="w-11 h-11 rounded-2xl bg-[#C76B65]/15 text-[#C76B65] flex items-center justify-center mb-3">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       </div>
-      <h3 id="confirm-title" class="text-lg font-bold text-[#20392C] mb-1.5">Konfirmasi</h3>
-      <p id="confirm-message" class="text-sm text-[#718174] mb-5 leading-relaxed">Apakah Anda yakin?</p>
+      <h3 id="confirm-title" class="text-lg font-bold text-[#2A2823] mb-1.5">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-[#76736A] mb-5 leading-relaxed">Apakah Anda yakin?</p>
       <div class="flex justify-end gap-2.5">
-        <button id="confirm-cancel" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-sm font-semibold transition">
+        <button id="confirm-cancel" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-sm font-semibold transition">
           Batal
         </button>
         <button id="confirm-ok" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#C76B65] hover:bg-[#b55a54] text-white text-sm font-bold transition">
@@ -224,43 +252,43 @@
 
 
   <!-- Modal Jam Makan Terakhir (pengganti prompt() bawaan) -->
-  <div id="meal-time-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#20392C]/50 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6EBE3] rounded-[24px] max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+  <div id="meal-time-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#20392C]">Jam Makan Terakhir</h3>
-          <p class="text-xs text-[#718174] mt-0.5">Dipakai untuk menghitung durasi jeda makan.</p>
+          <h3 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Jam Makan Terakhir</h3>
+          <p class="text-xs text-[#76736A] mt-0.5">Dipakai untuk menghitung durasi jeda makan.</p>
         </div>
-        <button type="button" onclick="closeLastMealModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#718174] hover:bg-[#F5F7F1] flex items-center justify-center transition">✕</button>
+        <button type="button" onclick="closeLastMealModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:bg-[#F0EEE6] flex items-center justify-center transition">✕</button>
       </div>
       <div class="flex flex-wrap gap-1.5">
         <button type="button" onclick="quickSetMealTimeOffset(0)" class="touch-target px-3 py-1.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">Baru saja</button>
-        <button type="button" onclick="quickSetMealTimeOffset(60)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-semibold transition">1 jam lalu</button>
-        <button type="button" onclick="quickSetMealTimeOffset(120)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-semibold transition">2 jam lalu</button>
+        <button type="button" onclick="quickSetMealTimeOffset(60)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-semibold transition">1 jam lalu</button>
+        <button type="button" onclick="quickSetMealTimeOffset(120)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-semibold transition">2 jam lalu</button>
       </div>
       <div>
-        <label for="meal-time-input" class="block text-xs font-bold text-[#20392C] mb-1.5">Atau pilih jam manual</label>
-        <input type="time" id="meal-time-input" class="touch-target tabular-nums w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+        <label for="meal-time-input" class="block text-xs font-bold text-[#2A2823] mb-1.5">Atau pilih jam manual</label>
+        <input type="time" id="meal-time-input" class="touch-target tabular-nums w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeLastMealModal()" class="touch-target px-4 py-2.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-sm font-semibold transition">Batal</button>
+        <button type="button" onclick="closeLastMealModal()" class="touch-target px-4 py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-sm font-semibold transition">Batal</button>
         <button type="button" onclick="saveLastMealTimeModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white text-sm font-bold transition">Simpan</button>
       </div>
     </div>
   </div>
 
   <!-- Modal Onboarding Bertahap untuk Pemula -->
-  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#20392C]/60 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6EBE3] rounded-[24px] max-w-lg w-full p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E6EBE3]">
+  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/60 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-lg w-full p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E6E3D8]">
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E5EFE2] text-[#36734E]">
             Langkah Awal • <span id="onboard-step-indicator">1 dari 2</span>
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#20392C] mt-2">Selamat Datang di Turun Yuk</h2>
-          <p class="text-xs sm:text-sm text-[#718174] mt-1">Pendamping santai & terukur untuk mencapai berat badan sehat tanpa menyiksa diri.</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#2A2823] mt-2">Selamat Datang di Turun Yuk</h2>
+          <p class="text-xs sm:text-sm text-[#76736A] mt-1">Pendamping santai & terukur untuk mencapai berat badan sehat tanpa menyiksa diri.</p>
         </div>
-        <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target p-2 rounded-xl text-[#718174] hover:text-[#20392C] hover:bg-[#F5F7F1] transition shrink-0" title="Tutup & pakai bawaan">
+        <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target p-2 rounded-xl text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition shrink-0" title="Tutup & pakai bawaan">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -268,31 +296,31 @@
       <!-- Langkah 1: Kenalan & Target Berat -->
       <div id="onboard-step-1" class="space-y-4 mt-4">
         <div>
-          <label for="onboard-name" class="block text-xs font-bold text-[#20392C] mb-1.5">Nama Panggilan (Opsional)</label>
-          <input type="text" id="onboard-name" placeholder="Contoh: Raka atau Nadia" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+          <label for="onboard-name" class="block text-xs font-bold text-[#2A2823] mb-1.5">Nama Panggilan (Opsional)</label>
+          <input type="text" id="onboard-name" placeholder="Contoh: Raka atau Nadia" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label for="onboard-start-weight" class="block text-xs font-bold text-[#20392C] mb-1.5">Berat Awal (kg)</label>
-            <input type="number" step="0.1" id="onboard-start-weight" value="83" placeholder="83.0" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <label for="onboard-start-weight" class="block text-xs font-bold text-[#2A2823] mb-1.5">Berat Awal (kg)</label>
+            <input type="number" step="0.1" id="onboard-start-weight" value="83" placeholder="83.0" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
           </div>
           <div>
-            <label for="onboard-target-weight" class="block text-xs font-bold text-[#20392C] mb-1.5">Target Berat (kg)</label>
-            <input type="number" step="0.1" id="onboard-target-weight" value="75" placeholder="75.0" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <label for="onboard-target-weight" class="block text-xs font-bold text-[#2A2823] mb-1.5">Target Berat (kg)</label>
+            <input type="number" step="0.1" id="onboard-target-weight" value="75" placeholder="75.0" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E] focus:bg-white" />
           </div>
           <div>
-            <label for="onboard-weeks" class="block text-xs font-bold text-[#20392C] mb-1.5">Durasi (Minggu)</label>
-            <input type="number" min="2" max="52" id="onboard-weeks" value="12" placeholder="12" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <label for="onboard-weeks" class="block text-xs font-bold text-[#2A2823] mb-1.5">Durasi (Minggu)</label>
+            <input type="number" min="2" max="52" id="onboard-weeks" value="12" placeholder="12" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
           </div>
         </div>
 
-        <div class="bg-[#E5EFE2]/70 border border-[#C6DF8A] rounded-2xl p-3.5 text-xs text-[#20392C] flex items-center justify-between gap-3">
+        <div class="bg-[#E5EFE2]/70 border border-[#C6DF8A] rounded-2xl p-3.5 text-xs text-[#2A2823] flex items-center justify-between gap-3">
           <div>
             <p class="font-bold text-[#28563A]">Laju Aman Pemula: 0,5 – 0,7 kg/minggu</p>
-            <p class="text-[#718174] mt-0.5">Contoh ideal: turun 8 kg dalam 12 minggu terasa ringan dan berkelanjutan.</p>
+            <p class="text-[#76736A] mt-0.5">Contoh ideal: turun 8 kg dalam 12 minggu terasa ringan dan berkelanjutan.</p>
           </div>
-          <button type="button" onclick="applyRecommendedOnboardingValues()" class="touch-target px-3 py-2 rounded-xl bg-white hover:bg-[#F5F7F1] border border-[#36734E]/30 text-[#36734E] font-bold text-xs shrink-0 transition">
+          <button type="button" onclick="applyRecommendedOnboardingValues()" class="touch-target px-3 py-2 rounded-xl bg-white hover:bg-[#F0EEE6] border border-[#36734E]/30 text-[#36734E] font-bold text-xs shrink-0 transition">
             Pakai Contoh
           </button>
         </div>
@@ -301,7 +329,7 @@
           <button type="button" onclick="goOnboardingStep(2)" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
             Lanjut ke Target Nutrisi →
           </button>
-          <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target py-3 px-4 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#718174] font-semibold text-sm transition">
+          <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target py-3 px-4 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#76736A] font-semibold text-sm transition">
             Lewati
           </button>
         </div>
@@ -311,23 +339,23 @@
       <div id="onboard-step-2" class="hidden space-y-4 mt-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="onboard-calories" class="block text-xs font-bold text-[#20392C] mb-1.5">Batas Kalori Harian (kkal)</label>
-            <input type="number" step="25" id="onboard-calories" value="1850" placeholder="1850" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
-            <p class="text-[11px] text-[#718174] mt-1">Energi makan harian agar berat turun stabil.</p>
+            <label for="onboard-calories" class="block text-xs font-bold text-[#2A2823] mb-1.5">Batas Kalori Harian (kkal)</label>
+            <input type="number" step="25" id="onboard-calories" value="1850" placeholder="1850" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <p class="text-[11px] text-[#76736A] mt-1">Energi makan harian agar berat turun stabil.</p>
           </div>
           <div>
-            <label for="onboard-protein" class="block text-xs font-bold text-[#20392C] mb-1.5">Target Protein Harian (gram)</label>
-            <input type="number" step="5" id="onboard-protein" value="115" placeholder="115" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E] focus:bg-white" />
-            <p class="text-[11px] text-[#718174] mt-1">Membantu kenyang lebih lama & menjaga otot.</p>
+            <label for="onboard-protein" class="block text-xs font-bold text-[#2A2823] mb-1.5">Target Protein Harian (gram)</label>
+            <input type="number" step="5" id="onboard-protein" value="115" placeholder="115" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <p class="text-[11px] text-[#76736A] mt-1">Membantu kenyang lebih lama & menjaga otot.</p>
           </div>
         </div>
 
-        <div class="bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3.5 text-xs text-[#718174] leading-relaxed">
-          Tenang, semua angka ini bisa kamu ubah kapan saja di tab <strong class="text-[#20392C]">Profil</strong> atau dihitung otomatis berdasarkan tinggi, umur, dan aktivitasmu.
+        <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 text-xs text-[#76736A] leading-relaxed">
+          Tenang, semua angka ini bisa kamu ubah kapan saja di tab <strong class="text-[#2A2823]">Profil</strong> atau dihitung otomatis berdasarkan tinggi, umur, dan aktivitasmu.
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button type="button" onclick="goOnboardingStep(1)" class="touch-target py-3 px-4 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] font-semibold text-sm transition">
+          <button type="button" onclick="goOnboardingStep(1)" class="touch-target py-3 px-4 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] font-semibold text-sm transition">
             ← Kembali
           </button>
           <button type="button" onclick="saveOnboardingSetup()" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition shadow-md">
@@ -343,14 +371,14 @@
 
     <!-- Desktop Sidebar Navigation (Tersembunyi di Mobile) -->
     <aside class="hidden md:flex md:flex-col md:w-64 md:shrink-0">
-      <div class="sticky top-6 bg-white border border-[#E6EBE3] rounded-[24px] p-5 shadow-sm space-y-6">
+      <div class="sticky top-6 bg-white border border-[#E6E3D8] rounded-[24px] p-5 shadow-sm space-y-6">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-[#36734E] text-white flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
           <div>
-            <span class="font-extrabold text-base tracking-tight text-[#20392C] block leading-tight">Turun Yuk</span>
-            <span id="sidebar-goal-badge" class="text-xs font-medium text-[#718174]">83 → 75 kg</span>
+            <span class="font-extrabold text-base tracking-tight text-[#2A2823] block leading-tight">Turun Yuk</span>
+            <span id="sidebar-goal-badge" class="text-xs font-medium text-[#76736A]">83 → 75 kg</span>
           </div>
         </div>
 
@@ -360,17 +388,17 @@
             <span>Beranda</span>
           </button>
 
-          <button type="button" id="desk-nav-catat" onclick="switchTab('catat')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#718174] hover:text-[#20392C] hover:bg-[#F5F7F1] transition">
+          <button type="button" id="desk-nav-catat" onclick="switchTab('catat')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Catat</span>
           </button>
 
-          <button type="button" id="desk-nav-progres" onclick="switchTab('progres')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#718174] hover:text-[#20392C] hover:bg-[#F5F7F1] transition">
+          <button type="button" id="desk-nav-progres" onclick="switchTab('progres')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span>Progres</span>
           </button>
 
-          <button type="button" id="desk-nav-profil" onclick="switchTab('profil')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#718174] hover:text-[#20392C] hover:bg-[#F5F7F1] transition">
+          <button type="button" id="desk-nav-profil" onclick="switchTab('profil')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             <span>Profil</span>
           </button>
@@ -381,14 +409,14 @@
           <span>Scan Foto Makanan</span>
         </button>
 
-        <div class="pt-4 border-t border-[#E6EBE3]">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#718174] mb-1.5">Tanggal Aktif</p>
-          <div class="flex items-center justify-between bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-1.5">
-            <button type="button" onclick="shiftActiveDate(-1)" class="p-1.5 rounded-lg text-[#718174] hover:text-[#20392C]" title="Hari Sebelumnya">
+        <div class="pt-4 border-t border-[#E6E3D8]">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#76736A] mb-1.5">Tanggal Aktif</p>
+          <div class="flex items-center justify-between bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-1.5">
+            <button type="button" onclick="shiftActiveDate(-1)" class="p-1.5 rounded-lg text-[#76736A] hover:text-[#2A2823]" title="Hari Sebelumnya">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <span id="sidebar-date-label" class="text-xs font-bold text-[#20392C]">-</span>
-            <button type="button" onclick="shiftActiveDate(1)" class="p-1.5 rounded-lg text-[#718174] hover:text-[#20392C]" title="Hari Berikutnya">
+            <span id="sidebar-date-label" class="text-xs font-bold text-[#2A2823]">-</span>
+            <button type="button" onclick="shiftActiveDate(1)" class="p-1.5 rounded-lg text-[#76736A] hover:text-[#2A2823]" title="Hari Berikutnya">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
@@ -408,12 +436,12 @@
         <!-- 1. HEADER PERSONAL (Bersih & Minimalis) -->
         <header class="flex items-center justify-between gap-3 pt-1 lg:col-span-12">
           <div class="min-w-0">
-            <p id="home-time-greeting" class="text-xs font-semibold text-[#718174]">Selamat pagi</p>
-            <h1 id="home-user-title" class="text-xl sm:text-2xl font-extrabold text-[#20392C] tracking-tight truncate">Ringkasan Hari Ini</h1>
+            <p id="home-time-greeting" class="text-xs font-semibold text-[#76736A]">Selamat pagi</p>
+            <h1 id="home-user-title" class="text-xl sm:text-2xl font-extrabold text-[#2A2823] tracking-tight truncate">Ringkasan Hari Ini</h1>
             <p id="home-active-date-display" class="text-xs font-medium text-[#36734E] mt-0.5">-</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="jumpToTodayDate()" id="btn-home-today" class="touch-target px-3 py-2 rounded-xl bg-white border border-[#E6EBE3] text-xs font-bold text-[#36734E] hover:bg-[#E5EFE2] transition hidden">
+            <button type="button" onclick="jumpToTodayDate()" id="btn-home-today" class="touch-target px-3 py-2 rounded-xl bg-white border border-[#E6E3D8] text-xs font-bold text-[#36734E] hover:bg-[#E5EFE2] transition hidden">
               Hari Ini
             </button>
           </div>
@@ -436,7 +464,7 @@
                 <span id="hero-weight-badge" class="ml-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">Rata-rata 7H</span>
               </div>
             </div>
-            <button type="button" onclick="openQuickLogSection('sec-catat-berat')" class="touch-target px-4 py-2.5 rounded-xl bg-[#C6DF8A] hover:bg-[#b8d674] text-[#20392C] font-bold text-xs sm:text-sm transition shrink-0 shadow-sm">
+            <button type="button" onclick="openQuickLogSection('sec-catat-berat')" class="touch-target px-4 py-2.5 rounded-xl bg-[#C6DF8A] hover:bg-[#b8d674] text-[#2A2823] font-bold text-xs sm:text-sm transition shrink-0 shadow-sm">
               Catat Berat
             </button>
           </div>
@@ -472,11 +500,11 @@
         <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
         <div class="card-main p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#20392C]">Catat Instan</span>
-            <span class="text-[11px] text-[#718174]">Tulis singkat atau foto makanan, langsung beres</span>
+            <span class="text-xs font-extrabold text-[#2A2823]">Catat Instan</span>
+            <span class="text-[11px] text-[#76736A]">Tulis singkat atau foto makanan, langsung beres</span>
           </div>
           <div class="flex items-center gap-2">
-            <input type="text" id="home-quick-drop-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: Nasi ayam + teh tawar, lari 3 km, BB 82.4..." class="touch-target flex-1 min-w-0 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <input type="text" id="home-quick-drop-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: Nasi ayam + teh tawar, lari 3 km, BB 82.4..." class="touch-target flex-1 min-w-0 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
             <button type="button" onclick="triggerHomePhotoScan()" aria-label="Scan Foto Makanan" title="Foto makanan" class="touch-target w-11 h-11 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] flex items-center justify-center shrink-0 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </button>
@@ -493,16 +521,16 @@
             <div class="min-w-0 flex items-start gap-4">
               <div id="home-cal-ring" class="shrink-0"></div>
               <div class="min-w-0">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#718174]">Nutrisi Harian</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Nutrisi Harian</p>
               <div class="flex items-baseline gap-2 mt-1">
-                <span id="home-cal-remaining" class="text-3xl sm:text-4xl font-extrabold text-[#20392C] tracking-tight">1850</span>
+                <span id="home-cal-remaining" class="text-3xl sm:text-4xl font-extrabold text-[#2A2823] tracking-tight">1850</span>
                 <span id="home-cal-remaining-label" class="text-xs sm:text-sm font-semibold text-[#36734E]">kkal tersisa</span>
               </div>
-              <p id="home-cal-sub" class="text-xs text-[#718174] mt-0.5">0 dimakan dari jatah 1.850 kkal</p>
+              <p id="home-cal-sub" class="text-xs text-[#76736A] mt-0.5">0 dimakan dari jatah 1.850 kkal</p>
               <div id="home-cal-bonus-pill" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#28563A] text-[11px] font-bold">
                 <span>+0 kkal bonus aktivitas</span>
               </div>
-              <div id="home-last-meal-row" class="mt-2 pt-2 border-t border-[#E6EBE3] flex flex-wrap items-center gap-2 text-xs text-[#718174]">
+              <div id="home-last-meal-row" class="mt-2 pt-2 border-t border-[#E6E3D8] flex flex-wrap items-center gap-2 text-xs text-[#76736A]">
                 <span id="home-last-meal-text">Makan terakhir: belum tercatat</span>
                 <button type="button" onclick="adjustLastMealTime()" class="text-[11px] font-bold text-[#36734E] hover:underline shrink-0">Ubah jam</button>
               </div>
@@ -515,23 +543,23 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
             <!-- Bar Kalori -->
-            <div class="bg-[#F5F7F1] rounded-2xl p-3.5 space-y-2">
+            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#20392C]">Kalori Masuk</span>
-                <span class="font-semibold text-[#718174]"><span id="home-cal-used" class="text-[#20392C] font-bold">0</span> / <span id="home-cal-limit">1850</span> kkal</span>
+                <span class="font-bold text-[#2A2823]">Kalori Masuk</span>
+                <span class="font-semibold text-[#76736A]"><span id="home-cal-used" class="text-[#2A2823] font-bold">0</span> / <span id="home-cal-limit">1850</span> kkal</span>
               </div>
-              <div class="w-full h-2.5 bg-[#E6EBE3] rounded-full overflow-hidden">
+              <div class="w-full h-2.5 bg-[#E6E3D8] rounded-full overflow-hidden">
                 <div id="home-cal-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
             <!-- Bar Protein -->
-            <div class="bg-[#F5F7F1] rounded-2xl p-3.5 space-y-2">
+            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#20392C]">Protein</span>
-                <span class="font-semibold text-[#718174]"><span id="home-prot-used" class="text-[#20392C] font-bold">0</span> / <span id="home-prot-target">115</span> g</span>
+                <span class="font-bold text-[#2A2823]">Protein</span>
+                <span class="font-semibold text-[#76736A]"><span id="home-prot-used" class="text-[#2A2823] font-bold">0</span> / <span id="home-prot-target">115</span> g</span>
               </div>
-              <div class="w-full h-2.5 bg-[#E6EBE3] rounded-full overflow-hidden">
+              <div class="w-full h-2.5 bg-[#E6E3D8] rounded-full overflow-hidden">
                 <div id="home-prot-bar" class="h-full bg-[#5C8D70] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
@@ -549,12 +577,21 @@
           <div id="ns-list" class="space-y-3"></div>
         </div>
 
+        <details id="home-more" class="card-main group">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <div>
+              <h2 class="text-base text-[#2A2823]">Kebiasaan &amp; Pemulihan</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Ketuk untuk melihat ringkasan hari ini</p>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-[#76736A] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="mt-4">
         <!-- 6. KEBIASAAN HARIAN (Ringkas di Beranda) -->
-        <div class="card-main space-y-3.5">
+        <div class="space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-extrabold text-[#20392C]">Kebiasaan Harian</h2>
-              <p id="home-habit-counter" class="text-xs text-[#718174] mt-0.5">0 dari 0 kebiasaan selesai</p>
+              <h2 class="text-base font-extrabold text-[#2A2823]">Kebiasaan Harian</h2>
+              <p id="home-habit-counter" class="text-xs text-[#76736A] mt-0.5">0 dari 0 kebiasaan selesai</p>
             </div>
             <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="touch-target px-3 py-2 rounded-xl text-xs font-bold text-[#36734E] hover:bg-[#E5EFE2] transition">
               Lihat Semua →
@@ -567,30 +604,32 @@
         </div>
 
         <!-- 7. RINGKASAN PEMULIHAN & AKTIVITAS -->
-        <div class="card-main space-y-3">
+        <div class="space-y-3 pt-4 mt-4 border-t border-[#E6E3D8]">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-[#20392C]">Pemulihan & Aktivitas</h2>
+            <h2 class="text-base font-extrabold text-[#2A2823]">Pemulihan & Aktivitas</h2>
             <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="text-xs font-bold text-[#36734E] hover:underline">
               Lihat Detail →
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="openQuickLogSection('sec-catat-pemulihan')" class="bg-[#F5F7F1] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
-              <p class="text-[11px] font-medium text-[#718174]">Tidur Semalam</p>
-              <p id="home-rec-sleep" class="text-sm sm:text-base font-extrabold text-[#20392C] mt-1">Belum diisi</p>
+            <button type="button" onclick="openQuickLogSection('sec-catat-pemulihan')" class="bg-[#F0EEE6] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
+              <p class="text-[11px] font-medium text-[#76736A]">Tidur Semalam</p>
+              <p id="home-rec-sleep" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-1">Belum diisi</p>
             </button>
-            <button type="button" onclick="openQuickLogSection('sec-catat-pemulihan')" class="bg-[#F5F7F1] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
-              <p class="text-[11px] font-medium text-[#718174]">Minum Hari Ini</p>
+            <button type="button" onclick="openQuickLogSection('sec-catat-pemulihan')" class="bg-[#F0EEE6] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
+              <p class="text-[11px] font-medium text-[#76736A]">Minum Hari Ini</p>
               <p id="home-rec-water" class="text-sm sm:text-base font-extrabold text-[#36734E] mt-1">0 L</p>
             </button>
-            <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="bg-[#F5F7F1] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
-              <p class="text-[11px] font-medium text-[#718174]">Aktivitas</p>
-              <p id="home-rec-activity" class="text-sm sm:text-base font-extrabold text-[#20392C] mt-1">0 kkal</p>
+            <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="bg-[#F0EEE6] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
+              <p class="text-[11px] font-medium text-[#76736A]">Aktivitas</p>
+              <p id="home-rec-activity" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-1">0 kkal</p>
               <p id="home-rec-activity-bonus" class="text-[10px] font-semibold text-[#36734E] mt-0.5">+0 kuota makan</p>
             </button>
           </div>
         </div>
 
+          </div>
+        </details>
               </div>
 </div>
       </section>
@@ -603,16 +642,16 @@
         <!-- 1. TANGGAL PENCATATAN -->
         <div class="card-main flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#718174]">Tanggal Pencatatan</p>
-            <p id="catat-friendly-date" class="text-base font-extrabold text-[#20392C] mt-0.5">-</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#76736A]">Tanggal Pencatatan</p>
+            <p id="catat-friendly-date" class="text-base font-extrabold text-[#2A2823] mt-0.5">-</p>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="shiftActiveDate(-1)" class="touch-target w-11 h-11 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] flex items-center justify-center text-[#20392C] transition" title="Hari Sebelumnya">
+            <button type="button" onclick="shiftActiveDate(-1)" class="touch-target w-11 h-11 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] flex items-center justify-center text-[#2A2823] transition" title="Hari Sebelumnya">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <input type="date" id="global-active-date" onchange="handleDateInputChange()" class="touch-target bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-            <button type="button" onclick="shiftActiveDate(1)" class="touch-target w-11 h-11 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] flex items-center justify-center text-[#20392C] transition" title="Hari Berikutnya">
+            <input type="date" id="global-active-date" onchange="handleDateInputChange()" class="touch-target bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+            <button type="button" onclick="shiftActiveDate(1)" class="touch-target w-11 h-11 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] flex items-center justify-center text-[#2A2823] transition" title="Hari Berikutnya">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
             <button type="button" onclick="jumpToTodayDate()" class="touch-target px-3 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">
@@ -625,16 +664,16 @@
         <div id="sec-catat-berat" class="card-main space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Berat Badan Pagi</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Timbang setelah bangun sebelum makan.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Berat Badan Pagi</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Timbang setelah bangun sebelum makan.</p>
             </div>
-            <span id="weight-saved-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Belum dicatat</span>
+            <span id="weight-saved-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]">Belum dicatat</span>
           </div>
 
           <div class="flex items-stretch gap-2.5">
             <div class="relative flex-1">
-              <input type="number" step="0.1" min="30" max="250" id="morning-weight-input" placeholder="82.5" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-4 py-3 text-2xl font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white pr-12" />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-[#718174]">kg</span>
+              <input type="number" step="0.1" min="30" max="250" id="morning-weight-input" placeholder="82.5" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-4 py-3 text-2xl font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white pr-12" />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-[#76736A]">kg</span>
             </div>
             <button type="button" onclick="saveMorningWeight()" class="touch-target px-6 py-3 rounded-2xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition shrink-0">
               Simpan
@@ -642,13 +681,13 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="nudgeWeightInput(-0.1)" class="touch-target px-4 py-2 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-bold tabular-nums transition">− 0.1</button>
-            <button type="button" onclick="nudgeWeightInput(0.1)" class="touch-target px-4 py-2 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-bold tabular-nums transition">+ 0.1</button>
+            <button type="button" onclick="nudgeWeightInput(-0.1)" class="touch-target px-4 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold tabular-nums transition">− 0.1</button>
+            <button type="button" onclick="nudgeWeightInput(0.1)" class="touch-target px-4 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold tabular-nums transition">+ 0.1</button>
             <button type="button" id="btn-use-last-weight" onclick="useLastWeight()" class="touch-target hidden px-4 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold tabular-nums transition">Pakai terakhir</button>
           </div>
 
-          <div class="bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-            <span class="text-[#718174]">Rata-rata 7 hari (tren stabil):</span>
+          <div class="bg-[#F0EEE6] rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="text-[#76736A]">Rata-rata 7 hari (tren stabil):</span>
             <span id="card-avg7-weight" class="font-extrabold text-[#36734E] text-sm">83.0 kg</span>
           </div>
         </div>
@@ -657,17 +696,17 @@
         <details class="card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 class="text-base font-extrabold text-[#20392C]">Catatan Bebas AI</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Tulis cerita harimu sekaligus, biar sistem pecah otomatis.</p>
+              <h2 class="text-base font-extrabold text-[#2A2823]">Catatan Bebas AI</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Tulis cerita harimu sekaligus, biar sistem pecah otomatis.</p>
               <p class="text-[11px] font-semibold text-[#36734E] mt-1">Ketuk untuk menulis</p>
             </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
               <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
           </summary>
 
-          <div class="space-y-3 mt-3.5 pt-3.5 border-t border-[#E6EBE3]">
-            <textarea id="txt-diary" rows="3" placeholder="Contoh: BB 82,4. Sarapan nasi goreng + telur, siang soto ayam, lari 3 km, tidur 7 jam, minum 8 gelas, tanpa gorengan" class="w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-3.5 py-3 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white leading-relaxed"></textarea>
+          <div class="space-y-3 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
+            <textarea id="txt-diary" rows="3" placeholder="Contoh: BB 82,4. Sarapan nasi goreng + telur, siang soto ayam, lari 3 km, tidur 7 jam, minum 8 gelas, tanpa gorengan" class="w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-3 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white leading-relaxed"></textarea>
             <p id="diary-key-hint" class="text-xs"></p>
             <button id="btn-diary" type="button" onclick="analyzeDiaryText()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
               Analisis Catatan
@@ -680,8 +719,8 @@
         <div id="sec-catat-makanan" class="card-main space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Makanan & Nutrisi</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Pilih preset cepat atau isi manual. Scan foto ada di tab Scan.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Makanan & Nutrisi</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Pilih preset cepat atau isi manual. Scan foto ada di tab Scan.</p>
             </div>
             <span id="ai-api-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]">
               <span class="w-2 h-2 rounded-full bg-[#36734E]"></span>
@@ -690,28 +729,28 @@
           </div>
 
           <!-- Strip Status Nutrisi Ringkas (1 baris padat + 2 bar tipis) -->
-          <div class="bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3.5 space-y-2.5">
+          <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
-                <span class="text-[#718174]">Kalori: </span>
-                <strong class="text-[#20392C]"><span id="food-cal-used">0</span> / <span id="food-cal-limit">1850</span> kkal</strong>
+                <span class="text-[#76736A]">Kalori: </span>
+                <strong class="text-[#2A2823]"><span id="food-cal-used">0</span> / <span id="food-cal-limit">1850</span> kkal</strong>
                 <span id="food-cal-bonus-info" class="text-[11px] text-[#36734E] font-semibold ml-1"></span>
               </div>
               <span id="food-cal-status" class="font-extrabold text-[#36734E]">Sisa 1850 kkal</span>
             </div>
-            <div class="w-full h-2 bg-[#E6EBE3] rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-[#E6E3D8] rounded-full overflow-hidden">
               <div id="food-cal-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
 
             <div class="flex items-center justify-between gap-2 text-xs pt-1">
               <div>
-                <span class="text-[#718174]">Protein: </span>
-                <strong class="text-[#20392C]"><span id="food-prot-used">0</span> / <span id="food-prot-target">115</span> g</strong>
-                <span id="food-prot-pct" class="text-[11px] text-[#718174] ml-1">(0%)</span>
+                <span class="text-[#76736A]">Protein: </span>
+                <strong class="text-[#2A2823]"><span id="food-prot-used">0</span> / <span id="food-prot-target">115</span> g</strong>
+                <span id="food-prot-pct" class="text-[11px] text-[#76736A] ml-1">(0%)</span>
               </div>
               <span id="food-prot-status" class="font-bold text-[#D69A50]">Kurang 115g</span>
             </div>
-            <div class="w-full h-2 bg-[#E6EBE3] rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-[#E6E3D8] rounded-full overflow-hidden">
               <div id="food-prot-bar" class="h-full bg-[#5C8D70] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
@@ -719,7 +758,7 @@
           <!-- Preset Makanan Cepat -->
           <div>
             <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-bold text-[#20392C]">Tambah Cepat dari Preset</p>
+              <p class="text-xs font-bold text-[#2A2823]">Tambah Cepat dari Preset</p>
               <button type="button" onclick="switchTab('profil')" class="text-xs font-bold text-[#36734E] hover:underline">+ Atur Preset</button>
             </div>
             <div id="quick-food-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -728,12 +767,12 @@
           </div>
 
           <!-- Input Manual -->
-          <div class="bg-[#F5F7F1] rounded-2xl p-3.5 space-y-2.5">
-            <p class="text-xs font-bold text-[#20392C]">Input Manual Makanan Lain</p>
+          <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2.5">
+            <p class="text-xs font-bold text-[#2A2823]">Input Manual Makanan Lain</p>
             <div class="grid grid-cols-12 gap-2">
-              <input type="text" id="manual-food-name" placeholder="Nama makanan (mis: Soto ayam)" class="touch-target col-span-12 sm:col-span-5 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-              <input type="number" id="manual-food-cal" placeholder="Kalori (kkal)" class="touch-target col-span-5 sm:col-span-3 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-              <input type="number" id="manual-food-prot" placeholder="Protein (g)" class="touch-target col-span-4 sm:col-span-2 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <input type="text" id="manual-food-name" placeholder="Nama makanan (mis: Soto ayam)" class="touch-target col-span-12 sm:col-span-5 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <input type="number" id="manual-food-cal" placeholder="Kalori (kkal)" class="touch-target col-span-5 sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <input type="number" id="manual-food-prot" placeholder="Protein (g)" class="touch-target col-span-4 sm:col-span-2 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
               <button type="button" onclick="addManualFood()" class="touch-target col-span-3 sm:col-span-2 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
                 Tambah
               </button>
@@ -742,7 +781,7 @@
 
           <!-- Daftar Makanan Tercatat -->
           <div>
-            <p class="text-xs font-bold text-[#20392C] mb-2">Daftar Makanan Tercatat (<span id="logged-food-count">0</span>)</p>
+            <p class="text-xs font-bold text-[#2A2823] mb-2">Daftar Makanan Tercatat (<span id="logged-food-count">0</span>)</p>
             <div id="logged-food-list" class="space-y-2 max-h-64 overflow-y-auto pr-0.5">
               <!-- Diisi via JS -->
             </div>
@@ -753,30 +792,30 @@
         <div id="sec-catat-aktivitas" class="card-main space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Aktivitas & Kebiasaan</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Setiap olahraga memberi <strong class="text-[#36734E]">+50% kalori terbakar</strong> ke jatah makan harianmu.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Aktivitas & Kebiasaan</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Setiap olahraga memberi <strong class="text-[#36734E]">+50% kalori terbakar</strong> ke jatah makan harianmu.</p>
             </div>
             <span id="activity-bonus-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#E5EFE2] text-[#28563A]">+0 kkal jatah makan</span>
           </div>
 
           <!-- Blok A: Olahraga & Aktivitas Fisik -->
-          <div class="bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3.5 space-y-3">
+          <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-[#20392C]">Olahraga & Aktivitas Fisik Hari Ini</p>
-              <span id="activity-burned-total" class="text-[11px] font-bold text-[#718174]">0 kkal terbakar</span>
+              <p class="text-xs font-bold text-[#2A2823]">Olahraga & Aktivitas Fisik Hari Ini</p>
+              <span id="activity-burned-total" class="text-[11px] font-bold text-[#76736A]">0 kkal terbakar</span>
             </div>
 
             <!-- Preset cepat olahraga -->
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="quickAddSportActivity('Jalan kaki 30 menit', 120)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6EBE3] text-xs font-semibold text-[#20392C] transition">+ Jalan 30m (120 kkal)</button>
-              <button type="button" onclick="quickAddSportActivity('Lari santai 3 km', 210)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6EBE3] text-xs font-semibold text-[#20392C] transition">+ Lari 3 km (210 kkal)</button>
-              <button type="button" onclick="quickAddSportActivity('Latihan kekuatan 20m', 100)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6EBE3] text-xs font-semibold text-[#20392C] transition">+ Kekuatan 20m (100 kkal)</button>
+              <button type="button" onclick="quickAddSportActivity('Jalan kaki 30 menit', 120)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6E3D8] text-xs font-semibold text-[#2A2823] transition">+ Jalan 30m (120 kkal)</button>
+              <button type="button" onclick="quickAddSportActivity('Lari santai 3 km', 210)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6E3D8] text-xs font-semibold text-[#2A2823] transition">+ Lari 3 km (210 kkal)</button>
+              <button type="button" onclick="quickAddSportActivity('Latihan kekuatan 20m', 100)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6E3D8] text-xs font-semibold text-[#2A2823] transition">+ Kekuatan 20m (100 kkal)</button>
             </div>
 
             <!-- Input manual aktivitas -->
             <div class="grid grid-cols-12 gap-2">
-              <input type="text" id="manual-act-name" placeholder="Aktivitas lain (mis: Bersepeda 30 menit)" class="touch-target col-span-12 sm:col-span-6 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-              <input type="number" id="manual-act-kcal" placeholder="Kalori terbakar (kkal)" class="touch-target col-span-7 sm:col-span-4 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <input type="text" id="manual-act-name" placeholder="Aktivitas lain (mis: Bersepeda 30 menit)" class="touch-target col-span-12 sm:col-span-6 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <input type="number" id="manual-act-kcal" placeholder="Kalori terbakar (kkal)" class="touch-target col-span-7 sm:col-span-4 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
               <button type="button" onclick="addManualActivity()" class="touch-target col-span-5 sm:col-span-2 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
                 Catat
               </button>
@@ -789,34 +828,34 @@
           <!-- Blok B: Checklist Kebiasaan Harian -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#20392C]">Checklist Kebiasaan Harian</span>
+              <span class="text-xs font-bold text-[#2A2823]">Checklist Kebiasaan Harian</span>
               <button type="button" onclick="toggleQuickAddHabitBox()" class="touch-target px-3 py-1.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-xs font-bold text-[#36734E] transition">
                 + Kebiasaan Baru
               </button>
             </div>
 
             <!-- Form Tambah Kebiasaan Cepat -->
-            <div id="inline-add-habit-box" class="hidden bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3.5 space-y-2.5 tab-fade">
-              <p class="text-xs font-bold text-[#20392C]">Tambah Kebiasaan Baru</p>
+            <div id="inline-add-habit-box" class="hidden bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 space-y-2.5 tab-fade">
+              <p class="text-xs font-bold text-[#2A2823]">Tambah Kebiasaan Baru</p>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input type="text" id="inline-habit-title" placeholder="Contoh: Jalan kaki 6.000 langkah" class="touch-target sm:col-span-6 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="inline-habit-cal" placeholder="Kalori terbakar (0 jika non-olahraga)" class="touch-target sm:col-span-3 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                <input type="text" id="inline-habit-title" placeholder="Contoh: Jalan kaki 6.000 langkah" class="touch-target sm:col-span-6 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+                <input type="number" id="inline-habit-cal" placeholder="Kalori terbakar (0 jika non-olahraga)" class="touch-target sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
                 <button type="button" onclick="addInlineHabit()" class="touch-target sm:col-span-3 py-2 px-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
                   Simpan
                 </button>
               </div>
-              <div class="bg-white border border-[#E6EBE3] rounded-xl p-2.5 space-y-1.5">
+              <div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-1.5">
                 <p class="text-[11px] font-bold text-[#36734E]">Hitung kalori otomatis (opsional)</p>
                 <div class="grid grid-cols-5 gap-2">
-                  <select id="inline-habit-act" onchange="updateAutoCal('inline', true)" class="touch-target col-span-3 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]">
+                  <select id="inline-habit-act" onchange="updateAutoCal('inline', true)" class="touch-target col-span-3 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]">
                     <option value="">Pilih jenis olahraga</option>
                   </select>
-                  <input type="number" id="inline-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('inline')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                  <input type="number" id="inline-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('inline')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
                 </div>
-                <p id="inline-habit-calc-note" class="text-[11px] text-[#718174] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
+                <p id="inline-habit-calc-note" class="text-[11px] text-[#76736A] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
               </div>
 
-              <label class="flex items-center gap-2 text-xs text-[#718174] cursor-pointer">
+              <label class="flex items-center gap-2 text-xs text-[#76736A] cursor-pointer">
                 <input type="checkbox" id="inline-habit-recovery" class="w-4 h-4 rounded accent-[#36734E]" />
                 <span>Aktifkan pengingat jeda pemulihan otot jika dilakukan kemarin</span>
               </label>
@@ -833,37 +872,37 @@
         <details id="sec-catat-pemulihan" class="card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 class="text-base font-extrabold text-[#20392C]">Tidur & Hidrasi</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Pemulihan cukup membantu kontrol nafsu makan.</p>
+              <h2 class="text-base font-extrabold text-[#2A2823]">Tidur & Hidrasi</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Pemulihan cukup membantu kontrol nafsu makan.</p>
               <p id="sleepwater-summary" class="text-[11px] font-bold text-[#36734E] mt-1 tabular-nums"></p>
             </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
               <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
           </summary>
 
-          <div class="space-y-4 mt-3.5 pt-3.5 border-t border-[#E6EBE3]">
+          <div class="space-y-4 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
             <!-- Durasi Tidur -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#20392C]">Tidur Semalam (Target ≥ 7 jam)</span>
+                <span class="text-xs font-bold text-[#2A2823]">Tidur Semalam (Target ≥ 7 jam)</span>
               </div>
-              <p id="sleep-note" class="text-xs text-[#718174]"></p>
+              <p id="sleep-note" class="text-xs text-[#76736A]"></p>
               <div id="sleep-chips" class="grid grid-cols-6 gap-1.5"></div>
             </div>
 
             <!-- Air Minum -->
-            <div class="pt-3 border-t border-[#E6EBE3] space-y-2.5">
+            <div class="pt-3 border-t border-[#E6E3D8] space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#20392C]">Air Minum Hari Ini</span>
+                <span class="text-xs font-bold text-[#2A2823]">Air Minum Hari Ini</span>
                 <span id="water-target" class="text-xs font-semibold text-[#36734E]"></span>
               </div>
-              <p id="water-text" class="text-xs text-[#718174]"></p>
-              <div class="w-full h-3 bg-[#E6EBE3] rounded-full overflow-hidden">
+              <p id="water-text" class="text-xs text-[#76736A]"></p>
+              <div class="w-full h-3 bg-[#E6E3D8] rounded-full overflow-hidden">
                 <div id="water-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width:0%"></div>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="addWater(-250)" class="touch-target py-2.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-bold transition">− 1 Gelas</button>
+                <button type="button" onclick="addWater(-250)" class="touch-target py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold transition">− 1 Gelas</button>
                 <button type="button" onclick="addWater(250)" class="touch-target py-2.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">+ 1 Gelas</button>
                 <button type="button" onclick="addWater(600)" class="touch-target py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white text-xs font-bold transition">+ 1 Botol</button>
               </div>
@@ -879,13 +918,13 @@
       <section id="tab-scan" class="hidden space-y-4 tab-fade">
 
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Scan Makanan</h2>
-          <p class="text-xs text-[#718174] mt-0.5">Foto atau pilih gambar makananmu, AI hitung perkiraan kalori &amp; protein.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Scan Makanan</h2>
+          <p class="text-xs text-[#76736A] mt-0.5">Foto atau pilih gambar makananmu, AI hitung perkiraan kalori &amp; protein.</p>
         </div>
 
         <!-- Panel Kamera (Viewfinder + Shutter + Galeri) -->
         <div id="scan-camera-panel" class="space-y-4">
-          <div class="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-[#20392C] aspect-[3/4] max-h-[60vh] shadow-sm">
+          <div class="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-[#2A2823] aspect-[3/4] max-h-[60vh] shadow-sm">
             <video id="scan-video" class="absolute inset-0 w-full h-full object-cover" autoplay playsinline muted></video>
 
             <div class="absolute inset-6 pointer-events-none" aria-hidden="true">
@@ -896,7 +935,7 @@
             </div>
             <p class="absolute bottom-3 inset-x-0 text-center pointer-events-none"><span class="inline-block px-3 py-1 rounded-full bg-black/35 text-[11px] font-semibold text-white">Pastikan cahaya terang dan makanan di dalam bingkai</span></p>
 
-            <div id="scan-cam-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-8 gap-2 bg-[#20392C]">
+            <div id="scan-cam-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-8 gap-2 bg-[#2A2823]">
               <svg class="w-10 h-10 text-white/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               <p class="text-sm font-bold text-white">Pratinjau kamera tidak tersedia</p>
               <p class="text-xs text-white/70 leading-relaxed">Tekan Shutter untuk membuka kamera bawaan HP, atau pilih foto lewat tombol galeri.</p>
@@ -907,7 +946,7 @@
 
           <div class="grid grid-cols-3 items-center max-w-md mx-auto px-4">
             <div class="flex justify-start">
-              <button type="button" onclick="openScanGallery()" aria-label="Pilih foto dari galeri" class="touch-target w-14 h-14 rounded-2xl bg-white border border-[#E6EBE3] text-[#36734E] hover:bg-[#F5F7F1] active:scale-95 flex items-center justify-center shadow-sm transition">
+              <button type="button" onclick="openScanGallery()" aria-label="Pilih foto dari galeri" class="touch-target w-14 h-14 rounded-2xl bg-white border border-[#E6E3D8] text-[#36734E] hover:bg-[#F0EEE6] active:scale-95 flex items-center justify-center shadow-sm transition">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               </button>
             </div>
@@ -918,62 +957,62 @@
             </div>
             <div></div>
           </div>
-          <p class="text-center text-[11px] text-[#718174]">Shutter untuk foto langsung &bull; ikon gambar untuk pilih dari galeri</p>
+          <p class="text-center text-[11px] text-[#76736A]">Shutter untuk foto langsung &bull; ikon gambar untuk pilih dari galeri</p>
 
           <input type="file" id="ai-food-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiFoodScan(event)" />
           <input type="file" id="ai-food-gallery-input" accept="image/*" class="hidden" onchange="handleAiFoodScan(event)" />
         </div>
 
         <!-- Loading Scan AI -->
-        <div id="ai-scan-loading" class="hidden p-3.5 rounded-xl bg-white border border-[#E6EBE3] flex items-center gap-3">
+        <div id="ai-scan-loading" class="hidden p-3.5 rounded-xl bg-white border border-[#E6E3D8] flex items-center gap-3">
           <div class="w-6 h-6 rounded-full border-2 border-[#36734E] border-t-transparent spinner-ring shrink-0"></div>
           <div class="text-xs">
-            <p class="font-bold text-[#20392C]">Menganalisis foto makanan...</p>
-            <p class="text-[#718174] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
+            <p class="font-bold text-[#2A2823]">Menganalisis foto makanan...</p>
+            <p class="text-[#76736A] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
           </div>
-          <button type="button" onclick="cancelAiScan()" class="touch-target ml-auto shrink-0 px-3 py-1.5 rounded-lg bg-[#F5F7F1] border border-[#E6EBE3] text-xs font-bold text-[#20392C] hover:bg-[#E5EFE2] transition">Batal</button>
+          <button type="button" onclick="cancelAiScan()" class="touch-target ml-auto shrink-0 px-3 py-1.5 rounded-lg bg-[#F0EEE6] border border-[#E6E3D8] text-xs font-bold text-[#2A2823] hover:bg-[#E5EFE2] transition">Batal</button>
         </div>
 
         <!-- Hasil Scan AI (Dapat Diedit) -->
         <div id="ai-preview-card" class="hidden card-main space-y-3 tab-fade">
           <div class="flex items-start gap-3">
-            <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E6EBE3] shrink-0" />
+            <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E6E3D8] shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E5EFE2] text-[#36734E]">Hasil Scan (Bisa Diedit)</span>
-                <button type="button" onclick="closeAiPreviewCard()" class="text-xs font-semibold text-[#718174] hover:text-[#20392C]">Batal</button>
+                <button type="button" onclick="closeAiPreviewCard()" class="text-xs font-semibold text-[#76736A] hover:text-[#2A2823]">Batal</button>
               </div>
-              <input type="text" id="ai-preview-name" class="touch-target w-full mt-1.5 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-1.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-              <p id="ai-preview-note" class="text-xs text-[#718174] mt-1 leading-relaxed"></p>
+              <input type="text" id="ai-preview-name" class="touch-target w-full mt-1.5 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-1.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <p id="ai-preview-note" class="text-xs text-[#76736A] mt-1 leading-relaxed"></p>
             </div>
           </div>
 
-          <div id="ai-preview-breakdown" class="hidden bg-[#F5F7F1] rounded-xl p-2.5 text-xs text-[#20392C] space-y-1"></div>
+          <div id="ai-preview-breakdown" class="hidden bg-[#F0EEE6] rounded-xl p-2.5 text-xs text-[#2A2823] space-y-1"></div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-[#718174] mb-1">Kalori (kkal)</label>
-              <input type="number" id="ai-preview-cal" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-sm font-extrabold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <label class="block text-xs font-semibold text-[#76736A] mb-1">Kalori (kkal)</label>
+              <input type="number" id="ai-preview-cal" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-sm font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#718174] mb-1">Protein (gram)</label>
-              <input type="number" id="ai-preview-prot" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-sm font-extrabold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
+              <label class="block text-xs font-semibold text-[#76736A] mb-1">Protein (gram)</label>
+              <input type="number" id="ai-preview-prot" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-sm font-extrabold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
             </div>
           </div>
 
-          <div class="flex items-center justify-between bg-[#F5F7F1] rounded-xl px-3.5 py-2">
-            <span class="text-xs font-bold text-[#20392C]">Jumlah porsi</span>
+          <div class="flex items-center justify-between bg-[#F0EEE6] rounded-xl px-3.5 py-2">
+            <span class="text-xs font-bold text-[#2A2823]">Jumlah porsi</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="updateAiQty(-0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6EBE3] text-base font-bold text-[#20392C]">−</button>
-              <span id="ai-qty-label" class="w-12 text-center font-extrabold text-sm text-[#20392C]">×1</span>
-              <button type="button" onclick="updateAiQty(0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6EBE3] text-base font-bold text-[#20392C]">+</button>
+              <button type="button" onclick="updateAiQty(-0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6E3D8] text-base font-bold text-[#2A2823]">−</button>
+              <span id="ai-qty-label" class="w-12 text-center font-extrabold text-sm text-[#2A2823]">×1</span>
+              <button type="button" onclick="updateAiQty(0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6E3D8] text-base font-bold text-[#2A2823]">+</button>
             </div>
           </div>
 
           <button type="button" onclick="addAiPreviewToLog()" class="touch-target w-full py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
             Simpan ke Catatan Makanan
           </button>
-          <button type="button" onclick="closeAiPreviewCard()" class="touch-target w-full py-2.5 px-4 rounded-xl bg-white border border-[#E6EBE3] text-[#20392C] font-bold text-sm hover:bg-[#F5F7F1] transition">
+          <button type="button" onclick="closeAiPreviewCard()" class="touch-target w-full py-2.5 px-4 rounded-xl bg-white border border-[#E6E3D8] text-[#2A2823] font-bold text-sm hover:bg-[#F0EEE6] transition">
             Scan Lagi
           </button>
         </div>
@@ -989,27 +1028,27 @@
         <!-- 1. RINGKASAN PERJALANAN (4 Metric Card) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:col-span-12">
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#718174]">Berat Awal</p>
-            <p id="prog-start-weight" class="text-lg sm:text-xl font-extrabold text-[#20392C] mt-1">83.0 kg</p>
-            <p class="text-[11px] text-[#718174] mt-0.5">Titik mulai</p>
+            <p class="text-[11px] font-semibold text-[#76736A]">Berat Awal</p>
+            <p id="prog-start-weight" class="text-lg sm:text-xl font-extrabold text-[#2A2823] mt-1">83.0 kg</p>
+            <p class="text-[11px] text-[#76736A] mt-0.5">Titik mulai</p>
           </div>
 
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#718174]">Rata-Rata 7 Hari</p>
-            <p id="kpi-avg7" class="text-lg sm:text-xl font-extrabold text-[#36734E] mt-1">83.0 <span class="text-xs font-normal text-[#718174]">kg</span></p>
-            <p class="text-[11px] text-[#718174] mt-0.5">Tren stabil</p>
+            <p class="text-[11px] font-semibold text-[#76736A]">Rata-Rata 7 Hari</p>
+            <p id="kpi-avg7" class="text-lg sm:text-xl font-extrabold text-[#36734E] mt-1">83.0 <span class="text-xs font-normal text-[#76736A]">kg</span></p>
+            <p class="text-[11px] text-[#76736A] mt-0.5">Tren stabil</p>
           </div>
 
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#718174]">Target Akhir</p>
-            <p id="prog-target-weight" class="text-lg sm:text-xl font-extrabold text-[#20392C] mt-1">75.0 kg</p>
+            <p class="text-[11px] font-semibold text-[#76736A]">Target Akhir</p>
+            <p id="prog-target-weight" class="text-lg sm:text-xl font-extrabold text-[#2A2823] mt-1">75.0 kg</p>
             <p id="prog-rem-badge" class="text-[11px] text-[#36734E] font-semibold mt-0.5">Sisa 8.0 kg</p>
           </div>
 
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#718174]">Total Perubahan</p>
+            <p class="text-[11px] font-semibold text-[#76736A]">Total Perubahan</p>
             <p id="kpi-lost-so-far" class="text-lg sm:text-xl font-extrabold text-[#36734E] mt-1">0.0 kg</p>
-            <p class="text-[11px] text-[#718174] mt-0.5">Dari berat awal</p>
+            <p class="text-[11px] text-[#76736A] mt-0.5">Dari berat awal</p>
           </div>
         </div>
 
@@ -1017,32 +1056,32 @@
         <div class="card-main space-y-3.5 lg:col-span-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Grafik Tren Berat Badan</h2>
-              <p class="text-xs text-[#718174]">Ketuk titik pada grafik untuk melihat detail catatan tanggal tersebut.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Grafik Tren Berat Badan</h2>
+              <p class="text-xs text-[#76736A]">Ketuk titik pada grafik untuk melihat detail catatan tanggal tersebut.</p>
             </div>
 
-            <div class="inline-flex bg-[#F5F7F1] p-1 rounded-xl border border-[#E6EBE3] self-start">
+            <div class="inline-flex bg-[#F0EEE6] p-1 rounded-xl border border-[#E6E3D8] self-start">
               <button type="button" id="range-btn-all" onclick="setChartRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition">Semua</button>
-              <button type="button" id="range-btn-30" onclick="setChartRange('30')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#718174] hover:text-[#20392C] transition">30 Hari</button>
-              <button type="button" id="range-btn-14" onclick="setChartRange('14')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#718174] hover:text-[#20392C] transition">14 Hari</button>
+              <button type="button" id="range-btn-30" onclick="setChartRange('30')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">30 Hari</button>
+              <button type="button" id="range-btn-14" onclick="setChartRange('14')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">14 Hari</button>
             </div>
           </div>
 
           <!-- Legenda -->
-          <div class="flex flex-wrap items-center gap-4 text-xs text-[#20392C] bg-[#F5F7F1] px-3.5 py-2 rounded-xl">
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[#2A2823] bg-[#F0EEE6] px-3.5 py-2 rounded-xl">
             <span class="flex items-center gap-1.5 font-medium"><span class="w-4 h-0.5 border-t-2 border-dashed border-[#D69A50] inline-block"></span> Garis Proyeksi</span>
             <span class="flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-[#8AB89A] inline-block"></span> BB Harian</span>
             <span class="flex items-center gap-1.5 font-bold text-[#36734E]"><span class="w-4 h-0.5 bg-[#36734E] inline-block"></span> Rata-Rata 7 Hari</span>
           </div>
 
-          <div id="progress-chart-container" class="relative w-full bg-[#F5F7F1]/70 border border-[#E6EBE3] rounded-2xl p-2 sm:p-3 select-none">
+          <div id="progress-chart-container" class="relative w-full bg-[#F0EEE6]/70 border border-[#E6E3D8] rounded-2xl p-2 sm:p-3 select-none">
             <svg id="progress-svg-chart" class="w-full h-60 sm:h-72 block overflow-visible"></svg>
-            <div id="svg-chart-tooltip" class="hidden absolute z-20 pointer-events-none bg-white border border-[#E6EBE3] rounded-2xl px-3.5 py-2.5 shadow-xl text-xs min-w-[180px]">
-              <p id="stt-date" class="font-extrabold text-[#20392C] border-b border-[#E6EBE3] pb-1 mb-1.5">Tanggal</p>
+            <div id="svg-chart-tooltip" class="hidden absolute z-20 pointer-events-none bg-white border border-[#E6E3D8] rounded-2xl px-3.5 py-2.5 shadow-xl text-xs min-w-[180px]">
+              <p id="stt-date" class="font-extrabold text-[#2A2823] border-b border-[#E6E3D8] pb-1 mb-1.5">Tanggal</p>
               <div class="space-y-1">
-                <p class="flex justify-between gap-3"><span class="text-[#718174]">BB Harian:</span> <span id="stt-daily" class="font-bold text-[#20392C]">-</span></p>
-                <p class="flex justify-between gap-3"><span class="text-[#718174]">Rata-Rata 7H:</span> <span id="stt-avg7" class="font-extrabold text-[#36734E]">-</span></p>
-                <p class="flex justify-between gap-3"><span class="text-[#718174]">Proyeksi:</span> <span id="stt-proj" class="font-bold text-[#D69A50]">-</span></p>
+                <p class="flex justify-between gap-3"><span class="text-[#76736A]">BB Harian:</span> <span id="stt-daily" class="font-bold text-[#2A2823]">-</span></p>
+                <p class="flex justify-between gap-3"><span class="text-[#76736A]">Rata-Rata 7H:</span> <span id="stt-avg7" class="font-extrabold text-[#36734E]">-</span></p>
+                <p class="flex justify-between gap-3"><span class="text-[#76736A]">Proyeksi:</span> <span id="stt-proj" class="font-bold text-[#D69A50]">-</span></p>
               </div>
             </div>
           </div>
@@ -1052,18 +1091,18 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 lg:col-span-5">
           <!-- Laju Perubahan -->
           <div class="card-main space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#718174]">Laju Perubahan</p>
-            <p id="kpi-actual-rate" class="text-2xl font-extrabold text-[#20392C]">0.00 <span class="text-xs font-normal text-[#718174]">kg/minggu</span></p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Laju Perubahan</p>
+            <p id="kpi-actual-rate" class="text-2xl font-extrabold text-[#2A2823]">0.00 <span class="text-xs font-normal text-[#76736A]">kg/minggu</span></p>
             <p id="kpi-target-rate" class="text-xs font-semibold text-[#36734E]">Rencana target: -0.67 kg/minggu</p>
-            <p id="rate-interpretation" class="text-xs text-[#718174] pt-1 leading-relaxed">Catat minimal 2 hari untuk melihat laju perubahan mingguan.</p>
+            <p id="rate-interpretation" class="text-xs text-[#76736A] pt-1 leading-relaxed">Catat minimal 2 hari untuk melihat laju perubahan mingguan.</p>
           </div>
 
           <!-- Estimasi Target -->
           <div class="card-main space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#718174]">Perkiraan Waktu Target</p>
-            <p id="kpi-eta-date" class="text-xl sm:text-2xl font-extrabold text-[#20392C]">-</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Perkiraan Waktu Target</p>
+            <p id="kpi-eta-date" class="text-xl sm:text-2xl font-extrabold text-[#2A2823]">-</p>
             <p id="kpi-eta-sub" class="text-xs font-semibold text-[#36734E]">Berdasarkan tren saat ini</p>
-            <p class="text-xs text-[#718174] pt-1 leading-relaxed">Ini adalah perkiraan dinamis yang menyesuaikan dengan konsistensi mingguanmu.</p>
+            <p class="text-xs text-[#76736A] pt-1 leading-relaxed">Ini adalah perkiraan dinamis yang menyesuaikan dengan konsistensi mingguanmu.</p>
           </div>
         </div>
 
@@ -1071,11 +1110,11 @@
         <div class="card-main space-y-3.5 lg:col-span-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Kalender Konsistensi</h2>
-              <p class="text-xs text-[#718174]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#36734E]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Ketuk tanggal untuk membuka catatan.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Kalender Konsistensi</h2>
+              <p class="text-xs text-[#76736A]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#36734E]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Ketuk tanggal untuk membuka catatan.</p>
             </div>
-            <div class="flex items-center gap-3 text-xs text-[#718174]">
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F5F7F1] border border-[#E6EBE3] inline-block"></span> Kosong</span>
+            <div class="flex items-center gap-3 text-xs text-[#76736A]">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F0EEE6] border border-[#E6E3D8] inline-block"></span> Kosong</span>
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#C6DF8A]/60 border border-[#C6DF8A] inline-block"></span> Mulai</span>
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#36734E] inline-block"></span> Konsisten</span>
             </div>
@@ -1084,40 +1123,40 @@
           <div id="consistency-heatmap-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Diisi via JS -->
           </div>
-          <button type="button" id="btn-heatmap-toggle" onclick="toggleHeatmapWeeks()" class="touch-target hidden w-full py-2.5 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#36734E] text-xs font-bold transition"></button>
+          <button type="button" id="btn-heatmap-toggle" onclick="toggleHeatmapWeeks()" class="touch-target hidden w-full py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#36734E] text-xs font-bold transition"></button>
         </div>
 
         <!-- 6. SIMULASI DEFISIT -->
         <div class="card-main space-y-3.5 lg:col-span-5">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Simulasi Defisit Kalori</h2>
-            <p class="text-xs text-[#718174] mt-0.5">Geser untuk melihat perkiraan hasil penurunan berat berdasarkan selisih kalori harian.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Simulasi Defisit Kalori</h2>
+            <p class="text-xs text-[#76736A] mt-0.5">Geser untuk melihat perkiraan hasil penurunan berat berdasarkan selisih kalori harian.</p>
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-[#F5F7F1] rounded-2xl p-3">
-              <p class="text-[11px] text-[#718174]">Berat Awal</p>
-              <p id="df-start" class="text-sm sm:text-base font-extrabold text-[#20392C] mt-0.5">-</p>
+            <div class="bg-[#F0EEE6] rounded-2xl p-3">
+              <p class="text-[11px] text-[#76736A]">Berat Awal</p>
+              <p id="df-start" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-0.5">-</p>
             </div>
             <div class="bg-[#E5EFE2] rounded-2xl p-3">
               <p id="df-end-lbl" class="text-[11px] text-[#36734E] font-semibold">Perkiraan Akhir</p>
               <p id="df-end" class="text-sm sm:text-base font-extrabold text-[#28563A] mt-0.5">-</p>
             </div>
-            <div class="bg-[#F5F7F1] rounded-2xl p-3">
-              <p class="text-[11px] text-[#718174]">Laju Turun</p>
-              <p id="df-rate" class="text-sm sm:text-base font-extrabold text-[#20392C] mt-0.5">-</p>
+            <div class="bg-[#F0EEE6] rounded-2xl p-3">
+              <p class="text-[11px] text-[#76736A]">Laju Turun</p>
+              <p id="df-rate" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-0.5">-</p>
             </div>
           </div>
 
-          <svg id="df-svg" viewBox="0 0 320 165" class="w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl"></svg>
-          <div class="flex flex-wrap gap-3 text-xs text-[#718174]">
+          <svg id="df-svg" viewBox="0 0 320 165" class="w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl"></svg>
+          <div class="flex flex-wrap gap-3 text-xs text-[#76736A]">
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#8AB89A] inline-block"></span> Santai 400 kkal</span>
             <span class="flex items-center gap-1.5 font-bold text-[#36734E]"><span class="w-2.5 h-2.5 rounded-full bg-[#36734E] inline-block"></span> Pilihanmu</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D69A50] inline-block"></span> Cepat 850 kkal</span>
           </div>
 
           <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-bold text-[#20392C]">
+            <div class="flex justify-between text-xs font-bold text-[#2A2823]">
               <span>Defisit harian (pengurangan dari kalori maintenance)</span>
               <span id="df-val" class="text-[#36734E]"></span>
             </div>
@@ -1126,8 +1165,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
             <div>
-              <label class="block text-xs font-semibold text-[#718174] mb-1">Kalori Maintenance (kkal/hari)</label>
-              <input id="df-maint" type="number" step="50" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C]" oninput="renderDeficitCard(true)" />
+              <label class="block text-xs font-semibold text-[#76736A] mb-1">Kalori Maintenance (kkal/hari)</label>
+              <input id="df-maint" type="number" step="50" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823]" oninput="renderDeficitCard(true)" />
             </div>
             <button type="button" onclick="applyDeficit()" class="touch-target py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
               Terapkan ke Target Kalori
@@ -1140,9 +1179,9 @@
         <div class="card-insight space-y-2 lg:col-span-12">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#36734E]"></span>
-            <h2 class="text-base font-extrabold text-[#20392C]">Pola &amp; Observasi</h2>
+            <h2 class="text-base font-extrabold text-[#2A2823]">Pola &amp; Observasi</h2>
           </div>
-          <p id="weekly-insight-text" class="text-xs sm:text-sm text-[#20392C] leading-relaxed">
+          <p id="weekly-insight-text" class="text-xs sm:text-sm text-[#2A2823] leading-relaxed">
             Mulai catat berat badan dan makananmu selama beberapa hari agar sistem bisa merangkum pola perjalananmu secara akurat.
           </p>
         </div>
@@ -1158,7 +1197,7 @@
         <!-- 0. RINGKASAN PROFIL & TARGET TUBUH -->
         <div id="profile-summary-card" class="card-hero">
           <div class="flex items-center gap-3.5">
-            <div id="ps-avatar" class="w-14 h-14 rounded-2xl bg-[#C6DF8A] text-[#20392C] flex items-center justify-center text-2xl font-extrabold shrink-0">T</div>
+            <div id="ps-avatar" class="w-14 h-14 rounded-2xl bg-[#C6DF8A] text-[#2A2823] flex items-center justify-center text-2xl font-extrabold shrink-0">T</div>
             <div class="min-w-0">
               <p id="ps-name" class="text-lg font-extrabold truncate">Pengguna</p>
               <p id="ps-goal" class="text-xs text-white/80 tabular-nums">83.0 → 75.0 kg</p>
@@ -1174,36 +1213,36 @@
         <!-- 1. PROFIL & PENGATURAN TUBUH -->
         <div id="body-card" class="card-main space-y-4">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Profil & Pengaturan Tubuh</h2>
-            <p class="text-xs text-[#718174] mt-0.5">Digunakan untuk menghitung umur otomatis, kebutuhan kalori harian (maintenance), dan protein yang pas.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Profil & Pengaturan Tubuh</h2>
+            <p class="text-xs text-[#76736A] mt-0.5">Digunakan untuk menghitung umur otomatis, kebutuhan kalori harian (maintenance), dan protein yang pas.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="sm:col-span-2">
-              <label for="cust-name" class="block text-xs font-bold text-[#20392C] mb-1">Nama Panggilan</label>
-              <input type="text" id="cust-name" placeholder="Nama kamu" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+              <label for="cust-name" class="block text-xs font-bold text-[#2A2823] mb-1">Nama Panggilan</label>
+              <input type="text" id="cust-name" placeholder="Nama kamu" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
             </div>
             <div>
-              <label for="body-sex" class="block text-xs font-bold text-[#20392C] mb-1">Jenis Kelamin</label>
-              <select id="body-sex" oninput="previewBody()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E]">
+              <label for="body-sex" class="block text-xs font-bold text-[#2A2823] mb-1">Jenis Kelamin</label>
+              <select id="body-sex" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]">
                 <option value="">Pilih...</option>
                 <option value="L">Laki-laki</option>
                 <option value="P">Perempuan</option>
               </select>
             </div>
             <div>
-              <label for="body-birthdate" class="block text-xs font-bold text-[#20392C] mb-1">
+              <label for="body-birthdate" class="block text-xs font-bold text-[#2A2823] mb-1">
                 Tanggal Lahir <span id="body-age-badge" class="text-[#36734E] font-extrabold ml-1"></span>
               </label>
-              <input id="body-birthdate" type="date" oninput="previewBody()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <input id="body-birthdate" type="date" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#20392C] mb-1">Tinggi Badan (cm)</label>
-              <input id="body-height" type="number" placeholder="Contoh: 170" oninput="previewBody()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <label class="block text-xs font-bold text-[#2A2823] mb-1">Tinggi Badan (cm)</label>
+              <input id="body-height" type="number" placeholder="Contoh: 170" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#20392C] mb-1">Aktivitas Sehari-hari</label>
-              <select id="body-act" oninput="previewBody()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E]">
+              <label class="block text-xs font-bold text-[#2A2823] mb-1">Aktivitas Sehari-hari</label>
+              <select id="body-act" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]">
                 <option value="1.2">Jarang olahraga (banyak duduk)</option>
                 <option value="1.375">Olahraga ringan 1–3x/minggu</option>
                 <option value="1.55">Olahraga sedang 3–5x/minggu</option>
@@ -1211,12 +1250,12 @@
             </div>
           </div>
 
-          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#20392C] cursor-pointer pt-1">
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#2A2823] cursor-pointer pt-1">
             <input id="body-auto" type="checkbox" oninput="previewBody()" class="w-5 h-5 rounded accent-[#36734E]" />
             <span>Hitung target kalori, protein & air secara otomatis</span>
           </label>
 
-          <div id="body-result" class="bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3.5 text-xs text-[#20392C] leading-relaxed"></div>
+          <div id="body-result" class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 text-xs text-[#2A2823] leading-relaxed"></div>
 
           <button type="button" onclick="saveBody()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
             Simpan Profil & Preferensi
@@ -1227,8 +1266,8 @@
         <div class="card-main space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Target & Program</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Sesuaikan target berat badan, durasi minggu, dan batas nutrisi.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Target & Program</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Sesuaikan target berat badan, durasi minggu, dan batas nutrisi.</p>
             </div>
             <button type="button" onclick="resetGoalsToDefault()" class="text-xs font-bold text-[#36734E] hover:underline">
               Reset Rekomendasi
@@ -1237,28 +1276,28 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div>
-              <label for="cust-start-date" class="block text-xs font-bold text-[#20392C] mb-1">Tanggal Mulai</label>
-              <input type="date" id="cust-start-date" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-start-date" class="block text-xs font-bold text-[#2A2823] mb-1">Tanggal Mulai</label>
+              <input type="date" id="cust-start-date" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label for="cust-weeks" class="block text-xs font-bold text-[#20392C] mb-1">Durasi (Minggu)</label>
-              <input type="number" min="1" max="104" id="cust-weeks" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-weeks" class="block text-xs font-bold text-[#2A2823] mb-1">Durasi (Minggu)</label>
+              <input type="number" min="1" max="104" id="cust-weeks" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label for="cust-start-weight" class="block text-xs font-bold text-[#20392C] mb-1">Berat Awal (kg)</label>
-              <input type="number" step="0.1" id="cust-start-weight" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-start-weight" class="block text-xs font-bold text-[#2A2823] mb-1">Berat Awal (kg)</label>
+              <input type="number" step="0.1" id="cust-start-weight" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label for="cust-target-weight" class="block text-xs font-bold text-[#20392C] mb-1">Target Berat (kg)</label>
-              <input type="number" step="0.1" id="cust-target-weight" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-target-weight" class="block text-xs font-bold text-[#2A2823] mb-1">Target Berat (kg)</label>
+              <input type="number" step="0.1" id="cust-target-weight" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label for="cust-calories" class="block text-xs font-bold text-[#20392C] mb-1">Batas Kalori (kkal)</label>
-              <input type="number" step="25" id="cust-calories" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#20392C] disabled:opacity-60 focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-calories" class="block text-xs font-bold text-[#2A2823] mb-1">Batas Kalori (kkal)</label>
+              <input type="number" step="25" id="cust-calories" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] disabled:opacity-60 focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label for="cust-protein" class="block text-xs font-bold text-[#20392C] mb-1">Target Protein (g)</label>
-              <input type="number" step="5" id="cust-protein" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] disabled:opacity-60 focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-protein" class="block text-xs font-bold text-[#2A2823] mb-1">Target Protein (g)</label>
+              <input type="number" step="5" id="cust-protein" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] disabled:opacity-60 focus:outline-none focus:border-[#36734E]" />
             </div>
           </div>
 
@@ -1273,42 +1312,42 @@
         <div id="notif-settings-card" class="card-main space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#20392C]">Notifikasi & Pengingat</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori saat aplikasi terbuka.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Notifikasi & Pengingat</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori saat aplikasi terbuka.</p>
             </div>
-            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]">Izin Belum Dicek</span>
+            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]">Izin Belum Dicek</span>
           </div>
 
-          <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
+          <label class="flex items-center justify-between gap-3 bg-[#F0EEE6] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
             <div>
-              <p class="text-xs sm:text-sm font-bold text-[#20392C]">Aktifkan Pengingat Otomatis</p>
-              <p class="text-[11px] text-[#718174]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
+              <p class="text-xs sm:text-sm font-bold text-[#2A2823]">Aktifkan Pengingat Otomatis</p>
+              <p class="text-[11px] text-[#76736A]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
             </div>
             <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
           </label>
 
-          <label class="flex items-center justify-between gap-3 bg-[#F5F7F1] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
+          <label class="flex items-center justify-between gap-3 bg-[#F0EEE6] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
             <div>
-              <p class="text-xs sm:text-sm font-bold text-[#20392C]">Notifikasi Progres Harian</p>
-              <p class="text-[11px] text-[#718174]">Satu notifikasi senyap di panel HP: sisa jatah kalori, timer makan terakhir, dan berat. Diperbarui tiap kamu mencatat.</p>
+              <p class="text-xs sm:text-sm font-bold text-[#2A2823]">Notifikasi Progres Harian</p>
+              <p class="text-[11px] text-[#76736A]">Satu notifikasi senyap di panel HP: sisa jatah kalori, timer makan terakhir, dan berat. Diperbarui tiap kamu mencatat.</p>
             </div>
             <input type="checkbox" id="notif-progress" onchange="toggleProgressNotification()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label for="notif-water-interval" class="block text-xs font-bold text-[#20392C] mb-1">Pengingat Minum (menit)</label>
-              <input type="number" id="notif-water-interval" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 90" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-              <p class="text-[11px] text-[#718174] mt-1">Isi 0 untuk menonaktifkan.</p>
+              <label for="notif-water-interval" class="block text-xs font-bold text-[#2A2823] mb-1">Pengingat Minum (menit)</label>
+              <input type="number" id="notif-water-interval" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 90" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <p class="text-[11px] text-[#76736A] mt-1">Isi 0 untuk menonaktifkan.</p>
             </div>
             <div>
-              <label for="notif-weight-hour" class="block text-xs font-bold text-[#20392C] mb-1">Jam Ingat Timbang</label>
-              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+              <label for="notif-weight-hour" class="block text-xs font-bold text-[#2A2823] mb-1">Jam Ingat Timbang</label>
+              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
             </div>
             <div>
-              <label for="notif-progress-refresh" class="block text-xs font-bold text-[#20392C] mb-1">Segarkan Notif Progres (menit)</label>
-              <input type="number" id="notif-progress-refresh" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 15" class="touch-target w-full bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs font-bold text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-              <p class="text-[11px] text-[#718174] mt-1">0 = hanya saat kamu mencatat.</p>
+              <label for="notif-progress-refresh" class="block text-xs font-bold text-[#2A2823] mb-1">Segarkan Notif Progres (menit)</label>
+              <input type="number" id="notif-progress-refresh" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 15" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <p class="text-[11px] text-[#76736A] mt-1">0 = hanya saat kamu mencatat.</p>
             </div>
             <div class="flex items-start sm:pt-[22px]">
               <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition">
@@ -1317,7 +1356,7 @@
             </div>
           </div>
 
-          <p class="text-[11px] text-[#718174] leading-relaxed">
+          <p class="text-[11px] text-[#76736A] leading-relaxed">
             Catatan: Notifikasi browser/HP bekerja paling baik saat halaman atau PWA terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
           </p>
         </div>
@@ -1326,25 +1365,25 @@
         <details class="card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 id="food-preset-form-title" class="text-base font-extrabold text-[#20392C]">Kelola Preset Makanan Cepat</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Tambah, edit, atau hapus menu favorit untuk pencatatan sekali ketuk.</p>
+              <h2 id="food-preset-form-title" class="text-base font-extrabold text-[#2A2823]">Kelola Preset Makanan Cepat</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Tambah, edit, atau hapus menu favorit untuk pencatatan sekali ketuk.</p>
             </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
               <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
           </summary>
 
-          <div class="space-y-3.5 mt-3.5 pt-3.5 border-t border-[#E6EBE3]">
-            <div class="bg-[#F5F7F1] rounded-2xl p-3.5 space-y-2.5">
+          <div class="space-y-3.5 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
+            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2.5">
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input type="text" id="preset-food-name" placeholder="Nama menu (mis: Pecel + Telur)" class="touch-target sm:col-span-5 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="preset-food-cal" placeholder="Kalori (kkal)" class="touch-target sm:col-span-3 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="preset-food-prot" placeholder="Protein (g)" class="touch-target sm:col-span-2 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                <input type="text" id="preset-food-name" placeholder="Nama menu (mis: Pecel + Telur)" class="touch-target sm:col-span-5 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+                <input type="number" id="preset-food-cal" placeholder="Kalori (kkal)" class="touch-target sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+                <input type="number" id="preset-food-prot" placeholder="Protein (g)" class="touch-target sm:col-span-2 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
                 <div class="sm:col-span-2 flex gap-1.5">
                   <button type="button" id="btn-save-food-preset" onclick="saveFoodPreset()" class="touch-target flex-1 py-2 px-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
                     Simpan
                   </button>
-                  <button type="button" id="btn-cancel-edit-food" onclick="cancelEditFoodPreset()" class="hidden touch-target py-2 px-2.5 rounded-xl bg-white border border-[#E6EBE3] text-[#718174] text-xs font-bold transition" title="Batal edit">
+                  <button type="button" id="btn-cancel-edit-food" onclick="cancelEditFoodPreset()" class="hidden touch-target py-2 px-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] text-xs font-bold transition" title="Batal edit">
                     ✕
                   </button>
                 </div>
@@ -1361,41 +1400,41 @@
         <details class="card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 id="habit-config-form-title" class="text-base font-extrabold text-[#20392C]">Kelola Kebiasaan & Olahraga</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Atur daftar checklist harian, bonus kalori olahraga, dan pengingat pemulihan.</p>
+              <h2 id="habit-config-form-title" class="text-base font-extrabold text-[#2A2823]">Kelola Kebiasaan & Olahraga</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Atur daftar checklist harian, bonus kalori olahraga, dan pengingat pemulihan.</p>
             </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
               <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
           </summary>
 
-          <div class="space-y-3.5 mt-3.5 pt-3.5 border-t border-[#E6EBE3]">
-            <div class="bg-[#F5F7F1] rounded-2xl p-3.5 space-y-3">
+          <div class="space-y-3.5 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
+            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input type="text" id="cfg-habit-title" placeholder="Judul kebiasaan (mis: Lari 3 km)" class="touch-target sm:col-span-7 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="cfg-habit-cal" placeholder="Bonus kkal (0 jika tidak ada)" class="touch-target sm:col-span-3 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                <input type="text" id="cfg-habit-title" placeholder="Judul kebiasaan (mis: Lari 3 km)" class="touch-target sm:col-span-7 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+                <input type="number" id="cfg-habit-cal" placeholder="Bonus kkal (0 jika tidak ada)" class="touch-target sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
                 <div class="sm:col-span-2 flex gap-1.5">
                   <button type="button" id="btn-save-habit-cfg" onclick="saveHabitConfig()" class="touch-target flex-1 py-2 px-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
                     Simpan
                   </button>
-                  <button type="button" id="btn-cancel-edit-habit" onclick="cancelEditHabitConfig()" class="hidden touch-target py-2 px-2.5 rounded-xl bg-white border border-[#E6EBE3] text-[#718174] text-xs font-bold transition">
+                  <button type="button" id="btn-cancel-edit-habit" onclick="cancelEditHabitConfig()" class="hidden touch-target py-2 px-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] text-xs font-bold transition">
                     ✕
                   </button>
                 </div>
               </div>
 
-              <div class="bg-white border border-[#E6EBE3] rounded-xl p-2.5 space-y-1.5">
+              <div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-1.5">
                 <p class="text-[11px] font-bold text-[#36734E]">Hitung kalori otomatis (opsional)</p>
                 <div class="grid grid-cols-5 gap-2">
-                  <select id="cfg-habit-act" onchange="updateAutoCal('cfg', true)" class="touch-target col-span-3 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]">
+                  <select id="cfg-habit-act" onchange="updateAutoCal('cfg', true)" class="touch-target col-span-3 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]">
                     <option value="">Pilih jenis olahraga</option>
                   </select>
-                  <input type="number" id="cfg-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('cfg')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-2.5 py-2 text-xs text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                  <input type="number" id="cfg-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('cfg')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
                 </div>
-                <p id="cfg-habit-calc-note" class="text-[11px] text-[#718174] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
+                <p id="cfg-habit-calc-note" class="text-[11px] text-[#76736A] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
               </div>
 
-              <label class="flex items-center gap-2 text-xs text-[#20392C] cursor-pointer select-none">
+              <label class="flex items-center gap-2 text-xs text-[#2A2823] cursor-pointer select-none">
                 <input type="checkbox" id="cfg-habit-recovery" class="w-4 h-4 rounded accent-[#36734E]" />
                 <span>Tampilkan pengingat jeda pemulihan otot jika dilakukan kemarin</span>
               </label>
@@ -1411,25 +1450,25 @@
         <details class="card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 class="text-base font-extrabold text-[#20392C]">Pengaturan Lanjutan &amp; Cadangan Data</h2>
-              <p class="text-xs text-[#718174] mt-0.5">Koneksi AI Gemini, Export/Import JSON, dan reset data perangkat.</p>
+              <h2 class="text-base font-extrabold text-[#2A2823]">Pengaturan Lanjutan &amp; Cadangan Data</h2>
+              <p class="text-xs text-[#76736A] mt-0.5">Koneksi AI Gemini, Export/Import JSON, dan reset data perangkat.</p>
             </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F5F7F1] flex items-center justify-center text-[#718174] shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
               <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
           </summary>
 
-          <div class="space-y-4 mt-4 pt-4 border-t border-[#E6EBE3]">
+          <div class="space-y-4 mt-4 pt-4 border-t border-[#E6E3D8]">
             <!-- AI Key -->
             <div class="space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs font-bold text-[#20392C]">Koneksi AI (Gemini API Key)</p>
+                <p class="text-xs font-bold text-[#2A2823]">Koneksi AI (Gemini API Key)</p>
                 <span id="cust-apikey-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E]">Mode Bawaan</span>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input type="password" id="cust-gemini-key" placeholder="Tempel Gemini API Key (AIzaSy...)" class="touch-target flex-1 bg-[#F5F7F1] border border-[#E6EBE3] rounded-xl px-3.5 py-2 text-xs font-mono text-[#20392C] focus:outline-none focus:border-[#36734E]" />
+                <input type="password" id="cust-gemini-key" placeholder="Tempel Gemini API Key (AIzaSy...)" class="touch-target flex-1 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2 text-xs font-mono text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
                 <div class="grid grid-cols-4 sm:flex gap-1.5">
-                  <button type="button" onclick="toggleCustKeyVisibility()" id="btn-cust-key-vis" class="touch-target px-3 py-2 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] text-xs font-bold transition">
+                  <button type="button" onclick="toggleCustKeyVisibility()" id="btn-cust-key-vis" class="touch-target px-3 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold transition">
                     Lihat
                   </button>
                   <button type="button" onclick="testGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">
@@ -1438,7 +1477,7 @@
                   <button type="button" onclick="saveCustGeminiKey()" class="touch-target px-3.5 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
                     Simpan
                   </button>
-                  <button type="button" onclick="clearCustGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#F5F7F1] hover:bg-[#C76B65]/15 text-[#C76B65] text-xs font-bold transition">
+                  <button type="button" onclick="clearCustGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#C76B65]/15 text-[#C76B65] text-xs font-bold transition">
                     Hapus
                   </button>
                 </div>
@@ -1446,15 +1485,15 @@
             </div>
 
             <!-- Export / Import / Demo / Reset -->
-            <div class="pt-3 border-t border-[#E6EBE3] space-y-3">
-              <p class="text-xs font-bold text-[#20392C]">Cadangan &amp; Pemulihan Data</p>
+            <div class="pt-3 border-t border-[#E6E3D8] space-y-3">
+              <p class="text-xs font-bold text-[#2A2823]">Cadangan &amp; Pemulihan Data</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" onclick="exportBackupJSON()" class="touch-target py-2.5 px-3 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] text-[#20392C] font-bold text-xs transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="exportBackupJSON()" class="touch-target py-2.5 px-3 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] border border-[#E6E3D8] text-[#2A2823] font-bold text-xs transition flex items-center justify-center gap-1.5">
                   <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   Export JSON
                 </button>
 
-                <label class="touch-target py-2.5 px-3 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] text-[#20392C] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <label class="touch-target py-2.5 px-3 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] border border-[#E6E3D8] text-[#2A2823] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
                   <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                   <span>Import JSON</span>
                   <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
@@ -1467,7 +1506,7 @@
               </div>
 
               <div class="pt-2 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-[#718174]">Hapus semua catatan di browser ini:</span>
+                <span class="text-[11px] text-[#76736A]">Hapus semua catatan di browser ini:</span>
                 <button type="button" onclick="confirmResetStudioData()" class="touch-target px-3.5 py-2 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold text-xs transition shrink-0">
                   Reset Data
                 </button>
@@ -1482,14 +1521,14 @@
   </div>
 
   <!-- Mobile Bottom Navigation Bar (4 Tab Utama) -->
-  <nav class="safe-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E6EBE3] shadow-[0_-4px_20px_rgba(32,57,44,0.05)]" aria-label="Navigasi Utama Mobile">
+  <nav class="safe-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E6E3D8] shadow-[0_-4px_20px_rgba(32,57,44,0.05)]" aria-label="Navigasi Utama Mobile">
     <div class="max-w-lg mx-auto grid grid-cols-5 items-end px-2 py-1.5 gap-1">
       <button type="button" id="nav-btn-beranda" onclick="switchTab('beranda')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#E5EFE2] text-[#36734E] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         <span>Beranda</span>
       </button>
 
-      <button type="button" id="nav-btn-catat" onclick="switchTab('catat')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#718174] hover:text-[#20392C] transition">
+      <button type="button" id="nav-btn-catat" onclick="switchTab('catat')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span>Catat</span>
       </button>
@@ -1502,12 +1541,12 @@
         <span class="text-[11px] font-bold text-[#36734E] mt-0.5">Scan</span>
       </div>
 
-      <button type="button" id="nav-btn-progres" onclick="switchTab('progres')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#718174] hover:text-[#20392C] transition">
+      <button type="button" id="nav-btn-progres" onclick="switchTab('progres')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         <span>Progres</span>
       </button>
 
-      <button type="button" id="nav-btn-profil" onclick="switchTab('profil')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#718174] hover:text-[#20392C] transition">
+      <button type="button" id="nav-btn-profil" onclick="switchTab('profil')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
         <span>Profil</span>
       </button>
@@ -1983,7 +2022,7 @@
           if (sec) sec.classList.toggle('hidden', t !== targetTab);
           if (mobBtn) {
             mobBtn.className = 'touch-target -mt-7 w-14 h-14 rounded-full active:scale-95 text-white flex items-center justify-center shadow-lg ring-4 ring-white transition ' +
-              (t === targetTab ? 'bg-[#20392C]' : 'bg-[#36734E] hover:bg-[#28563A]');
+              (t === targetTab ? 'bg-[#2A2823]' : 'bg-[#36734E] hover:bg-[#28563A]');
           }
           return;
         }
@@ -1994,8 +2033,8 @@
           if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold bg-[#E5EFE2] text-[#36734E] transition';
         } else {
           if (sec) sec.classList.add('hidden');
-          if (mobBtn) mobBtn.className = 'touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#718174] hover:text-[#20392C] transition';
-          if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#718174] hover:text-[#20392C] hover:bg-[#F5F7F1] transition';
+          if (mobBtn) mobBtn.className = 'touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition';
+          if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition';
         }
       });
 
@@ -2097,8 +2136,8 @@
         const sel = iso === activeDate;
         const has = dayHasData(iso);
         const dayNum = Number(iso.slice(8, 10));
-        return `<button type="button" onclick="setActiveFromStrip('${iso}')" aria-pressed="${sel}" aria-label="${formatDateID(iso)}" class="touch-target flex flex-col items-center gap-0.5 py-2 rounded-2xl border transition ${sel ? 'bg-[#36734E] border-[#36734E] text-white shadow-sm' : 'bg-white border-[#E6EBE3] text-[#20392C] hover:bg-[#E5EFE2]'}">
-          <span class="text-[10px] font-semibold ${sel ? 'text-white/80' : 'text-[#718174]'}">${n}</span>
+        return `<button type="button" onclick="setActiveFromStrip('${iso}')" aria-pressed="${sel}" aria-label="${formatDateID(iso)}" class="touch-target flex flex-col items-center gap-0.5 py-2 rounded-2xl border transition ${sel ? 'bg-[#36734E] border-[#36734E] text-white shadow-sm' : 'bg-white border-[#E6E3D8] text-[#2A2823] hover:bg-[#E5EFE2]'}">
+          <span class="text-[10px] font-semibold ${sel ? 'text-white/80' : 'text-[#76736A]'}">${n}</span>
           <span class="text-sm font-extrabold tabular-nums ${iso === todayIso && !sel ? 'text-[#36734E]' : ''}">${dayNum}</span>
           <span class="w-1.5 h-1.5 rounded-full ${has ? (sel ? 'bg-[#C6DF8A]' : 'bg-[#36734E]') : 'bg-transparent'}"></span>
         </button>`;
@@ -2116,7 +2155,7 @@
       el.innerHTML = `<svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${Math.round(ratio * 100)} persen jatah kalori terpakai">
         <circle cx="42" cy="42" r="${r}" fill="none" stroke="#E5EFE2" stroke-width="8"/>
         <circle cx="42" cy="42" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} ${C}" transform="rotate(-90 42 42)" style="transition:stroke-dasharray .5s ease"/>
-        <text x="42" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#20392C" style="font-variant-numeric:tabular-nums">${Math.round(ratio * 100)}%</text>
+        <text x="42" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#2A2823" style="font-variant-numeric:tabular-nums">${Math.round(ratio * 100)}%</text>
       </svg>`;
     }
 
@@ -2125,17 +2164,17 @@
       if (!el) return;
       const glasses = Math.round((log.waterMl / 250) * 10) / 10;
       const target = Math.round(waterTarget() / 250 * 10) / 10;
-      const chips = [6, 7, 8].map(h => `<button type="button" onclick="setSleep(${h})" aria-pressed="${log.sleepHours === h}" class="touch-target flex-1 py-2 rounded-xl text-xs font-bold tabular-nums transition ${log.sleepHours === h ? 'bg-[#36734E] text-white shadow-sm' : 'bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C]'}">${h}j</button>`).join('');
+      const chips = [6, 7, 8].map(h => `<button type="button" onclick="setSleep(${h})" aria-pressed="${log.sleepHours === h}" class="touch-target flex-1 py-2 rounded-xl text-xs font-bold tabular-nums transition ${log.sleepHours === h ? 'bg-[#36734E] text-white shadow-sm' : 'bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823]'}">${h}j</button>`).join('');
       el.innerHTML = `
         <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#20392C]">Minum</span><span id="home-ws-water" class="font-semibold text-[#718174]">${glasses} / ${target} gelas</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#2A2823]">Minum</span><span id="home-ws-water" class="font-semibold text-[#76736A]">${glasses} / ${target} gelas</span></div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="addWater(-250)" aria-label="Kurangi 1 gelas" class="touch-target w-11 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C] font-extrabold text-lg transition">−</button>
+            <button type="button" onclick="addWater(-250)" aria-label="Kurangi 1 gelas" class="touch-target w-11 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] font-extrabold text-lg transition">−</button>
             <button type="button" onclick="quickAddWaterFromHome()" class="touch-target flex-1 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">+1 Gelas</button>
           </div>
         </div>
         <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#20392C]">Tidur semalam</span><span class="font-semibold text-[#718174]">${log.sleepHours != null ? log.sleepHours + ' jam' : 'Belum diisi'}</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#2A2823]">Tidur semalam</span><span class="font-semibold text-[#76736A]">${log.sleepHours != null ? log.sleepHours + ' jam' : 'Belum diisi'}</span></div>
           <div class="flex gap-2">${chips}</div>
         </div>`;
     }
@@ -2184,7 +2223,7 @@
       const remCalLbl = document.getElementById('home-cal-remaining-label');
       if (nut.remainingCalories >= 0) {
         remCalEl.textContent = nut.remainingCalories.toLocaleString('id-ID');
-        remCalEl.className = 'text-3xl sm:text-4xl font-extrabold text-[#20392C] tracking-tight';
+        remCalEl.className = 'text-3xl sm:text-4xl font-extrabold text-[#2A2823] tracking-tight';
         remCalLbl.textContent = 'kkal tersisa';
         remCalLbl.className = 'text-xs sm:text-sm font-semibold text-[#36734E]';
       } else {
@@ -2228,10 +2267,10 @@
       compactHabitsEl.innerHTML = visibleHabits.map(hab => {
         const isChecked = log.completedHabits.includes(hab.id);
         return `
-          <label class="touch-target flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border ${isChecked ? 'bg-[#E5EFE2]/60 border-[#C6DF8A]' : 'bg-[#F5F7F1] border-transparent'} cursor-pointer select-none transition">
+          <label class="touch-target flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border ${isChecked ? 'bg-[#E5EFE2]/60 border-[#C6DF8A]' : 'bg-[#F0EEE6] border-transparent'} cursor-pointer select-none transition">
             <div class="flex items-center gap-3 min-w-0">
               <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHabitCompletion('${hab.id}')" class="w-5 h-5 rounded accent-[#36734E] cursor-pointer shrink-0" />
-              <span class="text-xs sm:text-sm font-semibold truncate ${isChecked ? 'text-[#28563A] line-through opacity-80' : 'text-[#20392C]'}">${escapeHTML(hab.title)}</span>
+              <span class="text-xs sm:text-sm font-semibold truncate ${isChecked ? 'text-[#28563A] line-through opacity-80' : 'text-[#2A2823]'}">${escapeHTML(hab.title)}</span>
             </div>
             ${hab.bonusCalories > 0
               ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-[#36734E] shrink-0">+${Math.round(hab.bonusCalories * 0.5)} kuota</span>`
@@ -2300,7 +2339,7 @@
 
       const clock = formatClockHM(lastMealAt);
       const elapsed = formatElapsedSince(lastMealAt);
-      el.innerHTML = `Makan terakhir <strong class="text-[#20392C]">${clock}</strong> • <strong class="text-[#36734E]">${elapsed}</strong> belum makan`;
+      el.innerHTML = `Makan terakhir <strong class="text-[#2A2823]">${clock}</strong> • <strong class="text-[#36734E]">${elapsed}</strong> belum makan`;
     }
 
     function adjustLastMealTime() {
@@ -2394,7 +2433,7 @@
       } else {
         inputEl.value = '';
         badgeEl.textContent = 'Belum dicatat';
-        badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]';
+        badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]';
       }
 
       document.getElementById('card-avg7-weight').textContent = `${analytics.currentAvg7.toFixed(1)} kg`;
@@ -2444,12 +2483,12 @@
       // Preset Makanan
       const presetGrid = document.getElementById('quick-food-buttons-grid');
       presetGrid.innerHTML = studioState.foodPresets.map(preset => `
-        <button type="button" onclick="quickAddFoodPreset('${preset.id}')" class="touch-target text-left p-3 rounded-2xl bg-[#F5F7F1] hover:bg-[#E5EFE2] border border-[#E6EBE3] hover:border-[#36734E]/40 transition flex flex-col justify-between group">
+        <button type="button" onclick="quickAddFoodPreset('${preset.id}')" class="touch-target text-left p-3 rounded-2xl bg-[#F0EEE6] hover:bg-[#E5EFE2] border border-[#E6E3D8] hover:border-[#36734E]/40 transition flex flex-col justify-between group">
           <div class="flex items-center justify-between gap-1 mb-1">
-            <span class="text-xs font-bold text-[#20392C] truncate">${escapeHTML(preset.name)}</span>
+            <span class="text-xs font-bold text-[#2A2823] truncate">${escapeHTML(preset.name)}</span>
             <span class="text-xs font-extrabold w-6 h-6 rounded-lg bg-white text-[#36734E] group-hover:bg-[#36734E] group-hover:text-white flex items-center justify-center transition shrink-0">+</span>
           </div>
-          <p class="text-[11px] text-[#718174]">${preset.calories} kkal • <span class="text-[#36734E] font-semibold">${preset.protein}g</span></p>
+          <p class="text-[11px] text-[#76736A]">${preset.calories} kkal • <span class="text-[#36734E] font-semibold">${preset.protein}g</span></p>
         </button>
       `).join('');
 
@@ -2458,19 +2497,19 @@
       document.getElementById('logged-food-count').textContent = log.foods.length;
 
       if (log.foods.length === 0) {
-        foodListEl.innerHTML = `<p class="text-xs text-[#718174] py-4 text-center bg-[#F5F7F1] rounded-2xl">Belum ada makanan yang dicatat pada tanggal ini. Pilih menu preset di atas atau scan foto makananmu.</p>`;
+        foodListEl.innerHTML = `<p class="text-xs text-[#76736A] py-4 text-center bg-[#F0EEE6] rounded-2xl">Belum ada makanan yang dicatat pada tanggal ini. Pilih menu preset di atas atau scan foto makananmu.</p>`;
       } else {
         foodListEl.innerHTML = log.foods.map((item, idx) => `
-          <div class="flex items-center justify-between gap-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-3.5 py-2 text-xs">
+          <div class="flex items-center justify-between gap-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-2 text-xs">
             <div class="min-w-0">
-              <p class="font-bold text-[#20392C] truncate">${escapeHTML(item.name)}</p>
-              <p class="text-[11px] text-[#718174] mt-0.5">${item.calories} kkal • <span class="text-[#36734E] font-semibold">${item.protein}g protein</span></p>
+              <p class="font-bold text-[#2A2823] truncate">${escapeHTML(item.name)}</p>
+              <p class="text-[11px] text-[#76736A] mt-0.5">${item.calories} kkal • <span class="text-[#36734E] font-semibold">${item.protein}g protein</span></p>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="changeFoodQty(${idx},-0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6EBE3] text-sm font-bold text-[#20392C]">−</button>
-              <span class="text-xs font-extrabold text-[#20392C] w-8 text-center">×${item.qty || 1}</span>
-              <button type="button" onclick="changeFoodQty(${idx},0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6EBE3] text-sm font-bold text-[#20392C]">+</button>
-              <button type="button" onclick="deleteLoggedFood(${idx})" class="touch-target w-9 h-9 rounded-xl text-[#718174] hover:text-[#C76B65] hover:bg-[#C76B65]/10 flex items-center justify-center transition ml-0.5" title="Hapus makanan">
+              <button type="button" onclick="changeFoodQty(${idx},-0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] text-sm font-bold text-[#2A2823]">−</button>
+              <span class="text-xs font-extrabold text-[#2A2823] w-8 text-center">×${item.qty || 1}</span>
+              <button type="button" onclick="changeFoodQty(${idx},0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] text-sm font-bold text-[#2A2823]">+</button>
+              <button type="button" onclick="deleteLoggedFood(${idx})" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:text-[#C76B65] hover:bg-[#C76B65]/10 flex items-center justify-center transition ml-0.5" title="Hapus makanan">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>
@@ -2490,19 +2529,19 @@
         const didYesterday = Boolean(hab.recoveryWarning && yesterdayLog.completedHabits.includes(hab.id));
 
         return `
-          <div class="rounded-2xl border ${isChecked ? 'bg-[#E5EFE2]/60 border-[#C6DF8A]' : 'bg-[#F5F7F1] border-[#E6EBE3]'} p-3.5 transition">
+          <div class="rounded-2xl border ${isChecked ? 'bg-[#E5EFE2]/60 border-[#C6DF8A]' : 'bg-[#F0EEE6] border-[#E6E3D8]'} p-3.5 transition">
             <label class="flex items-start gap-3 cursor-pointer select-none">
               <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHabitCompletion('${hab.id}')" class="mt-0.5 w-5 h-5 rounded accent-[#36734E] cursor-pointer shrink-0" />
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-bold ${isChecked ? 'text-[#28563A]' : 'text-[#20392C]'}">${escapeHTML(hab.title)}</span>
+                  <span class="text-sm font-bold ${isChecked ? 'text-[#28563A]' : 'text-[#2A2823]'}">${escapeHTML(hab.title)}</span>
                   ${hab.bonusCalories > 0
                     ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-[#36734E]">${hab.bonusCalories} kkal (+${Math.round(hab.bonusCalories * 0.5)} kuota)</span>`
-                    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#718174]">Kebiasaan</span>`
+                    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#76736A]">Kebiasaan</span>`
                   }
                 </div>
                 ${didYesterday ? `
-                  <div class="mt-2 p-2.5 rounded-xl bg-[#D69A50]/15 border border-[#D69A50]/40 text-[#20392C] text-xs flex items-start gap-2">
+                  <div class="mt-2 p-2.5 rounded-xl bg-[#D69A50]/15 border border-[#D69A50]/40 text-[#2A2823] text-xs flex items-start gap-2">
                     <svg class="w-4 h-4 text-[#D69A50] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     <span><strong>Pengingat Pemulihan:</strong> Kamu sudah melakukan "${escapeHTML(hab.title)}" kemarin. Beri jeda istirahat jika otot terasa lelah.</span>
                   </div>
@@ -3016,8 +3055,8 @@
         if (Array.isArray(parsed.items) && parsed.items.length > 0) {
           breakdownEl.innerHTML = parsed.items.map(it => `
             <div class="flex justify-between gap-2">
-              <span class="truncate">• ${escapeHTML(it.name)} <span class="text-[#718174]">(${escapeHTML(it.portion || '-')})</span></span>
-              <span class="shrink-0 font-semibold text-[#20392C]">${it.calories} kkal • ${it.protein}g</span>
+              <span class="truncate">• ${escapeHTML(it.name)} <span class="text-[#76736A]">(${escapeHTML(it.portion || '-')})</span></span>
+              <span class="shrink-0 font-semibold text-[#2A2823]">${it.calories} kkal • ${it.protein}g</span>
             </div>
           `).join('');
           breakdownEl.classList.remove('hidden');
@@ -3078,7 +3117,7 @@
 
       document.getElementById('prog-start-weight').textContent = `${g.startWeight.toFixed(1)} kg`;
       document.getElementById('kpi-avg7').innerHTML =
-        `${a.currentAvg7.toFixed(1)} <span class="text-xs font-normal text-[#718174]">kg</span>`;
+        `${a.currentAvg7.toFixed(1)} <span class="text-xs font-normal text-[#76736A]">kg</span>`;
       document.getElementById('prog-target-weight').textContent = `${g.targetWeight.toFixed(1)} kg`;
       document.getElementById('prog-rem-badge').textContent = a.remainingToTarget <= 0
         ? 'Target tercapai'
@@ -3089,7 +3128,7 @@
 
       const actFormatted = a.actualWeeklyRate > 0 ? `+${a.actualWeeklyRate.toFixed(2)}` : a.actualWeeklyRate.toFixed(2);
       document.getElementById('kpi-actual-rate').innerHTML =
-        `${actFormatted} <span class="text-xs font-normal text-[#718174]">kg/mg</span>`;
+        `${actFormatted} <span class="text-xs font-normal text-[#76736A]">kg/mg</span>`;
 
       const tgtFormatted = a.targetWeeklyRate > 0 ? `+${a.targetWeeklyRate.toFixed(2)}` : a.targetWeeklyRate.toFixed(2);
       document.getElementById('kpi-target-rate').textContent = `Rencana target: ${tgtFormatted} kg/mg`;
@@ -3136,7 +3175,7 @@
         if (k === rangeKey) {
           btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition';
         } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#718174] hover:text-[#20392C] transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition';
         }
       });
       renderProgressSvgChart(computeWeightSeries());
@@ -3198,8 +3237,8 @@
         const val = maxY - (ySpan * i) / gridRows;
         const yPos = yOf(val);
         markup += `
-          <line x1="${padL}" y1="${yPos}" x2="${width - padR}" y2="${yPos}" stroke="#E6EBE3" stroke-width="1" />
-          <text x="${padL - 7}" y="${yPos + 4}" fill="#718174" font-size="10" font-weight="500" text-anchor="end">${val.toFixed(1)}</text>
+          <line x1="${padL}" y1="${yPos}" x2="${width - padR}" y2="${yPos}" stroke="#E6E3D8" stroke-width="1" />
+          <text x="${padL - 7}" y="${yPos + 4}" fill="#76736A" font-size="10" font-weight="500" text-anchor="end">${val.toFixed(1)}</text>
         `;
       }
 
@@ -3210,8 +3249,8 @@
         const xPos = xOf(dIdx);
         const tickDateStr = addDaysISO(startDate, dIdx);
         markup += `
-          <line x1="${xPos}" y1="${padT}" x2="${xPos}" y2="${height - padB}" stroke="#E6EBE3" stroke-width="1" stroke-dasharray="2,3" />
-          <text x="${xPos}" y="${height - 8}" fill="#718174" font-size="10" font-weight="500" text-anchor="middle">${formatDateID(tickDateStr, true)}</text>
+          <line x1="${xPos}" y1="${padT}" x2="${xPos}" y2="${height - padB}" stroke="#E6E3D8" stroke-width="1" stroke-dasharray="2,3" />
+          <text x="${xPos}" y="${height - 8}" fill="#76736A" font-size="10" font-weight="500" text-anchor="middle">${formatDateID(tickDateStr, true)}</text>
         `;
       }
 
@@ -3253,7 +3292,7 @@
         });
       } else {
         markup += `
-          <text x="${width / 2}" y="${height / 2}" fill="#718174" font-size="11.5" font-weight="500" text-anchor="middle">
+          <text x="${width / 2}" y="${height / 2}" fill="#76736A" font-size="11.5" font-weight="500" text-anchor="middle">
             Belum ada catatan berat badan pada rentang ini.
           </text>
         `;
@@ -3315,15 +3354,15 @@
           const habitInfo = getDayHabitSummary(dateStr);
           const hasActivity = log.weight !== null || log.foods.length > 0 || habitInfo.completedCount > 0;
 
-          let boxStyle = 'bg-white border-[#E6EBE3] text-[#718174]';
+          let boxStyle = 'bg-white border-[#E6E3D8] text-[#76736A]';
           if (habitInfo.percent >= 75) {
             boxStyle = 'bg-[#36734E] border-[#36734E] text-white font-bold';
             goodDaysInWeek++;
           } else if (hasActivity) {
-            boxStyle = 'bg-[#C6DF8A]/60 border-[#C6DF8A] text-[#20392C] font-semibold';
+            boxStyle = 'bg-[#C6DF8A]/60 border-[#C6DF8A] text-[#2A2823] font-semibold';
           }
 
-          const isCurrent = dateStr === activeDate ? 'ring-2 ring-[#20392C] ring-offset-1' : '';
+          const isCurrent = dateStr === activeDate ? 'ring-2 ring-[#2A2823] ring-offset-1' : '';
           const dayNum = parseISO(dateStr).getDate();
 
           cells += `
@@ -3336,10 +3375,10 @@
 
         const weekStartLabel = formatDateID(addDaysISO(startIso, w * 7), true);
         html += `
-          <div class="bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3">
+          <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3">
             <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-bold text-[#20392C]">Minggu ${w + 1} <span class="text-[#718174] font-normal">(${weekStartLabel})</span></span>
-              <span class="text-xs font-bold ${goodDaysInWeek >= 5 ? 'text-[#36734E]' : 'text-[#718174]'}">${goodDaysInWeek}/7</span>
+              <span class="font-bold text-[#2A2823]">Minggu ${w + 1} <span class="text-[#76736A] font-normal">(${weekStartLabel})</span></span>
+              <span class="text-xs font-bold ${goodDaysInWeek >= 5 ? 'text-[#36734E]' : 'text-[#76736A]'}">${goodDaysInWeek}/7</span>
             </div>
             <div class="grid grid-cols-7 gap-1.5">${cells}</div>
           </div>
@@ -3464,13 +3503,13 @@
     function renderFoodPresetsManager() {
       const listEl = document.getElementById('food-presets-manager-list');
       listEl.innerHTML = studioState.foodPresets.map(p => `
-        <div class="flex items-center justify-between gap-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-center justify-between gap-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-2.5 text-xs">
           <div class="min-w-0">
-            <p class="font-bold text-[#20392C] truncate">${escapeHTML(p.name)}</p>
-            <p class="text-[11px] text-[#718174]">${p.calories} kkal • <span class="text-[#36734E] font-semibold">${p.protein}g protein</span></p>
+            <p class="font-bold text-[#2A2823] truncate">${escapeHTML(p.name)}</p>
+            <p class="text-[11px] text-[#76736A]">${p.calories} kkal • <span class="text-[#36734E] font-semibold">${p.protein}g protein</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="startEditFoodPreset('${p.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-white border border-[#E6EBE3] hover:bg-[#E5EFE2] text-[#20392C] font-bold transition">
+            <button type="button" onclick="startEditFoodPreset('${p.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-white border border-[#E6E3D8] hover:bg-[#E5EFE2] text-[#2A2823] font-bold transition">
               Edit
             </button>
             <button type="button" onclick="deleteFoodPreset('${p.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold transition">
@@ -3557,16 +3596,16 @@
     function renderHabitsConfigManager() {
       const listEl = document.getElementById('habits-config-manager-list');
       listEl.innerHTML = studioState.habits.map(h => `
-        <div class="flex items-center justify-between gap-2 bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-center justify-between gap-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-2.5 text-xs">
           <div class="min-w-0">
-            <p class="font-bold text-[#20392C] truncate">${escapeHTML(h.title)}</p>
-            <p class="text-[11px] text-[#718174]">
+            <p class="font-bold text-[#2A2823] truncate">${escapeHTML(h.title)}</p>
+            <p class="text-[11px] text-[#76736A]">
               Bonus: <span class="text-[#36734E] font-semibold">+${h.bonusCalories || 0} kkal</span>
               ${h.recoveryWarning ? ' • <span class="text-[#D69A50] font-semibold">Pengingat pemulihan aktif</span>' : ''}
             </p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="startEditHabitConfig('${h.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-white border border-[#E6EBE3] hover:bg-[#E5EFE2] text-[#20392C] font-bold transition">
+            <button type="button" onclick="startEditHabitConfig('${h.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-white border border-[#E6E3D8] hover:bg-[#E5EFE2] text-[#2A2823] font-bold transition">
               Edit
             </button>
             <button type="button" onclick="deleteHabitConfig('${h.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold transition">
@@ -3788,7 +3827,7 @@
       const styles = {
         success: 'bg-[#28563A] border-[#36734E] text-white',
         error: 'bg-[#C76B65] border-[#b55a54] text-white',
-        info: 'bg-white border-[#E6EBE3] text-[#20392C]'
+        info: 'bg-white border-[#E6E3D8] text-[#2A2823]'
       };
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-semibold tab-fade ${styles[type] || styles.info}`;
       el.textContent = message;
@@ -4022,7 +4061,7 @@
 
       if (resBox) {
         resBox.innerHTML = `
-          <div class="flex items-center justify-between gap-2 bg-[#E5EFE2]/80 border border-[#C6DF8A] rounded-xl px-3 py-2 text-xs text-[#20392C]">
+          <div class="flex items-center justify-between gap-2 bg-[#E5EFE2]/80 border border-[#C6DF8A] rounded-xl px-3 py-2 text-xs text-[#2A2823]">
             <span class="truncate"><strong>Tersimpan:</strong> ${escapeHTML(summaryParts.join(' • '))}</span>
             <button type="button" onclick="openQuickLogSection('sec-catat-makanan')" class="font-bold text-[#36734E] hover:underline shrink-0">Edit</button>
           </div>
@@ -4133,15 +4172,15 @@
         : '';
 
       const itemsHtml = diaryItems.map((it, i) => `
-        <div class="bg-[#F5F7F1] border border-[#E6EBE3] rounded-2xl p-3 flex items-center justify-between gap-2">
+        <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-bold text-[#20392C] truncate">${it.kind === 'activity' ? '[Aktivitas]' : '[Makanan]'} ${escapeHTML(it.name)}</p>
-            <p class="text-xs text-[#718174]">${Math.round(it.calories * it.qty)} kkal${it.kind === 'food' ? ' • ' + Math.round(it.protein * it.qty) + 'g protein' : ' terbakar'}</p>
+            <p class="text-xs sm:text-sm font-bold text-[#2A2823] truncate">${it.kind === 'activity' ? '[Aktivitas]' : '[Makanan]'} ${escapeHTML(it.name)}</p>
+            <p class="text-xs text-[#76736A]">${Math.round(it.calories * it.qty)} kkal${it.kind === 'food' ? ' • ' + Math.round(it.protein * it.qty) + 'g protein' : ' terbakar'}</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="diaryQty(${i},-0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6EBE3] font-bold text-[#20392C]">−</button>
-            <span class="w-9 text-center text-xs font-extrabold text-[#20392C]">×${it.qty}</span>
-            <button type="button" onclick="diaryQty(${i},0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6EBE3] font-bold text-[#20392C]">+</button>
+            <button type="button" onclick="diaryQty(${i},-0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] font-bold text-[#2A2823]">−</button>
+            <span class="w-9 text-center text-xs font-extrabold text-[#2A2823]">×${it.qty}</span>
+            <button type="button" onclick="diaryQty(${i},0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] font-bold text-[#2A2823]">+</button>
             <button type="button" onclick="diaryDel(${i})" class="touch-target w-9 h-9 rounded-xl text-[#C76B65] font-bold">✕</button>
           </div>
         </div>
@@ -4246,23 +4285,23 @@
       if (burnedTotal) burnedTotal.textContent = `${summary.totalBurned} kkal terbakar`;
 
       if (!summary.items.length) {
-        container.innerHTML = `<p class="text-xs text-[#718174] bg-white border border-[#E6EBE3] rounded-xl px-3 py-2.5 text-center">Belum ada olahraga tercatat hari ini. Pilih tombol cepat di atas atau centang kebiasaan olahraga di bawah.</p>`;
+        container.innerHTML = `<p class="text-xs text-[#76736A] bg-white border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-center">Belum ada olahraga tercatat hari ini. Pilih tombol cepat di atas atau centang kebiasaan olahraga di bawah.</p>`;
         return;
       }
 
       container.innerHTML = summary.items.map(item => {
         const removeBtn = item.type === 'logged'
-          ? `<button type="button" onclick="deleteActivity(${item.index})" class="touch-target w-9 h-9 rounded-xl text-[#718174] hover:text-[#C76B65] hover:bg-[#C76B65]/10 font-bold shrink-0" title="Hapus aktivitas">✕</button>`
-          : `<button type="button" onclick="toggleHabitCompletion('${item.habitId}')" class="touch-target px-2.5 py-1 rounded-xl bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[11px] font-bold text-[#718174] shrink-0" title="Batal centang">Batal</button>`;
+          ? `<button type="button" onclick="deleteActivity(${item.index})" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:text-[#C76B65] hover:bg-[#C76B65]/10 font-bold shrink-0" title="Hapus aktivitas">✕</button>`
+          : `<button type="button" onclick="toggleHabitCompletion('${item.habitId}')" class="touch-target px-2.5 py-1 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[11px] font-bold text-[#76736A] shrink-0" title="Batal centang">Batal</button>`;
 
         return `
-          <div class="flex items-center justify-between gap-2 bg-white border border-[#E6EBE3] rounded-xl px-3 py-2 text-xs">
+          <div class="flex items-center justify-between gap-2 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="font-bold text-[#20392C] truncate">${escapeHTML(item.name)}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F7F1] text-[#718174] shrink-0">${escapeHTML(item.source)}</span>
+                <span class="font-bold text-[#2A2823] truncate">${escapeHTML(item.name)}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F0EEE6] text-[#76736A] shrink-0">${escapeHTML(item.source)}</span>
               </div>
-              <p class="text-[11px] text-[#718174] mt-0.5">
+              <p class="text-[11px] text-[#76736A] mt-0.5">
                 Terbakar ${item.burnedKcal} kkal → <strong class="text-[#36734E]">+${item.bonusKcal} kkal masuk ke jatah makan</strong>
               </p>
             </div>
@@ -4325,8 +4364,8 @@
       list.innerHTML = items.map((it, i) => `
         <div class="flex items-center justify-between gap-3.5 ${i > 0 ? 'pt-3 border-t border-[#36734E]/15' : ''}">
           <div class="min-w-0">
-            <p class="text-sm sm:text-base font-extrabold text-[#20392C] leading-snug">${escapeHTML(it.title)}</p>
-            <p class="text-xs text-[#718174] mt-0.5 leading-relaxed">${escapeHTML(it.desc)}</p>
+            <p class="text-sm sm:text-base font-extrabold text-[#2A2823] leading-snug">${escapeHTML(it.title)}</p>
+            <p class="text-xs text-[#76736A] mt-0.5 leading-relaxed">${escapeHTML(it.desc)}</p>
           </div>
           ${it.action ? `<button type="button" onclick="runFocusAction(${i})" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">${escapeHTML(it.label)}</button>` : ''}
         </div>
@@ -4362,7 +4401,7 @@
       let dfGrid = '';
       for (let i = 0; i <= 4; i++) {
         const gy = 12 + i * 130 / 4;
-        dfGrid += `<line x1="30" y1="${gy}" x2="305" y2="${gy}" stroke="#E6EBE3" stroke-width="1"/>`;
+        dfGrid += `<line x1="30" y1="${gy}" x2="305" y2="${gy}" stroke="#E6E3D8" stroke-width="1"/>`;
       }
       const tgt = g.targetWeight;
       if (tgt >= lo && tgt <= hi) {
@@ -4371,10 +4410,10 @@
       const dfEnds = lines.map(([d, c], i) => `<circle cx="${X(wk)}" cy="${Y(sw - d * 7 / 7700 * wk)}" r="${i === 1 ? 4.5 : 3.5}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`).join('');
 
       document.getElementById('df-svg').innerHTML = dfGrid +
-        `<text x="4" y="16" fill="#718174" font-size="10">${sw.toFixed(0)}</text>` +
-        `<text x="4" y="142" fill="#718174" font-size="10">${lo.toFixed(0)}</text>` +
-        `<text x="30" y="158" fill="#718174" font-size="10">Mg 0</text>` +
-        `<text x="282" y="158" fill="#718174" font-size="10">Mg ${wk}</text>` +
+        `<text x="4" y="16" fill="#76736A" font-size="10">${sw.toFixed(0)}</text>` +
+        `<text x="4" y="142" fill="#76736A" font-size="10">${lo.toFixed(0)}</text>` +
+        `<text x="30" y="158" fill="#76736A" font-size="10">Mg 0</text>` +
+        `<text x="282" y="158" fill="#76736A" font-size="10">Mg ${wk}</text>` +
         lines.map(([d, c], i) => `<line x1="${X(0)}" y1="${Y(sw)}" x2="${X(wk)}" y2="${Y(sw - d * 7 / 7700 * wk)}" stroke="${c}" stroke-width="${i === 1 ? 3 : 2}" stroke-linecap="round"/>`).join('') + dfEnds;
 
       const note = document.getElementById('df-note'), cal = maint - def;
@@ -4386,7 +4425,7 @@
         note.className = 'text-xs font-semibold text-[#D69A50] leading-relaxed';
       } else {
         note.textContent = `Pilihan seimbang: batas kalori harianmu menjadi ${cal} kkal/hari untuk penurunan berat yang nyaman.`;
-        note.className = 'text-xs text-[#718174] leading-relaxed';
+        note.className = 'text-xs text-[#76736A] leading-relaxed';
       }
     }
 
@@ -4489,7 +4528,7 @@
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}${t.bmr ? ' • Metabolisme dasar ' + Math.round(t.bmr) + ' kkal' : ''}<br>` +
         `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="text-[#36734E]">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="text-[#36734E]">${t.prot} g</b> • Kebutuhan air: <b>${t.water} liter/hari</b>` +
-        (v.autoTargets ? '' : '<br><span class="text-[#718174]">Mode otomatis dimatikan: kamu bisa mengatur angka manual di kartu Target & Program.</span>');
+        (v.autoTargets ? '' : '<br><span class="text-[#76736A]">Mode otomatis dimatikan: kamu bisa mengatur angka manual di kartu Target & Program.</span>');
     }
 
     function saveBody() {
@@ -4582,7 +4621,7 @@
     function renderSleepWater() {
       const l = getDayLog(activeDate), t = waterTarget();
       document.getElementById('sleep-chips').innerHTML = [4, 5, 6, 7, 8, 9].map(h =>
-        `<button type="button" onclick="setSleep(${h})" class="touch-target py-2.5 rounded-xl text-xs font-bold transition ${l.sleepHours === h ? 'bg-[#36734E] text-white shadow-sm' : 'bg-[#F5F7F1] hover:bg-[#E5EFE2] text-[#20392C]'}">${h}j</button>`
+        `<button type="button" onclick="setSleep(${h})" class="touch-target py-2.5 rounded-xl text-xs font-bold transition ${l.sleepHours === h ? 'bg-[#36734E] text-white shadow-sm' : 'bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823]'}">${h}j</button>`
       ).join('');
 
       document.getElementById('sleep-note').textContent = l.sleepHours == null
@@ -4598,7 +4637,7 @@
       const hint = document.getElementById('diary-key-hint');
       hint.innerHTML = getSavedGeminiKey()
         ? '<span class="text-[#36734E] font-semibold">AI Gemini aktif: berat badan, makanan, aktivitas, tidur, dan minum dibaca otomatis.</span>'
-        : '<span class="text-[#718174]">Mode offline aktif (perkiraan dasar). <button type="button" onclick="switchTab(\'profil\')" class="underline font-bold text-[#36734E]">Pasang API key</button> untuk analisis AI lebih detail.</span>';
+        : '<span class="text-[#76736A]">Mode offline aktif (perkiraan dasar). <button type="button" onclick="switchTab(\'profil\')" class="underline font-bold text-[#36734E]">Pasang API key</button> untuk analisis AI lebih detail.</span>';
     }
 
     async function testGeminiKey() {
@@ -4672,7 +4711,7 @@
       if (!badge) return;
       if (!('Notification' in window)) {
         badge.textContent = 'Browser Tidak Mendukung';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F1] text-[#718174]';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]';
         return;
       }
       if (Notification.permission === 'granted') {
@@ -4683,7 +4722,7 @@
         badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#C76B65]/15 text-[#C76B65]';
       } else {
         badge.textContent = 'Belum Diizinkan';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#D69A50]/20 text-[#20392C]';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#D69A50]/20 text-[#2A2823]';
       }
     }
 
@@ -4732,8 +4771,8 @@
       showToast('Preferensi waktu pengingat disimpan.', 'info');
     }
 
-    // Ikon besar transparan: mencegah Chrome Android membuat lingkaran abu-abu berisi huruf "T"
-    const BLANK_NOTIF_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+    // Ikon besar notifikasi: logo aplikasi (ikon transparan malah tampil sebagai kotak berwarna di Samsung)
+    const NOTIF_LARGE_ICON = 'icons/apple-touch-icon.png';
 
     function dispatchSystemNotification(title, body, tag = 'turunyuk-reminder') {
       const prefs = getNotifPrefs();
@@ -4747,17 +4786,17 @@
                 body,
                 tag,
                 renotify: true,
-                icon: BLANK_NOTIF_ICON,
+                icon: NOTIF_LARGE_ICON,
                 badge: 'icons/badge-96.png'
               });
             } else {
-              new Notification(title, { body, tag, icon: BLANK_NOTIF_ICON });
+              new Notification(title, { body, tag, icon: NOTIF_LARGE_ICON });
             }
           }).catch(() => {
-            new Notification(title, { body, tag, icon: BLANK_NOTIF_ICON });
+            new Notification(title, { body, tag, icon: NOTIF_LARGE_ICON });
           });
         } else {
-          new Notification(title, { body, tag, icon: BLANK_NOTIF_ICON });
+          new Notification(title, { body, tag, icon: NOTIF_LARGE_ICON });
         }
       } catch (e) {}
     }
@@ -4879,7 +4918,7 @@
           body: c.body,
           tag: PROGRESS_NOTIF_TAG,
           renotify: false,
-          icon: BLANK_NOTIF_ICON,
+          icon: NOTIF_LARGE_ICON,
           silent: true,
           requireInteraction: true,
           badge: 'icons/badge-96.png',
