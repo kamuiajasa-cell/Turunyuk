@@ -143,12 +143,6 @@
       padding: 14px;
     }
 
-    .card-insight {
-      background-color: #EDF4EA;
-      border: 1px solid #D3E4CD;
-      border-radius: 20px;
-      padding: 16px;
-    }
 
     /* Range Slider Custom */
     input[type="range"] {
@@ -214,11 +208,6 @@
       border: 1px solid #E6E3D8;
       border-radius: 18px;
       box-shadow: none !important;
-    }
-    .card-insight {
-      background-color: #F5F3EB !important;
-      border: 1px solid #E6E3D8 !important;
-      border-radius: 18px;
     }
     .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
     .rounded-\[24px\] { border-radius: 20px !important; }
@@ -388,11 +377,6 @@
             <span>Beranda</span>
           </button>
 
-          <button type="button" id="desk-nav-catat" onclick="switchTab('catat')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>Catat</span>
-          </button>
-
           <button type="button" id="desk-nav-progres" onclick="switchTab('progres')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span>Progres</span>
@@ -444,6 +428,9 @@
             <button type="button" onclick="jumpToTodayDate()" id="btn-home-today" class="touch-target px-3 py-2 rounded-xl bg-white border border-[#E6E3D8] text-xs font-bold text-[#36734E] hover:bg-[#E5EFE2] transition hidden">
               Hari Ini
             </button>
+            <button type="button" onclick="switchTab('profil')" aria-label="Profil &amp; pengaturan" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#36734E] hover:bg-[#E5EFE2] flex items-center justify-center transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </button>
           </div>
         </header>
 
@@ -451,70 +438,6 @@
         <div id="home-week-strip" class="lg:col-span-12 grid grid-cols-7 gap-1.5" role="group" aria-label="Pilih hari"></div>
 
         <div class="contents lg:flex lg:flex-col lg:gap-4 lg:col-span-7">
-        <!-- 2. HERO CARD — PERJALANAN BERAT BADAN -->
-        <div class="card-hero space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C6DF8A]">
-                Perjalanan Berat Badan
-              </span>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span id="hero-current-weight" class="text-4xl sm:text-5xl font-extrabold tracking-tight">83.0</span>
-                <span class="text-base font-semibold text-white/80">kg</span>
-                <span id="hero-weight-badge" class="ml-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">Rata-rata 7H</span>
-              </div>
-            </div>
-            <button type="button" onclick="openQuickLogSection('sec-catat-berat')" class="touch-target px-4 py-2.5 rounded-xl bg-[#C6DF8A] hover:bg-[#b8d674] text-[#2A2823] font-bold text-xs sm:text-sm transition shrink-0 shadow-sm">
-              Catat Berat
-            </button>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-semibold">
-              <span class="text-white/85">Progres Perjalanan</span>
-              <span id="hero-progress-pct" class="text-[#C6DF8A] font-extrabold">0%</span>
-            </div>
-            <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden p-0.5">
-              <div id="hero-progress-bar" class="h-full bg-[#C6DF8A] rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <!-- Metrik Bawah Hero: Awal, Selisih ke Target, Target -->
-          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center sm:text-left">
-            <div>
-              <p class="text-[11px] text-white/70">Berat Awal</p>
-              <p id="hero-start-weight" class="text-sm sm:text-base font-bold mt-0.5">83.0 kg</p>
-            </div>
-            <div>
-              <p class="text-[11px] text-white/70">Menuju Target</p>
-              <p id="hero-diff-target" class="text-sm sm:text-base font-extrabold text-[#C6DF8A] mt-0.5">8.0 kg lagi</p>
-            </div>
-            <div class="text-right sm:text-left">
-              <p class="text-[11px] text-white/70">Target Akhir</p>
-              <p id="hero-goal-weight" class="text-sm sm:text-base font-bold mt-0.5">75.0 kg</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
-        <div class="card-main p-3.5 sm:p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#2A2823]">Catat Instan</span>
-            <span class="text-[11px] text-[#76736A]">Tulis singkat atau foto makanan, langsung beres</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <input type="text" id="home-quick-drop-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: Nasi ayam + teh tawar, lari 3 km, BB 82.4..." class="touch-target flex-1 min-w-0 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
-            <button type="button" onclick="triggerHomePhotoScan()" aria-label="Scan Foto Makanan" title="Foto makanan" class="touch-target w-11 h-11 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] flex items-center justify-center shrink-0 transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </button>
-            <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">
-              Catat
-            </button>
-          </div>
-          <div id="home-quick-drop-result" class="hidden pt-1"></div>
-        </div>
-
         <!-- 3. KARTU NUTRISI HARIAN -->
         <div class="card-main space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -536,22 +459,9 @@
               </div>
               </div>
             </div>
-            <button type="button" onclick="openQuickLogSection('sec-catat-makanan')" class="touch-target px-4 py-2.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs sm:text-sm transition shrink-0">
-              Catat Makanan
-            </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-            <!-- Bar Kalori -->
-            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#2A2823]">Kalori Masuk</span>
-                <span class="font-semibold text-[#76736A]"><span id="home-cal-used" class="text-[#2A2823] font-bold">0</span> / <span id="home-cal-limit">1850</span> kkal</span>
-              </div>
-              <div class="w-full h-2.5 bg-[#E6E3D8] rounded-full overflow-hidden">
-                <div id="home-cal-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
 
             <!-- Bar Protein -->
             <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2">
@@ -566,360 +476,76 @@
           </div>
         </div>
 
+        <!-- OLAHRAGA (muncul hanya jika ada) -->
+        <div id="home-activity-card" class="hidden card-main !py-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-[#76736A]">Olahraga</p>
+            <span id="home-act-total" class="text-[11px] font-bold text-[#36734E]"></span>
+          </div>
+          <div id="home-activities" class="space-y-1.5"></div>
+        </div>
+        <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
+        <div class="card-main p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#2A2823]">Catat Instan</span>
+            <span class="text-[11px] text-[#76736A]">Tulis singkat atau foto makanan, langsung beres</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="home-quick-drop-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: nasi ayam, lari 3 km, BB 82.4 jam 6 pagi" class="touch-target flex-1 min-w-0 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <button type="button" onclick="triggerHomePhotoScan()" aria-label="Scan Foto Makanan" title="Foto makanan" class="touch-target w-11 h-11 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] flex items-center justify-center shrink-0 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">
+              Catat
+            </button>
+          </div>
+          <div id="home-quick-drop-result" class="hidden pt-1"></div>
+        </div>
+
         <!-- 3b. GARIS WAKTU MAKAN -->
         <div class="card-main space-y-3">
           <div class="flex items-baseline justify-between gap-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Catatan Waktu Makan</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Timeline Makan</p>
             <span id="home-meal-timeline-sub" class="text-[11px] text-[#76736A]"></span>
           </div>
           <div id="home-meal-timeline"></div>
         </div>
 
-        <!-- 4. HIDRASI & TIDUR 1 KETUK -->
-        <div id="home-quick-ws" class="card-main p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
         <div class="contents lg:flex lg:flex-col lg:gap-4 lg:col-span-5">
-        <!-- 5. FOKUS HARI INI (Next Step Card) -->
-        <div id="next-step-card" class="card-insight space-y-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#36734E]">Status &amp; Observasi</p>
-          <div id="ns-list" class="space-y-3"></div>
-        </div>
-
-        <details id="home-more" class="card-main group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+        <!-- TIMBANGAN -->
+        <div class="card-main space-y-4" id="home-weight-card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <h2 class="text-base text-[#2A2823]">Kebiasaan &amp; Pemulihan</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Ketuk untuk melihat ringkasan hari ini</p>
+              <p class="text-xs font-bold text-[#76736A]">Timbangan</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="hero-current-weight" class="text-4xl font-extrabold text-[#2A2823] tabular-nums">83.0</span>
+                <span class="text-sm font-bold text-[#76736A]">kg</span>
+              </div>
+              <p id="hero-weight-badge" class="text-[11px] font-semibold text-[#76736A] mt-0.5">Rata-rata 7H</p>
             </div>
-            <svg class="accordion-chevron w-5 h-5 text-[#76736A] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="mt-4">
-        <!-- 6. KEBIASAAN HARIAN (Ringkas di Beranda) -->
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-extrabold text-[#2A2823]">Kebiasaan Harian</h2>
-              <p id="home-habit-counter" class="text-xs text-[#76736A] mt-0.5">0 dari 0 kebiasaan selesai</p>
+            <div class="text-right">
+              <p class="text-[11px] font-semibold text-[#76736A]">Menuju target</p>
+              <p id="hero-diff-target" class="text-sm font-extrabold text-[#36734E] mt-1">8.0 kg lagi</p>
             </div>
-            <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="touch-target px-3 py-2 rounded-xl text-xs font-bold text-[#36734E] hover:bg-[#E5EFE2] transition">
-              Lihat Semua →
-            </button>
           </div>
-
-          <div id="home-habits-compact-list" class="space-y-2">
-            <!-- Diisi via JS -->
+          <div id="home-weighins" class="flex flex-wrap gap-2"></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#76736A]">
+              <span>Awal <span id="hero-start-weight" class="text-[#2A2823] font-bold">83.0 kg</span></span>
+              <span id="hero-progress-pct" class="text-[#36734E] font-extrabold">0%</span>
+              <span>Target <span id="hero-goal-weight" class="text-[#2A2823] font-bold">75.0 kg</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-[#E5EFE2] rounded-full overflow-hidden">
+              <div id="hero-progress-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
           </div>
         </div>
-
-        <!-- 7. RINGKASAN PEMULIHAN & AKTIVITAS -->
-        <div class="space-y-3 pt-4 mt-4 border-t border-[#E6E3D8]">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-[#2A2823]">Pemulihan & Aktivitas</h2>
-            <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="text-xs font-bold text-[#36734E] hover:underline">
-              Lihat Detail →
-            </button>
-          </div>
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="openQuickLogSection('sec-catat-pemulihan')" class="bg-[#F0EEE6] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
-              <p class="text-[11px] font-medium text-[#76736A]">Tidur Semalam</p>
-              <p id="home-rec-sleep" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-1">Belum diisi</p>
-            </button>
-            <button type="button" onclick="openQuickLogSection('sec-catat-pemulihan')" class="bg-[#F0EEE6] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
-              <p class="text-[11px] font-medium text-[#76736A]">Minum Hari Ini</p>
-              <p id="home-rec-water" class="text-sm sm:text-base font-extrabold text-[#36734E] mt-1">0 L</p>
-            </button>
-            <button type="button" onclick="openQuickLogSection('sec-catat-aktivitas')" class="bg-[#F0EEE6] hover:bg-[#E5EFE2]/60 rounded-2xl p-3 text-left transition">
-              <p class="text-[11px] font-medium text-[#76736A]">Aktivitas</p>
-              <p id="home-rec-activity" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-1">0 kkal</p>
-              <p id="home-rec-activity-bonus" class="text-[10px] font-semibold text-[#36734E] mt-0.5">+0 kuota makan</p>
-            </button>
-          </div>
-        </div>
-
-          </div>
-        </details>
               </div>
 </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 2: CATAT (PUSAT INPUT DATA HARIAN)                              -->
-      <!-- =================================================================== -->
-      <section id="tab-catat" class="hidden space-y-4 tab-fade">
-
-        <!-- 1. TANGGAL PENCATATAN -->
-        <div class="card-main flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#76736A]">Tanggal Pencatatan</p>
-            <p id="catat-friendly-date" class="text-base font-extrabold text-[#2A2823] mt-0.5">-</p>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="shiftActiveDate(-1)" class="touch-target w-11 h-11 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] flex items-center justify-center text-[#2A2823] transition" title="Hari Sebelumnya">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <input type="date" id="global-active-date" onchange="handleDateInputChange()" class="touch-target bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-            <button type="button" onclick="shiftActiveDate(1)" class="touch-target w-11 h-11 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] flex items-center justify-center text-[#2A2823] transition" title="Hari Berikutnya">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            </button>
-            <button type="button" onclick="jumpToTodayDate()" class="touch-target px-3 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">
-              Hari Ini
-            </button>
-          </div>
-        </div>
-
-<!-- 2. BERAT BADAN PAGI -->
-        <div id="sec-catat-berat" class="card-main space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Berat Badan Pagi</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Timbang setelah bangun sebelum makan.</p>
-            </div>
-            <span id="weight-saved-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]">Belum dicatat</span>
-          </div>
-
-          <div class="flex items-stretch gap-2.5">
-            <div class="relative flex-1">
-              <input type="number" step="0.1" min="30" max="250" id="morning-weight-input" placeholder="82.5" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-4 py-3 text-2xl font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white pr-12" />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-[#76736A]">kg</span>
-            </div>
-            <button type="button" onclick="saveMorningWeight()" class="touch-target px-6 py-3 rounded-2xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition shrink-0">
-              Simpan
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="nudgeWeightInput(-0.1)" class="touch-target px-4 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold tabular-nums transition">− 0.1</button>
-            <button type="button" onclick="nudgeWeightInput(0.1)" class="touch-target px-4 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold tabular-nums transition">+ 0.1</button>
-            <button type="button" id="btn-use-last-weight" onclick="useLastWeight()" class="touch-target hidden px-4 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold tabular-nums transition">Pakai terakhir</button>
-          </div>
-
-          <div class="bg-[#F0EEE6] rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-            <span class="text-[#76736A]">Rata-rata 7 hari (tren stabil):</span>
-            <span id="card-avg7-weight" class="font-extrabold text-[#36734E] text-sm">83.0 kg</span>
-          </div>
-        </div>
-
-<!-- 6. CATATAN BEBAS AI (Ditutup default agar layar Catat ringkas) -->
-        <details class="card-main group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <div>
-              <h2 class="text-base font-extrabold text-[#2A2823]">Catatan Bebas AI</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Tulis cerita harimu sekaligus, biar sistem pecah otomatis.</p>
-              <p class="text-[11px] font-semibold text-[#36734E] mt-1">Ketuk untuk menulis</p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
-              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-          </summary>
-
-          <div class="space-y-3 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
-            <textarea id="txt-diary" rows="3" placeholder="Contoh: BB 82,4. Sarapan nasi goreng + telur, siang soto ayam, lari 3 km, tidur 7 jam, minum 8 gelas, tanpa gorengan" class="w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-3 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white leading-relaxed"></textarea>
-            <p id="diary-key-hint" class="text-xs"></p>
-            <button id="btn-diary" type="button" onclick="analyzeDiaryText()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
-              Analisis Catatan
-            </button>
-            <div id="diary-preview" class="hidden space-y-2.5"></div>
-          </div>
-        </details>
-
-        <!-- 5. KARTU NUTRISI & MAKANAN -->
-        <div id="sec-catat-makanan" class="card-main space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Makanan & Nutrisi</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Pilih preset cepat atau isi manual. Scan foto ada di tab Scan.</p>
-            </div>
-            <span id="ai-api-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]">
-              <span class="w-2 h-2 rounded-full bg-[#36734E]"></span>
-              <span id="ai-api-badge-text">AI Siap</span>
-            </span>
-          </div>
-
-          <!-- Strip Status Nutrisi Ringkas (1 baris padat + 2 bar tipis) -->
-          <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <span class="text-[#76736A]">Kalori: </span>
-                <strong class="text-[#2A2823]"><span id="food-cal-used">0</span> / <span id="food-cal-limit">1850</span> kkal</strong>
-                <span id="food-cal-bonus-info" class="text-[11px] text-[#36734E] font-semibold ml-1"></span>
-              </div>
-              <span id="food-cal-status" class="font-extrabold text-[#36734E]">Sisa 1850 kkal</span>
-            </div>
-            <div class="w-full h-2 bg-[#E6E3D8] rounded-full overflow-hidden">
-              <div id="food-cal-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 text-xs pt-1">
-              <div>
-                <span class="text-[#76736A]">Protein: </span>
-                <strong class="text-[#2A2823]"><span id="food-prot-used">0</span> / <span id="food-prot-target">115</span> g</strong>
-                <span id="food-prot-pct" class="text-[11px] text-[#76736A] ml-1">(0%)</span>
-              </div>
-              <span id="food-prot-status" class="font-bold text-[#D69A50]">Kurang 115g</span>
-            </div>
-            <div class="w-full h-2 bg-[#E6E3D8] rounded-full overflow-hidden">
-              <div id="food-prot-bar" class="h-full bg-[#5C8D70] rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <!-- Preset Makanan Cepat -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-bold text-[#2A2823]">Tambah Cepat dari Preset</p>
-              <button type="button" onclick="switchTab('profil')" class="text-xs font-bold text-[#36734E] hover:underline">+ Atur Preset</button>
-            </div>
-            <div id="quick-food-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <!-- Diisi via JS -->
-            </div>
-          </div>
-
-          <!-- Input Manual -->
-          <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2.5">
-            <p class="text-xs font-bold text-[#2A2823]">Input Manual Makanan Lain</p>
-            <div class="grid grid-cols-12 gap-2">
-              <input type="text" id="manual-food-name" placeholder="Nama makanan (mis: Soto ayam)" class="touch-target col-span-12 sm:col-span-5 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <input type="number" id="manual-food-cal" placeholder="Kalori (kkal)" class="touch-target col-span-5 sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <input type="number" id="manual-food-prot" placeholder="Protein (g)" class="touch-target col-span-4 sm:col-span-2 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <button type="button" onclick="addManualFood()" class="touch-target col-span-3 sm:col-span-2 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
-                Tambah
-              </button>
-            </div>
-          </div>
-
-          <!-- Daftar Makanan Tercatat -->
-          <div>
-            <p class="text-xs font-bold text-[#2A2823] mb-2">Daftar Makanan Tercatat (<span id="logged-food-count">0</span>)</p>
-            <div id="logged-food-list" class="space-y-2 max-h-64 overflow-y-auto pr-0.5">
-              <!-- Diisi via JS -->
-            </div>
-          </div>
-        </div>
-
-<!-- 4. AKTIVITAS, OLAHRAGA & KEBIASAAN (Alur Jelas & Menyatu) -->
-        <div id="sec-catat-aktivitas" class="card-main space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Aktivitas & Kebiasaan</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Setiap olahraga memberi <strong class="text-[#36734E]">+50% kalori terbakar</strong> ke jatah makan harianmu.</p>
-            </div>
-            <span id="activity-bonus-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#E5EFE2] text-[#28563A]">+0 kkal jatah makan</span>
-          </div>
-
-          <!-- Blok A: Olahraga & Aktivitas Fisik -->
-          <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-[#2A2823]">Olahraga & Aktivitas Fisik Hari Ini</p>
-              <span id="activity-burned-total" class="text-[11px] font-bold text-[#76736A]">0 kkal terbakar</span>
-            </div>
-
-            <!-- Preset cepat olahraga -->
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="quickAddSportActivity('Jalan kaki 30 menit', 120)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6E3D8] text-xs font-semibold text-[#2A2823] transition">+ Jalan 30m (120 kkal)</button>
-              <button type="button" onclick="quickAddSportActivity('Lari santai 3 km', 210)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6E3D8] text-xs font-semibold text-[#2A2823] transition">+ Lari 3 km (210 kkal)</button>
-              <button type="button" onclick="quickAddSportActivity('Latihan kekuatan 20m', 100)" class="touch-target px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EFE2] border border-[#E6E3D8] text-xs font-semibold text-[#2A2823] transition">+ Kekuatan 20m (100 kkal)</button>
-            </div>
-
-            <!-- Input manual aktivitas -->
-            <div class="grid grid-cols-12 gap-2">
-              <input type="text" id="manual-act-name" placeholder="Aktivitas lain (mis: Bersepeda 30 menit)" class="touch-target col-span-12 sm:col-span-6 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <input type="number" id="manual-act-kcal" placeholder="Kalori terbakar (kkal)" class="touch-target col-span-7 sm:col-span-4 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <button type="button" onclick="addManualActivity()" class="touch-target col-span-5 sm:col-span-2 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
-                Catat
-              </button>
-            </div>
-
-            <!-- Daftar Terpadu Semua Aktivitas Tercatat (Manual + AI + Checklist Berkalori) -->
-            <div id="activity-list" class="space-y-2"></div>
-          </div>
-
-          <!-- Blok B: Checklist Kebiasaan Harian -->
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#2A2823]">Checklist Kebiasaan Harian</span>
-              <button type="button" onclick="toggleQuickAddHabitBox()" class="touch-target px-3 py-1.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-xs font-bold text-[#36734E] transition">
-                + Kebiasaan Baru
-              </button>
-            </div>
-
-            <!-- Form Tambah Kebiasaan Cepat -->
-            <div id="inline-add-habit-box" class="hidden bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 space-y-2.5 tab-fade">
-              <p class="text-xs font-bold text-[#2A2823]">Tambah Kebiasaan Baru</p>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input type="text" id="inline-habit-title" placeholder="Contoh: Jalan kaki 6.000 langkah" class="touch-target sm:col-span-6 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="inline-habit-cal" placeholder="Kalori terbakar (0 jika non-olahraga)" class="touch-target sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <button type="button" onclick="addInlineHabit()" class="touch-target sm:col-span-3 py-2 px-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
-                  Simpan
-                </button>
-              </div>
-              <div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-1.5">
-                <p class="text-[11px] font-bold text-[#36734E]">Hitung kalori otomatis (opsional)</p>
-                <div class="grid grid-cols-5 gap-2">
-                  <select id="inline-habit-act" onchange="updateAutoCal('inline', true)" class="touch-target col-span-3 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]">
-                    <option value="">Pilih jenis olahraga</option>
-                  </select>
-                  <input type="number" id="inline-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('inline')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                </div>
-                <p id="inline-habit-calc-note" class="text-[11px] text-[#76736A] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
-              </div>
-
-              <label class="flex items-center gap-2 text-xs text-[#76736A] cursor-pointer">
-                <input type="checkbox" id="inline-habit-recovery" class="w-4 h-4 rounded accent-[#36734E]" />
-                <span>Aktifkan pengingat jeda pemulihan otot jika dilakukan kemarin</span>
-              </label>
-            </div>
-
-            <!-- Checklist Kebiasaan Lengkap -->
-            <div id="daily-habits-checklist" class="space-y-2">
-              <!-- Diisi via JS -->
-            </div>
-          </div>
-        </div>
-
-<!-- 5. TIDUR DAN HIDRASI -->
-        <details id="sec-catat-pemulihan" class="card-main group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <div>
-              <h2 class="text-base font-extrabold text-[#2A2823]">Tidur & Hidrasi</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Pemulihan cukup membantu kontrol nafsu makan.</p>
-              <p id="sleepwater-summary" class="text-[11px] font-bold text-[#36734E] mt-1 tabular-nums"></p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
-              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-          </summary>
-
-          <div class="space-y-4 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
-            <!-- Durasi Tidur -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#2A2823]">Tidur Semalam (Target ≥ 7 jam)</span>
-              </div>
-              <p id="sleep-note" class="text-xs text-[#76736A]"></p>
-              <div id="sleep-chips" class="grid grid-cols-6 gap-1.5"></div>
-            </div>
-
-            <!-- Air Minum -->
-            <div class="pt-3 border-t border-[#E6E3D8] space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#2A2823]">Air Minum Hari Ini</span>
-                <span id="water-target" class="text-xs font-semibold text-[#36734E]"></span>
-              </div>
-              <p id="water-text" class="text-xs text-[#76736A]"></p>
-              <div class="w-full h-3 bg-[#E6E3D8] rounded-full overflow-hidden">
-                <div id="water-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-300" style="width:0%"></div>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="addWater(-250)" class="touch-target py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold transition">− 1 Gelas</button>
-                <button type="button" onclick="addWater(250)" class="touch-target py-2.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">+ 1 Gelas</button>
-                <button type="button" onclick="addWater(600)" class="touch-target py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white text-xs font-bold transition">+ 1 Botol</button>
-              </div>
-            </div>
-          </div>
-        </details>
-
-      </section>
 
       <!-- =================================================================== -->
       <!-- TAB SCAN: KAMERA + UPLOAD GALERI + HASIL SCAN AI                    -->
@@ -1135,65 +761,16 @@
           <button type="button" id="btn-heatmap-toggle" onclick="toggleHeatmapWeeks()" class="touch-target hidden w-full py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#36734E] text-xs font-bold transition"></button>
         </div>
 
-        <!-- 6. SIMULASI DEFISIT -->
-        <div class="card-main space-y-3.5 lg:col-span-5">
+        <!-- 6. KALORI 14 HARI -->
+        <div class="card-main space-y-3 lg:col-span-5">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Simulasi Defisit Kalori</h2>
-            <p class="text-xs text-[#76736A] mt-0.5">Geser untuk melihat perkiraan hasil penurunan berat berdasarkan selisih kalori harian.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Kalori 14 Hari</h2>
+            <p id="cal-chart-sub" class="text-xs text-[#76736A] mt-0.5"></p>
           </div>
-
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-[#F0EEE6] rounded-2xl p-3">
-              <p class="text-[11px] text-[#76736A]">Berat Awal</p>
-              <p id="df-start" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-0.5">-</p>
-            </div>
-            <div class="bg-[#E5EFE2] rounded-2xl p-3">
-              <p id="df-end-lbl" class="text-[11px] text-[#36734E] font-semibold">Perkiraan Akhir</p>
-              <p id="df-end" class="text-sm sm:text-base font-extrabold text-[#28563A] mt-0.5">-</p>
-            </div>
-            <div class="bg-[#F0EEE6] rounded-2xl p-3">
-              <p class="text-[11px] text-[#76736A]">Laju Turun</p>
-              <p id="df-rate" class="text-sm sm:text-base font-extrabold text-[#2A2823] mt-0.5">-</p>
-            </div>
-          </div>
-
-          <svg id="df-svg" viewBox="0 0 320 165" class="w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl"></svg>
-          <div class="flex flex-wrap gap-3 text-xs text-[#76736A]">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#8AB89A] inline-block"></span> Santai 400 kkal</span>
-            <span class="flex items-center gap-1.5 font-bold text-[#36734E]"><span class="w-2.5 h-2.5 rounded-full bg-[#36734E] inline-block"></span> Pilihanmu</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D69A50] inline-block"></span> Cepat 850 kkal</span>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-bold text-[#2A2823]">
-              <span>Defisit harian (pengurangan dari kalori maintenance)</span>
-              <span id="df-val" class="text-[#36734E]"></span>
-            </div>
-            <input id="df-range" type="range" min="200" max="1000" step="50" class="w-full h-8" oninput="renderDeficitCard(true)" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
-            <div>
-              <label class="block text-xs font-semibold text-[#76736A] mb-1">Kalori Maintenance (kkal/hari)</label>
-              <input id="df-maint" type="number" step="50" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823]" oninput="renderDeficitCard(true)" />
-            </div>
-            <button type="button" onclick="applyDeficit()" class="touch-target py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
-              Terapkan ke Target Kalori
-            </button>
-          </div>
-          <p id="df-note" class="text-xs leading-relaxed"></p>
+          <div id="cal-chart"></div>
         </div>
 
-        <!-- 7. INSIGHT MINGGUAN -->
-        <div class="card-insight space-y-2 lg:col-span-12">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#36734E]"></span>
-            <h2 class="text-base font-extrabold text-[#2A2823]">Pola &amp; Observasi</h2>
-          </div>
-          <p id="weekly-insight-text" class="text-xs sm:text-sm text-[#2A2823] leading-relaxed">
-            Mulai catat berat badan dan makananmu selama beberapa hari agar sistem bisa merangkum pola perjalananmu secara akurat.
-          </p>
-        </div>
+
 
       </div>
       </section>
@@ -1219,8 +796,15 @@
           </div>
         </div>
 
+        <!-- PEMILIH KELOMPOK -->
+        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-white border border-[#E6E3D8] rounded-2xl" role="tablist" aria-label="Kelompok pengaturan">
+          <button type="button" role="tab" data-pgroup-btn="target" onclick="switchProfilGroup('target')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E5EFE2] text-[#36734E] transition">Target</button>
+          <button type="button" role="tab" data-pgroup-btn="pengingat" onclick="switchProfilGroup('pengingat')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#76736A] hover:text-[#2A2823] transition">Pengingat</button>
+          <button type="button" role="tab" data-pgroup-btn="lanjutan" onclick="switchProfilGroup('lanjutan')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#76736A] hover:text-[#2A2823] transition">Lanjutan</button>
+        </div>
+
         <!-- 1. PROFIL & PENGATURAN TUBUH -->
-        <div id="body-card" class="card-main space-y-4">
+        <div id="body-card" data-pgroup="target" class="card-main space-y-4">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Profil & Pengaturan Tubuh</h2>
             <p class="text-xs text-[#76736A] mt-0.5">Digunakan untuk menghitung umur otomatis, kebutuhan kalori harian (maintenance), dan protein yang pas.</p>
@@ -1272,7 +856,7 @@
         </div>
 
         <!-- 2. TARGET DAN PROGRAM -->
-        <div class="card-main space-y-4">
+        <div data-pgroup="target" class="card-main space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Target & Program</h2>
@@ -1318,7 +902,7 @@
 
 
         <!-- 3B. NOTIFIKASI & PENGINGAT -->
-        <div id="notif-settings-card" class="card-main space-y-3.5">
+        <div id="notif-settings-card" data-pgroup="pengingat" class="hidden card-main space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Notifikasi & Pengingat</h2>
@@ -1370,93 +954,10 @@
           </p>
         </div>
 
-        <!-- 4. KELOLA PRESET MAKANAN (Accordion) -->
-        <details class="card-main group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <div>
-              <h2 id="food-preset-form-title" class="text-base font-extrabold text-[#2A2823]">Kelola Preset Makanan Cepat</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Tambah, edit, atau hapus menu favorit untuk pencatatan sekali ketuk.</p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
-              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-          </summary>
 
-          <div class="space-y-3.5 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
-            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2.5">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input type="text" id="preset-food-name" placeholder="Nama menu (mis: Pecel + Telur)" class="touch-target sm:col-span-5 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="preset-food-cal" placeholder="Kalori (kkal)" class="touch-target sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="preset-food-prot" placeholder="Protein (g)" class="touch-target sm:col-span-2 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <div class="sm:col-span-2 flex gap-1.5">
-                  <button type="button" id="btn-save-food-preset" onclick="saveFoodPreset()" class="touch-target flex-1 py-2 px-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
-                    Simpan
-                  </button>
-                  <button type="button" id="btn-cancel-edit-food" onclick="cancelEditFoodPreset()" class="hidden touch-target py-2 px-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] text-xs font-bold transition" title="Batal edit">
-                    ✕
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div id="food-presets-manager-list" class="space-y-2">
-              <!-- Diisi via JS -->
-            </div>
-          </div>
-        </details>
-
-        <!-- 5. KELOLA KEBIASAAN HARIAN (Accordion) -->
-        <details class="card-main group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <div>
-              <h2 id="habit-config-form-title" class="text-base font-extrabold text-[#2A2823]">Kelola Kebiasaan & Olahraga</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Atur daftar checklist harian, bonus kalori olahraga, dan pengingat pemulihan.</p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
-              <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-          </summary>
-
-          <div class="space-y-3.5 mt-3.5 pt-3.5 border-t border-[#E6E3D8]">
-            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input type="text" id="cfg-habit-title" placeholder="Judul kebiasaan (mis: Lari 3 km)" class="touch-target sm:col-span-7 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <input type="number" id="cfg-habit-cal" placeholder="Bonus kkal (0 jika tidak ada)" class="touch-target sm:col-span-3 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                <div class="sm:col-span-2 flex gap-1.5">
-                  <button type="button" id="btn-save-habit-cfg" onclick="saveHabitConfig()" class="touch-target flex-1 py-2 px-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
-                    Simpan
-                  </button>
-                  <button type="button" id="btn-cancel-edit-habit" onclick="cancelEditHabitConfig()" class="hidden touch-target py-2 px-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] text-xs font-bold transition">
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              <div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-1.5">
-                <p class="text-[11px] font-bold text-[#36734E]">Hitung kalori otomatis (opsional)</p>
-                <div class="grid grid-cols-5 gap-2">
-                  <select id="cfg-habit-act" onchange="updateAutoCal('cfg', true)" class="touch-target col-span-3 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]">
-                    <option value="">Pilih jenis olahraga</option>
-                  </select>
-                  <input type="number" id="cfg-habit-amt" min="0" step="0.1" inputmode="decimal" oninput="updateAutoCal('cfg')" placeholder="Jumlah" class="touch-target col-span-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-2 text-xs text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-                </div>
-                <p id="cfg-habit-calc-note" class="text-[11px] text-[#76736A] leading-snug">Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.</p>
-              </div>
-
-              <label class="flex items-center gap-2 text-xs text-[#2A2823] cursor-pointer select-none">
-                <input type="checkbox" id="cfg-habit-recovery" class="w-4 h-4 rounded accent-[#36734E]" />
-                <span>Tampilkan pengingat jeda pemulihan otot jika dilakukan kemarin</span>
-              </label>
-            </div>
-
-            <div id="habits-config-manager-list" class="space-y-2">
-              <!-- Diisi via JS -->
-            </div>
-          </div>
-        </details>
 
         <!-- 6. PENGATURAN LANJUTAN (API KEY & CADANGAN DATA) -->
-        <details class="card-main group">
+        <details open data-pgroup="lanjutan" class="hidden card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
               <h2 class="text-base font-extrabold text-[#2A2823]">Pengaturan Lanjutan &amp; Cadangan Data</h2>
@@ -1529,17 +1030,12 @@
     </main>
   </div>
 
-  <!-- Mobile Bottom Navigation Bar (4 Tab Utama) -->
+  <!-- Mobile Bottom Navigation Bar -->
   <nav class="safe-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E6E3D8] shadow-[0_-4px_20px_rgba(32,57,44,0.05)]" aria-label="Navigasi Utama Mobile">
-    <div class="max-w-lg mx-auto grid grid-cols-5 items-end px-2 py-1.5 gap-1">
+    <div class="max-w-lg mx-auto grid grid-cols-3 items-end px-2 py-1.5 gap-1">
       <button type="button" id="nav-btn-beranda" onclick="switchTab('beranda')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#E5EFE2] text-[#36734E] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         <span>Beranda</span>
-      </button>
-
-      <button type="button" id="nav-btn-catat" onclick="switchTab('catat')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>Catat</span>
       </button>
 
       <!-- Tombol Scan Makanan (tengah) -->
@@ -1554,11 +1050,6 @@
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         <span>Progres</span>
       </button>
-
-      <button type="button" id="nav-btn-profil" onclick="switchTab('profil')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-        <span>Profil</span>
-      </button>
     </div>
   </nav>
 
@@ -1566,7 +1057,7 @@
     /**
      * =========================================================================
      * TURUN YUK — WELLNESS & WEIGHT MANAGEMENT COMPANION
-     * Single-file HTML app with localStorage persistence, 4-tab architecture,
+     * Single-file HTML app with localStorage persistence, tab-based architecture,
      * interactive SVG analytics, and Gemini AI food/diary scanner.
      * =========================================================================
      */
@@ -1623,8 +1114,6 @@
     let studioState = loadStudioState();
     let activeDate = computeInitialActiveDate();
     let chartRangeFilter = 'all';
-    let editingFoodPresetId = null;
-    let editingHabitId = null;
 
     function loadStudioState() {
       try {
@@ -1721,10 +1210,17 @@
     function getDayLog(isoStr) {
       const raw = studioState.logs[isoStr];
       if (!raw || typeof raw !== 'object') {
-        return { weight: null, foods: [], completedHabits: [], activities: [], sleepHours: null, waterMl: 0 };
+        return { weight: null, weighIns: [], foods: [], completedHabits: [], activities: [], sleepHours: null, waterMl: 0 };
+      }
+      let wi = Array.isArray(raw.weighIns)
+        ? raw.weighIns.filter(w => w && !isNaN(Number(w.kg)) && Number(w.kg) > 0).map(w => ({ kg: Number(w.kg), at: w.at || null }))
+        : [];
+      if (!wi.length && raw.weight !== null && raw.weight !== undefined && !isNaN(Number(raw.weight))) {
+        wi = [{ kg: Number(raw.weight), at: null }];
       }
       return {
-        weight: raw.weight !== null && raw.weight !== undefined && !isNaN(Number(raw.weight)) ? Number(raw.weight) : null,
+        weight: wi.length ? wi[0].kg : null,
+        weighIns: wi,
         foods: Array.isArray(raw.foods) ? raw.foods : [],
         completedHabits: Array.isArray(raw.completedHabits) ? raw.completedHabits : [],
         activities: Array.isArray(raw.activities) ? raw.activities : [],
@@ -1930,7 +1426,7 @@
 
     /**
      * =========================================================================
-     * ONBOARDING & NAVIGASI 4 TAB
+     * ONBOARDING & NAVIGASI
      * =========================================================================
      */
 
@@ -2015,13 +1511,24 @@
     }
 
     // Mapping alias tab lama ke tab baru agar kompatibel penuh
+    function switchProfilGroup(g) {
+      document.querySelectorAll('[data-pgroup]').forEach(el => el.classList.toggle('hidden', el.dataset.pgroup !== g));
+      document.querySelectorAll('[data-pgroup-btn]').forEach(b => {
+        const on = b.dataset.pgroupBtn === g;
+        b.className = 'touch-target py-2.5 rounded-xl text-xs sm:text-sm transition ' +
+          (on ? 'font-bold bg-[#E5EFE2] text-[#36734E]' : 'font-semibold text-[#76736A] hover:text-[#2A2823]');
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function switchTab(tabName) {
       const aliasMap = {
-        'hari-ini': 'catat',
+        'hari-ini': 'beranda',
         'kustomisasi': 'profil'
       };
       const targetTab = aliasMap[tabName] || tabName;
-      const tabs = ['beranda', 'catat', 'scan', 'progres', 'profil'];
+      const tabs = ['beranda', 'scan', 'progres', 'profil'];
 
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
@@ -2061,34 +1568,8 @@
       }
     }
 
-    function openQuickLogSection(sectionId) {
-      switchTab('catat');
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          if (el.tagName === 'DETAILS') el.open = true;
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          const inp = el.querySelector('input[type="number"], input[type="text"]');
-          if (inp) inp.focus();
-        }
-      }, 80);
-    }
-
     function triggerHomePhotoScan() {
       switchTab('scan');
-    }
-
-    function quickAddWaterFromHome() {
-      addWater(250);
-      showToast('+1 gelas air (250 ml) dicatat!', 'success');
-    }
-
-    function handleDateInputChange() {
-      const val = document.getElementById('global-active-date').value;
-      if (val) {
-        activeDate = val;
-        renderAll();
-      }
     }
 
     function shiftActiveDate(offsetDays) {
@@ -2104,7 +1585,7 @@
 
     function jumpFromHeatmapToDate(isoStr) {
       activeDate = isoStr;
-      switchTab('catat');
+      switchTab('beranda');
       renderAll();
       showToast(`Membuka catatan ${formatDateID(isoStr)}`, 'info');
     }
@@ -2122,7 +1603,6 @@
       if (hr < 19) return 'Selamat sore';
       return 'Selamat malam';
     }
-
 
     function dayHasData(iso) {
       const r = studioState.logs[iso];
@@ -2169,31 +1649,10 @@
       </svg>`;
     }
 
-    function renderHomeQuickWS(log) {
-      const el = document.getElementById('home-quick-ws');
-      if (!el) return;
-      const glasses = Math.round((log.waterMl / 250) * 10) / 10;
-      const target = Math.round(waterTarget() / 250 * 10) / 10;
-      const chips = [6, 7, 8].map(h => `<button type="button" onclick="setSleep(${h})" aria-pressed="${log.sleepHours === h}" class="touch-target flex-1 py-2 rounded-xl text-xs font-bold tabular-nums transition ${log.sleepHours === h ? 'bg-[#36734E] text-white shadow-sm' : 'bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823]'}">${h}j</button>`).join('');
-      el.innerHTML = `
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#2A2823]">Minum</span><span id="home-ws-water" class="font-semibold text-[#76736A]">${glasses} / ${target} gelas</span></div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="addWater(-250)" aria-label="Kurangi 1 gelas" class="touch-target w-11 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] font-extrabold text-lg transition">−</button>
-            <button type="button" onclick="quickAddWaterFromHome()" class="touch-target flex-1 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">+1 Gelas</button>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#2A2823]">Tidur semalam</span><span class="font-semibold text-[#76736A]">${log.sleepHours != null ? log.sleepHours + ' jam' : 'Belum diisi'}</span></div>
-          <div class="flex gap-2">${chips}</div>
-        </div>`;
-    }
-
     function renderHomeTab() {
       const g = studioState.goals;
       const analytics = computeWeightSeries();
       const nut = getDayNutritionSummary(activeDate);
-      const habitSummary = getDayHabitSummary(activeDate);
       const log = getDayLog(activeDate);
       const todayIso = formatDateISO(new Date());
 
@@ -2227,6 +1686,8 @@
 
       document.getElementById('hero-progress-pct').textContent = `${analytics.progressPct}%`;
       document.getElementById('hero-progress-bar').style.width = `${analytics.progressPct}%`;
+      renderHomeWeighIns(analytics);
+      renderHomeActivities();
 
       // 3. Kartu Nutrisi Harian
       const remCalEl = document.getElementById('home-cal-remaining');
@@ -2256,60 +1717,17 @@
           bonusPill.classList.add('hidden');
         }
       }
-      document.getElementById('home-cal-used').textContent = nut.usedCalories;
-      document.getElementById('home-cal-limit').textContent = nut.allowedCalories;
-      const calPct = Math.min(100, Math.round((nut.usedCalories / Math.max(1, nut.allowedCalories)) * 100));
-      const homeCalBar = document.getElementById('home-cal-bar');
-      homeCalBar.style.width = `${calPct}%`;
-      homeCalBar.className = `h-full rounded-full transition-all duration-300 ${nut.remainingCalories >= 0 ? 'bg-[#36734E]' : 'bg-[#D69A50]'}`;
 
       document.getElementById('home-prot-used').textContent = nut.usedProtein;
       document.getElementById('home-prot-target').textContent = nut.targetProt;
       const protPct = Math.min(100, Math.round((nut.usedProtein / Math.max(1, nut.targetProt)) * 100));
       document.getElementById('home-prot-bar').style.width = `${protPct}%`;
 
-      // 6. Kebiasaan Harian Ringkas di Beranda
-      document.getElementById('home-habit-counter').textContent =
-        `${habitSummary.completedCount} dari ${habitSummary.totalCount} kebiasaan selesai`;
-
-      const compactHabitsEl = document.getElementById('home-habits-compact-list');
-      const visibleHabits = studioState.habits.slice(0, 4);
-      compactHabitsEl.innerHTML = visibleHabits.map(hab => {
-        const isChecked = log.completedHabits.includes(hab.id);
-        return `
-          <label class="touch-target flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border ${isChecked ? 'bg-[#E5EFE2]/60 border-[#C6DF8A]' : 'bg-[#F0EEE6] border-transparent'} cursor-pointer select-none transition">
-            <div class="flex items-center gap-3 min-w-0">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHabitCompletion('${hab.id}')" class="w-5 h-5 rounded accent-[#36734E] cursor-pointer shrink-0" />
-              <span class="text-xs sm:text-sm font-semibold truncate ${isChecked ? 'text-[#28563A] line-through opacity-80' : 'text-[#2A2823]'}">${escapeHTML(hab.title)}</span>
-            </div>
-            ${hab.bonusCalories > 0
-              ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-[#36734E] shrink-0">+${Math.round(hab.bonusCalories * 0.5)} kuota</span>`
-              : ''
-            }
-          </label>
-        `;
-      }).join('');
-
-      // 7. Ringkasan Pemulihan
-      document.getElementById('home-rec-sleep').textContent =
-        log.sleepHours != null ? `${log.sleepHours} jam` : (log.completedHabits.includes('hab_tidur') ? '≥ 7 jam' : 'Belum diisi');
-
-      const waterLiters = (log.waterMl / 1000).toFixed(2).replace(/\.?0+$/, '');
-      document.getElementById('home-rec-water').textContent = `${waterLiters || '0'} L`;
-
-      document.getElementById('home-rec-activity').textContent = `${nut.burnedCal} kkal`;
-      const actBonusSub = document.getElementById('home-rec-activity-bonus');
-      if (actBonusSub) {
-        actBonusSub.textContent = nut.bonusCal > 0 ? `+${nut.bonusCal} kuota makan` : 'Belum ada olahraga';
-      }
-
       renderHomeWeekStrip();
       renderHomeCalRing(nut);
-      renderHomeQuickWS(log);
       renderHomeLastMealTimer();
       renderMealTimeline();
     }
-
 
     // ---------- Garis waktu antar makan ----------
     const MEAL_GROUP_GAP_MIN = 30; // makanan yang dicatat berdekatan dianggap satu sesi makan
@@ -2378,7 +1796,7 @@
           html += `<div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F0EEE6] text-[11px] font-bold text-[#76736A] tabular-nums">Jeda ${formatGapMins(gap)}</span></div>`;
         }
         const kcal = Math.round(ses.items.reduce((sum, x) => sum + (Number(x.f.calories) || 0) * (Number(x.f.qty) || 1), 0));
-        const names = ses.items.map(x => escapeHTML(x.f.name)).join(', ');
+        const rows = ses.items.map(x => foodRowHTML(x.f, x.i)).join('');
         const idxs = ses.items.map(x => x.i).join(',');
         html += `
           <div class="relative">
@@ -2387,8 +1805,8 @@
               <p class="text-sm font-extrabold text-[#2A2823] tabular-nums">${formatClockHM(new Date(ses.startT).toISOString())}</p>
               <button type="button" onclick="editMealSession('${idxs}')" class="text-[11px] font-bold text-[#36734E] hover:underline shrink-0">Ubah jam</button>
             </div>
-            <p class="text-xs text-[#2A2823] mt-0.5 break-words">${names}</p>
-            <p class="text-[11px] text-[#76736A] mt-0.5 tabular-nums">${kcal.toLocaleString('id-ID')} kkal</p>
+            <div class="mt-1 space-y-0.5">${rows}</div>
+            ${ses.items.length > 1 ? `<p class="text-[11px] font-bold text-[#76736A] mt-0.5 tabular-nums">Total ${kcal.toLocaleString('id-ID')} kkal</p>` : ''}
           </div>`;
       });
 
@@ -2403,9 +1821,25 @@
       }
       html += '</div>';
       if (untimed > 0) {
-        html += `<p class="text-[11px] text-[#76736A] mt-3">${untimed} item lama tanpa jam tidak ditampilkan di catatan waktu.</p>`;
+        const old = log.foods.map((f, i) => ({ f, i })).filter(x => !x.f || !x.f.at || isNaN(new Date(x.f.at).getTime()));
+        html += `<div class="mt-3 pt-3 border-t border-[#E6E3D8]"><p class="text-[11px] font-bold text-[#76736A] mb-1">Tanpa jam</p>${old.map(x => foodRowHTML(x.f, x.i)).join('')}</div>`;
       }
       el.innerHTML = html;
+    }
+
+    function foodRowHTML(f, i) {
+      const q = Number(f.qty) || 1;
+      const kcal = Math.round((Number(f.calories) || 0) * q);
+      return `<div class="flex items-center justify-between gap-2"><p class="text-xs text-[#2A2823] min-w-0 break-words">${escapeHTML(f.name)}${q !== 1 ? ` <span class="text-[#76736A]">×${q}</span>` : ''} <span class="text-[#76736A] tabular-nums">· ${kcal.toLocaleString('id-ID')} kkal</span></p><button type="button" onclick="deleteFood(${i})" aria-label="Hapus makanan" class="w-6 h-6 shrink-0 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></div>`;
+    }
+
+    function deleteFood(i) {
+      const log = ensureDayLog(activeDate);
+      if (!log.foods[i]) return;
+      log.foods.splice(i, 1);
+      saveStudioState();
+      renderAll();
+      showToast('Makanan dihapus.', 'info');
     }
 
     function editMealSession(idxCsv) {
@@ -2532,248 +1966,102 @@
 
     /**
      * =========================================================================
-     * RENDERING TAB 2: CATAT
+     * AKSI HARIAN: TIMBANGAN, MAKANAN & GRAFIK KALORI
      * =========================================================================
      */
 
-    function renderHeaderAndTodaySummary() {
-      document.getElementById('global-active-date').value = activeDate;
-      const catatDateEl = document.getElementById('catat-friendly-date');
-      if (catatDateEl) catatDateEl.textContent = formatFullDateID(activeDate);
+    /* ===== Timbangan: banyak kali sehari, lengkap dengan jam ===== */
+    function hmToIso(hm) {
+      const m = String(hm || '').match(/^(\d{1,2})[:.](\d{2})$/);
+      if (!m || +m[1] > 23 || +m[2] > 59) return mealStamp();
+      const d = new Date(activeDate + 'T00:00:00');
+      d.setHours(+m[1], +m[2], 0, 0);
+      return d.toISOString();
     }
 
-    function getLastOtherWeight() {
-      const keys = Object.keys(studioState.logs).filter(k => k < activeDate).sort().reverse();
-      for (const k of keys) {
-        const w = getDayLog(k).weight;
-        if (w != null) return w;
-      }
-      return null;
+    function addWeighIn(log, kg, atIso) {
+      const arr = Array.isArray(log.weighIns) ? log.weighIns : [];
+      arr.push({ kg: Number(Number(kg).toFixed(1)), at: atIso || mealStamp() });
+      arr.sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+      log.weighIns = arr;
+      log.weight = arr[0].kg; // tren grafik pakai timbangan pertama hari itu
     }
 
-    function nudgeWeightInput(delta) {
-      const inp = document.getElementById('morning-weight-input');
-      let v = parseFloat(inp.value);
-      if (isNaN(v)) v = getLastOtherWeight() ?? getCurrentWeight();
-      inp.value = (Math.round((v + delta) * 10) / 10).toFixed(1);
+    function deleteWeighIn(i) {
+      const log = ensureDayLog(activeDate);
+      log.weighIns.splice(i, 1);
+      log.weight = log.weighIns.length ? log.weighIns[0].kg : null;
+      saveStudioState();
+      renderAll();
+      showToast('Timbangan dihapus.', 'success');
     }
 
-    function useLastWeight() {
-      const w = getLastOtherWeight();
-      if (w != null) document.getElementById('morning-weight-input').value = w.toFixed(1);
-    }
-
-    function renderMorningWeightCard() {
-      const lastBtn = document.getElementById('btn-use-last-weight');
-      if (lastBtn) {
-        const lw = getLastOtherWeight();
-        lastBtn.classList.toggle('hidden', lw == null);
-        if (lw != null) lastBtn.textContent = `Pakai terakhir (${lw.toFixed(1)} kg)`;
-      }
-      const log = getDayLog(activeDate);
-      const analytics = computeWeightSeries();
-      const inputEl = document.getElementById('morning-weight-input');
-      const badgeEl = document.getElementById('weight-saved-badge');
-
-      if (log.weight !== null) {
-        inputEl.value = log.weight;
-        badgeEl.textContent = `Tersimpan: ${log.weight.toFixed(1)} kg`;
-        badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]';
-      } else {
-        inputEl.value = '';
-        badgeEl.textContent = 'Belum dicatat';
-        badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]';
-      }
-
-      document.getElementById('card-avg7-weight').textContent = `${analytics.currentAvg7.toFixed(1)} kg`;
-    }
-
-    function renderFoodAndScannerCard() {
-      updateScannerApiBadge();
-      const nut = getDayNutritionSummary(activeDate);
-      const log = getDayLog(activeDate);
-
-      document.getElementById('food-cal-used').textContent = nut.usedCalories;
-      document.getElementById('food-cal-limit').textContent = nut.allowedCalories;
-      document.getElementById('food-cal-bonus-info').textContent = nut.bonusCal > 0
-        ? `(Dasar ${nut.baseCal} + ${nut.bonusCal} bonus aktivitas)`
-        : '';
-
-      const calStatusEl = document.getElementById('food-cal-status');
-      const calBarEl = document.getElementById('food-cal-bar');
-      const calPct = Math.min(100, Math.round((nut.usedCalories / Math.max(1, nut.allowedCalories)) * 100));
-      calBarEl.style.width = `${calPct}%`;
-
-      if (nut.remainingCalories >= 0) {
-        calStatusEl.textContent = `Sisa ${nut.remainingCalories} kkal`;
-        calStatusEl.className = 'font-bold text-[#36734E]';
-        calBarEl.className = 'h-full bg-[#36734E] rounded-full transition-all duration-300';
-      } else {
-        calStatusEl.textContent = `Lebih ${Math.abs(nut.remainingCalories)} kkal`;
-        calStatusEl.className = 'font-bold text-[#D69A50]';
-        calBarEl.className = 'h-full bg-[#D69A50] rounded-full transition-all duration-300';
-      }
-
-      document.getElementById('food-prot-used').textContent = nut.usedProtein;
-      document.getElementById('food-prot-target').textContent = nut.targetProt;
-      const protPct = Math.min(100, Math.round((nut.usedProtein / Math.max(1, nut.targetProt)) * 100));
-      document.getElementById('food-prot-pct').textContent = `${protPct}%`;
-      document.getElementById('food-prot-bar').style.width = `${protPct}%`;
-
-      const protStatusEl = document.getElementById('food-prot-status');
-      if (nut.remainingProtein === 0) {
-        protStatusEl.textContent = 'Target Tercapai';
-        protStatusEl.className = 'font-bold text-[#36734E]';
-      } else {
-        protStatusEl.textContent = `Kurang ${nut.remainingProtein}g`;
-        protStatusEl.className = 'font-bold text-[#D69A50]';
-      }
-
-      // Preset Makanan
-      const presetGrid = document.getElementById('quick-food-buttons-grid');
-      presetGrid.innerHTML = studioState.foodPresets.map(preset => `
-        <button type="button" onclick="quickAddFoodPreset('${preset.id}')" class="touch-target text-left p-3 rounded-2xl bg-[#F0EEE6] hover:bg-[#E5EFE2] border border-[#E6E3D8] hover:border-[#36734E]/40 transition flex flex-col justify-between group">
-          <div class="flex items-center justify-between gap-1 mb-1">
-            <span class="text-xs font-bold text-[#2A2823] truncate">${escapeHTML(preset.name)}</span>
-            <span class="text-xs font-extrabold w-6 h-6 rounded-lg bg-white text-[#36734E] group-hover:bg-[#36734E] group-hover:text-white flex items-center justify-center transition shrink-0">+</span>
-          </div>
-          <p class="text-[11px] text-[#76736A]">${preset.calories} kkal • <span class="text-[#36734E] font-semibold">${preset.protein}g</span></p>
-        </button>
-      `).join('');
-
-      // Daftar Makanan Tercatat
-      const foodListEl = document.getElementById('logged-food-list');
-      document.getElementById('logged-food-count').textContent = log.foods.length;
-
-      if (log.foods.length === 0) {
-        foodListEl.innerHTML = `<p class="text-xs text-[#76736A] py-4 text-center bg-[#F0EEE6] rounded-2xl">Belum ada makanan yang dicatat pada tanggal ini. Pilih menu preset di atas atau scan foto makananmu.</p>`;
-      } else {
-        foodListEl.innerHTML = log.foods.map((item, idx) => `
-          <div class="flex items-center justify-between gap-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-2 text-xs">
-            <div class="min-w-0">
-              <p class="font-bold text-[#2A2823] truncate">${escapeHTML(item.name)}</p>
-              <p class="text-[11px] text-[#76736A] mt-0.5">${item.calories} kkal • <span class="text-[#36734E] font-semibold">${item.protein}g protein</span></p>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="changeFoodQty(${idx},-0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] text-sm font-bold text-[#2A2823]">−</button>
-              <span class="text-xs font-extrabold text-[#2A2823] w-8 text-center">×${item.qty || 1}</span>
-              <button type="button" onclick="changeFoodQty(${idx},0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] text-sm font-bold text-[#2A2823]">+</button>
-              <button type="button" onclick="deleteLoggedFood(${idx})" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:text-[#C76B65] hover:bg-[#C76B65]/10 flex items-center justify-center transition ml-0.5" title="Hapus makanan">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              </button>
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function renderDailyHabitsCard() {
-      const log = getDayLog(activeDate);
-      const yesterdayIso = addDaysISO(activeDate, -1);
-      const yesterdayLog = getDayLog(yesterdayIso);
-      const listEl = document.getElementById('daily-habits-checklist');
-
-      listEl.innerHTML = studioState.habits.filter(h => !['hab_tidur', 'hab_air'].includes(h.id)).map(hab => {
-        const isChecked = log.completedHabits.includes(hab.id);
-        const didYesterday = Boolean(hab.recoveryWarning && yesterdayLog.completedHabits.includes(hab.id));
-
-        return `
-          <div class="rounded-2xl border ${isChecked ? 'bg-[#E5EFE2]/60 border-[#C6DF8A]' : 'bg-[#F0EEE6] border-[#E6E3D8]'} p-3.5 transition">
-            <label class="flex items-start gap-3 cursor-pointer select-none">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHabitCompletion('${hab.id}')" class="mt-0.5 w-5 h-5 rounded accent-[#36734E] cursor-pointer shrink-0" />
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-bold ${isChecked ? 'text-[#28563A]' : 'text-[#2A2823]'}">${escapeHTML(hab.title)}</span>
-                  ${hab.bonusCalories > 0
-                    ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-[#36734E]">${hab.bonusCalories} kkal (+${Math.round(hab.bonusCalories * 0.5)} kuota)</span>`
-                    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#76736A]">Kebiasaan</span>`
-                  }
-                </div>
-                ${didYesterday ? `
-                  <div class="mt-2 p-2.5 rounded-xl bg-[#D69A50]/15 border border-[#D69A50]/40 text-[#2A2823] text-xs flex items-start gap-2">
-                    <svg class="w-4 h-4 text-[#D69A50] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    <span><strong>Pengingat Pemulihan:</strong> Kamu sudah melakukan "${escapeHTML(hab.title)}" kemarin. Beri jeda istirahat jika otot terasa lelah.</span>
-                  </div>
-                ` : ''}
-              </div>
-            </label>
-          </div>
-        `;
+    function renderHomeActivities() {
+      const el = document.getElementById('home-activities');
+      if (!el) return;
+      const sum = getUnifiedDayActivities(activeDate);
+      const tot = document.getElementById('home-act-total');
+      if (tot) tot.textContent = sum.totalBonus > 0 ? `+${sum.totalBonus} kkal jatah makan` : '';
+      const card = document.getElementById('home-activity-card');
+      if (card) card.classList.toggle('hidden', !sum.items.length);
+      if (!sum.items.length) { el.innerHTML = ''; return; }
+      el.innerHTML = sum.items.map(a => {
+        const del = a.type === 'habit' ? `toggleHabitCompletion('${a.habitId}')` : `deleteActivity(${a.index})`;
+        return `<div class="flex items-center justify-between gap-2 bg-[#F0EEE6] rounded-xl pl-3 pr-1.5 py-2"><div class="min-w-0"><p class="text-xs font-bold text-[#2A2823] truncate">${escapeHTML(a.name)}</p><p class="text-[11px] text-[#76736A] tabular-nums">${a.burnedKcal} kkal terbakar · <span class="font-bold text-[#36734E]">+${a.bonusKcal} jatah</span></p></div><button type="button" onclick="${del}" aria-label="Hapus olahraga" class="w-6 h-6 shrink-0 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></div>`;
       }).join('');
     }
 
-    /**
-     * =========================================================================
-     * AKSI TAB CATAT
-     * =========================================================================
-     */
-
-    function saveMorningWeight() {
-      const val = parseFloat(document.getElementById('morning-weight-input').value);
-      if (isNaN(val) || val < 25 || val > 300) {
-        showToast('Masukkan berat badan yang valid (contoh: 82.4).', 'error');
+    function renderHomeWeighIns(analytics) {
+      const el = document.getElementById('home-weighins');
+      if (!el) return;
+      const list = getDayLog(activeDate).weighIns;
+      const avg = analytics && analytics.latest ? ` · rata-rata 7H ${analytics.currentAvg7.toFixed(1)}` : '';
+      if (!list.length) {
+        el.innerHTML = '<p class="text-xs text-[#76736A]">Belum ada timbangan hari ini. Tulis misalnya <b>BB 82.4 jam 6 pagi</b> di kolom catat.</p>';
         return;
       }
-      const log = ensureDayLog(activeDate);
-      log.weight = Number(val.toFixed(1));
-      saveStudioState();
-      renderAll();
-      showToast(`Berat badan ${log.weight.toFixed(1)} kg tersimpan.`, 'success');
+      el.innerHTML = list.map((w, i) => {
+        const t = w.at ? formatClockHM(w.at) : '';
+        return `<span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full bg-[#F0EEE6] text-xs font-bold text-[#2A2823] tabular-nums">${t ? `<span class="text-[#76736A]">${t}</span>` : ''}<span>${w.kg.toFixed(1)} kg</span><button type="button" onclick="deleteWeighIn(${i})" aria-label="Hapus timbangan" class="w-5 h-5 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></span>`;
+      }).join('');
+      const last = list[list.length - 1];
+      document.getElementById('hero-current-weight').textContent = last.kg.toFixed(1);
+      document.getElementById('hero-weight-badge').textContent = (last.at ? `Terakhir ${formatClockHM(last.at)}` : 'Terakhir ditimbang') + avg;
     }
 
-    function quickAddFoodPreset(presetId) {
-      const preset = studioState.foodPresets.find(p => p.id === presetId);
-      if (!preset) return;
-      const log = ensureDayLog(activeDate);
-      log.foods.push({
-        name: preset.name,
-        calories: Number(preset.calories) || 0,
-        protein: Number(preset.protein) || 0,
-        qty: 1,
-        at: mealStamp()
+    /* ===== Grafik kalori 14 hari (Progres) ===== */
+    function renderCalorieChart() {
+      const el = document.getElementById('cal-chart');
+      if (!el) return;
+      const days = 14, end = formatDateISO(new Date()), rows = [];
+      for (let i = days - 1; i >= 0; i--) {
+        const d = addDaysISO(end, -i), n = getDayNutritionSummary(d);
+        rows.push({ d, used: n.usedCalories, lim: n.allowedCalories });
+      }
+      const W = 320, H = 150, pl = 6, pr = 6, pt = 10, pb = 20;
+      const max = Math.max(...rows.map(r => Math.max(r.used, r.lim)), 1) * 1.1;
+      const y = v => pt + (H - pt - pb) * (1 - v / max);
+      const bw = (W - pl - pr) / days;
+      let bars = '', pts = [];
+      rows.forEach((r, i) => {
+        const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
+        const h = Math.max(r.used > 0 ? H - pb - y(r.used) : 2, 2);
+        const col = r.used === 0 ? '#E6E3D8' : (r.used > r.lim ? '#D69A50' : '#36734E');
+        bars += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${col}"/>`;
+        if (i % 2 === (days - 1) % 2) bars += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" font-size="9" fill="#76736A" text-anchor="middle">${+r.d.slice(8)}</text>`;
+        pts.push(`${(x + w / 2).toFixed(1)},${y(r.lim).toFixed(1)}`);
       });
-      recordLastMealNow();
-      saveStudioState();
-      renderAll();
-      showToast(`+ ${preset.name} (${preset.calories} kkal)`, 'success');
-    }
-
-    function addManualFood() {
-      const nameEl = document.getElementById('manual-food-name');
-      const calEl = document.getElementById('manual-food-cal');
-      const protEl = document.getElementById('manual-food-prot');
-
-      const name = nameEl.value.trim();
-      const calories = parseInt(calEl.value, 10);
-      const protein = parseInt(protEl.value, 10) || 0;
-
-      if (!name) {
-        showToast('Isi nama makanan terlebih dahulu.', 'error');
-        return;
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Kalori 14 hari terakhir">${bars}<polyline points="${pts.join(' ')}" fill="none" stroke="#2A2823" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/></svg>`;
+      const logged = rows.filter(r => r.used > 0);
+      const sub = document.getElementById('cal-chart-sub');
+      if (sub) {
+        if (!logged.length) sub.textContent = 'Belum ada makanan tercatat. Garis putus-putus = jatah harian.';
+        else {
+          const avg = Math.round(logged.reduce((a, r) => a + r.used, 0) / logged.length);
+          const ok = logged.filter(r => r.used <= r.lim).length;
+          sub.textContent = `Rata-rata ${avg.toLocaleString('id-ID')} kkal/hari · ${ok} dari ${logged.length} hari dalam jatah. Garis putus-putus = jatah.`;
+        }
       }
-      if (isNaN(calories) || calories < 0) {
-        showToast('Masukkan jumlah kalori yang valid.', 'error');
-        return;
-      }
-
-      const log = ensureDayLog(activeDate);
-      log.foods.push({ name, calories, protein: Math.max(0, protein), qty: 1, at: mealStamp() });
-      recordLastMealNow();
-      saveStudioState();
-
-      nameEl.value = '';
-      calEl.value = '';
-      protEl.value = '';
-      renderAll();
-      showToast(`+ ${name} ditambahkan ke catatan.`, 'success');
-    }
-
-    function deleteLoggedFood(index) {
-      const log = ensureDayLog(activeDate);
-      log.foods.splice(index, 1);
-      saveStudioState();
-      renderAll();
-      showToast('Item makanan dihapus.', 'info');
     }
 
     function toggleHabitCompletion(habitId) {
@@ -2786,106 +2074,6 @@
       }
       saveStudioState();
       renderAll();
-    }
-
-    function toggleQuickAddHabitBox() {
-      document.getElementById('inline-add-habit-box').classList.toggle('hidden');
-    }
-
-    // ---------- Hitung kalori olahraga otomatis ----------
-    // Kalori NETTO (di atas metabolisme istirahat, karena kalori dasar sudah dihitung di target harian).
-    // Lari/jalan: kkal ≈ faktor × berat(kg) × jarak(km). Lainnya: (MET − 1) × berat(kg) × jam.
-    const EXERCISE_TYPES = {
-      lari:     { label: 'Lari / jogging',        unit: 'km',    perKmKg: 1.0 },
-      jalan:    { label: 'Jalan kaki',            unit: 'km',    perKmKg: 0.5 },
-      sepeda:   { label: 'Bersepeda',             unit: 'menit', met: 6.0 },
-      kekuatan: { label: 'Latihan kekuatan / squat', unit: 'menit', met: 3.5 },
-      hiit:     { label: 'HIIT / senam kardio',   unit: 'menit', met: 8.0 },
-      renang:   { label: 'Renang',                unit: 'menit', met: 6.0 },
-      olahraga: { label: 'Badminton / futsal',    unit: 'menit', met: 7.0 },
-      yoga:     { label: 'Yoga / peregangan',     unit: 'menit', met: 2.5 }
-    };
-
-    function calcExerciseKcal(type, amount, weightKg) {
-      const t = EXERCISE_TYPES[type];
-      if (!t || !(amount > 0) || !(weightKg > 0)) return 0;
-      if (t.perKmKg) return Math.round(t.perKmKg * weightKg * amount);
-      return Math.round((t.met - 1) * weightKg * (amount / 60));
-    }
-
-    function initAutoCalSelects() {
-      ['inline', 'cfg'].forEach(p => {
-        const sel = document.getElementById(`${p}-habit-act`);
-        if (!sel || sel.options.length > 1) return;
-        Object.entries(EXERCISE_TYPES).forEach(([k, t]) => {
-          const o = document.createElement('option');
-          o.value = k;
-          o.textContent = `${t.label} (${t.unit})`;
-          sel.appendChild(o);
-        });
-      });
-    }
-
-    function updateAutoCal(p, typeChanged) {
-      const sel = document.getElementById(`${p}-habit-act`);
-      const amtEl = document.getElementById(`${p}-habit-amt`);
-      const note = document.getElementById(`${p}-habit-calc-note`);
-      const calEl = document.getElementById(`${p}-habit-cal`);
-      const t = EXERCISE_TYPES[sel.value];
-      if (!t) {
-        note.textContent = 'Pilih jenis olahraga dan isi jarak/durasi, kolom kalori terisi otomatis. Tetap bisa kamu ubah manual.';
-        amtEl.placeholder = 'Jumlah';
-        return;
-      }
-      amtEl.placeholder = t.unit === 'km' ? 'Jarak (km)' : 'Durasi (menit)';
-      const amount = parseFloat(amtEl.value);
-      if (!(amount > 0)) {
-        note.textContent = t.unit === 'km' ? 'Isi jarak dalam km.' : 'Isi durasi dalam menit.';
-        return;
-      }
-      const w = getCurrentWeight();
-      const kcal = calcExerciseKcal(sel.value, amount, w);
-      calEl.value = kcal;
-      note.textContent = `≈ ${kcal} kkal terbakar (berat ${Math.round(w * 10) / 10} kg). Yang masuk jatah makan: +${Math.round(kcal * 0.5)} kkal.`;
-    }
-
-    function resetAutoCal(p) {
-      const sel = document.getElementById(`${p}-habit-act`);
-      const amt = document.getElementById(`${p}-habit-amt`);
-      if (sel) sel.value = '';
-      if (amt) amt.value = '';
-      if (sel) updateAutoCal(p);
-    }
-
-    function addInlineHabit() {
-      const titleEl = document.getElementById('inline-habit-title');
-      const calEl = document.getElementById('inline-habit-cal');
-      const recEl = document.getElementById('inline-habit-recovery');
-
-      const title = titleEl.value.trim();
-      const bonusCalories = Math.max(0, parseInt(calEl.value, 10) || 0);
-      const recoveryWarning = Boolean(recEl.checked);
-
-      if (!title) {
-        showToast('Tuliskan nama kebiasaan terlebih dahulu.', 'error');
-        return;
-      }
-
-      studioState.habits.push({
-        id: `hab_${Date.now()}`,
-        title,
-        bonusCalories,
-        recoveryWarning
-      });
-      saveStudioState();
-
-      titleEl.value = '';
-      calEl.value = '';
-      recEl.checked = false;
-      resetAutoCal('inline');
-      document.getElementById('inline-add-habit-box').classList.add('hidden');
-      renderAll();
-      showToast(`Kebiasaan "${title}" ditambahkan.`, 'success');
     }
 
     /**
@@ -2904,15 +2092,12 @@
 
     function updateScannerApiBadge() {
       const savedKey = getSavedGeminiKey();
-      const badgeText = document.getElementById('ai-api-badge-text');
       const custPill = document.getElementById('cust-apikey-status-pill');
 
       if (savedKey) {
         const masked = savedKey.length > 8 ? `${savedKey.slice(0, 5)}•••${savedKey.slice(-3)}` : 'Key Tersimpan';
-        if (badgeText) badgeText.textContent = `AI Aktif (${masked})`;
         if (custPill) custPill.textContent = `Key Aktif (${masked})`;
       } else {
-        if (badgeText) badgeText.textContent = 'Mode Offline / Bawaan';
         if (custPill) custPill.textContent = 'Belum Ada Key Pribadi';
       }
     }
@@ -3262,6 +2447,7 @@
      */
 
     function renderProgressTab() {
+      renderCalorieChart();
       const a = computeWeightSeries();
       const g = studioState.goals;
 
@@ -3299,20 +2485,6 @@
 
       document.getElementById('kpi-consistency-score').textContent = `${a.avgConsistencyPct}%`;
       document.getElementById('kpi-consistency-sub').textContent = `${a.consistentDays} dari ${a.totalDays} hari konsisten`;
-
-      // Pola & Observasi Tajam Berbasis Data Aktual
-      const insightEl = document.getElementById('weekly-insight-text');
-      if (a.series.length < 3) {
-        insightEl.textContent = `Tercatat ${a.series.length} titik data berat badan. Butuh minimal 3 hari data untuk membaca pola tren rata-rata 7 hari secara objektif.`;
-      } else {
-        const direction = a.lostSoFar > 0
-          ? `selisih -${a.lostSoFar.toFixed(1)} kg dari titik awal`
-          : (a.lostSoFar < 0 ? `selisih +${Math.abs(a.lostSoFar).toFixed(1)} kg dari titik awal` : 'berada di titik awal');
-        const fluktuasi = a.diffFromAvg7 !== 0
-          ? ` Angka harian terakhir ${a.diffFromAvg7 > 0 ? '+' : ''}${a.diffFromAvg7.toFixed(1)} kg terhadap rata-rata 7 hari (fluktuasi cairan normal).`
-          : '';
-        insightEl.textContent = `Dari ${a.series.length} titik pengamatan, tren 7 hari berada di ${a.currentAvg7.toFixed(1)} kg (${direction}). Konsistensi tercatat pada ${a.consistentDays} hari (${a.avgConsistencyPct}%).${fluktuasi}`;
-      }
 
       renderProgressSvgChart(a);
       renderConsistencyHeatmap(a);
@@ -3577,8 +2749,6 @@
       document.getElementById('btn-cust-key-vis').textContent = 'Lihat';
       updateScannerApiBadge();
 
-      renderFoodPresetsManager();
-      renderHabitsConfigManager();
     }
 
     function saveCustomizationGoals() {
@@ -3647,197 +2817,6 @@
       document.getElementById('cust-gemini-key').value = '';
       updateScannerApiBadge();
       showToast('API Key dihapus.', 'info');
-    }
-
-    // CRUD Preset Makanan Cepat
-    function renderFoodPresetsManager() {
-      const listEl = document.getElementById('food-presets-manager-list');
-      listEl.innerHTML = studioState.foodPresets.map(p => `
-        <div class="flex items-center justify-between gap-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-2.5 text-xs">
-          <div class="min-w-0">
-            <p class="font-bold text-[#2A2823] truncate">${escapeHTML(p.name)}</p>
-            <p class="text-[11px] text-[#76736A]">${p.calories} kkal • <span class="text-[#36734E] font-semibold">${p.protein}g protein</span></p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="startEditFoodPreset('${p.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-white border border-[#E6E3D8] hover:bg-[#E5EFE2] text-[#2A2823] font-bold transition">
-              Edit
-            </button>
-            <button type="button" onclick="deleteFoodPreset('${p.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold transition">
-              Hapus
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function saveFoodPreset() {
-      const nameEl = document.getElementById('preset-food-name');
-      const calEl = document.getElementById('preset-food-cal');
-      const protEl = document.getElementById('preset-food-prot');
-
-      const name = nameEl.value.trim();
-      const calories = parseInt(calEl.value, 10);
-      const protein = parseInt(protEl.value, 10) || 0;
-
-      if (!name || isNaN(calories) || calories < 0) {
-        showToast('Isi nama menu dan kalori (kkal) dengan benar.', 'error');
-        return;
-      }
-
-      if (editingFoodPresetId) {
-        studioState.foodPresets = studioState.foodPresets.map(p =>
-          p.id === editingFoodPresetId ? { ...p, name, calories, protein: Math.max(0, protein) } : p
-        );
-        showToast('Preset makanan diperbarui!', 'success');
-      } else {
-        studioState.foodPresets.push({
-          id: `preset_${Date.now()}`,
-          name,
-          calories,
-          protein: Math.max(0, protein)
-        });
-        showToast('Preset makanan baru ditambahkan!', 'success');
-      }
-
-      cancelEditFoodPreset();
-      saveStudioState();
-      renderAll();
-    }
-
-    function startEditFoodPreset(id) {
-      const target = studioState.foodPresets.find(p => p.id === id);
-      if (!target) return;
-      editingFoodPresetId = id;
-      document.getElementById('preset-food-name').value = target.name;
-      document.getElementById('preset-food-cal').value = target.calories;
-      document.getElementById('preset-food-prot').value = target.protein;
-      document.getElementById('btn-save-food-preset').textContent = 'Update';
-      document.getElementById('btn-cancel-edit-food').classList.remove('hidden');
-    }
-
-    function cancelEditFoodPreset() {
-      editingFoodPresetId = null;
-      document.getElementById('preset-food-name').value = '';
-      document.getElementById('preset-food-cal').value = '';
-      document.getElementById('preset-food-prot').value = '';
-      document.getElementById('btn-save-food-preset').textContent = 'Simpan';
-      document.getElementById('btn-cancel-edit-food').classList.add('hidden');
-    }
-
-    function deleteFoodPreset(id) {
-      if (studioState.foodPresets.length <= 1) {
-        showToast('Sisakan minimal 1 preset makanan cepat.', 'error');
-        return;
-      }
-      openConfirm(
-        'Hapus Preset Makanan?',
-        'Menu ini akan dihapus dari daftar tambah cepat, namun catatan makan yang sudah tersimpan tetap aman.',
-        () => {
-          studioState.foodPresets = studioState.foodPresets.filter(p => p.id !== id);
-          if (editingFoodPresetId === id) cancelEditFoodPreset();
-          saveStudioState();
-          renderAll();
-          showToast('Preset makanan dihapus.', 'info');
-        }
-      );
-    }
-
-    // CRUD Kebiasaan & Olahraga Harian
-    function renderHabitsConfigManager() {
-      const listEl = document.getElementById('habits-config-manager-list');
-      listEl.innerHTML = studioState.habits.map(h => `
-        <div class="flex items-center justify-between gap-2 bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl px-3.5 py-2.5 text-xs">
-          <div class="min-w-0">
-            <p class="font-bold text-[#2A2823] truncate">${escapeHTML(h.title)}</p>
-            <p class="text-[11px] text-[#76736A]">
-              Bonus: <span class="text-[#36734E] font-semibold">+${h.bonusCalories || 0} kkal</span>
-              ${h.recoveryWarning ? ' • <span class="text-[#D69A50] font-semibold">Pengingat pemulihan aktif</span>' : ''}
-            </p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="startEditHabitConfig('${h.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-white border border-[#E6E3D8] hover:bg-[#E5EFE2] text-[#2A2823] font-bold transition">
-              Edit
-            </button>
-            <button type="button" onclick="deleteHabitConfig('${h.id}')" class="touch-target px-3 py-1.5 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold transition">
-              Hapus
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function saveHabitConfig() {
-      const titleEl = document.getElementById('cfg-habit-title');
-      const calEl = document.getElementById('cfg-habit-cal');
-      const recEl = document.getElementById('cfg-habit-recovery');
-
-      const title = titleEl.value.trim();
-      const bonusCalories = Math.max(0, parseInt(calEl.value, 10) || 0);
-      const recoveryWarning = Boolean(recEl.checked);
-
-      if (!title) {
-        showToast('Tuliskan judul kebiasaan terlebih dahulu.', 'error');
-        return;
-      }
-
-      if (editingHabitId) {
-        studioState.habits = studioState.habits.map(h =>
-          h.id === editingHabitId ? { ...h, title, bonusCalories, recoveryWarning } : h
-        );
-        showToast('Kebiasaan diperbarui!', 'success');
-      } else {
-        studioState.habits.push({
-          id: `hab_${Date.now()}`,
-          title,
-          bonusCalories,
-          recoveryWarning
-        });
-        showToast('Kebiasaan baru ditambahkan!', 'success');
-      }
-
-      cancelEditHabitConfig();
-      saveStudioState();
-      renderAll();
-    }
-
-    function startEditHabitConfig(id) {
-      const h = studioState.habits.find(x => x.id === id);
-      if (!h) return;
-      editingHabitId = id;
-      document.getElementById('cfg-habit-title').value = h.title;
-      document.getElementById('cfg-habit-cal').value = h.bonusCalories || 0;
-      resetAutoCal('cfg');
-      document.getElementById('cfg-habit-recovery').checked = Boolean(h.recoveryWarning);
-      document.getElementById('btn-save-habit-cfg').textContent = 'Update';
-      document.getElementById('btn-cancel-edit-habit').classList.remove('hidden');
-    }
-
-    function cancelEditHabitConfig() {
-      editingHabitId = null;
-      document.getElementById('cfg-habit-title').value = '';
-      document.getElementById('cfg-habit-cal').value = '';
-      resetAutoCal('cfg');
-      document.getElementById('cfg-habit-recovery').checked = false;
-      document.getElementById('btn-save-habit-cfg').textContent = 'Simpan';
-      document.getElementById('btn-cancel-edit-habit').classList.add('hidden');
-    }
-
-    function deleteHabitConfig(id) {
-      if (studioState.habits.length <= 1) {
-        showToast('Sisakan minimal 1 kebiasaan harian.', 'error');
-        return;
-      }
-      openConfirm(
-        'Hapus Kebiasaan Ini?',
-        'Kebiasaan akan dihapus dari checklist harianmu.',
-        () => {
-          studioState.habits = studioState.habits.filter(h => h.id !== id);
-          if (editingHabitId === id) cancelEditHabitConfig();
-          saveStudioState();
-          renderAll();
-          showToast('Kebiasaan dihapus.', 'info');
-        }
-      );
     }
 
     /**
@@ -4031,17 +3010,6 @@
       document.getElementById('ai-preview-prot').value = Math.round(aiBase.prot * aiQty);
     }
 
-    function changeFoodQty(i, d) {
-      const it = ensureDayLog(activeDate).foods[i];
-      if (!it) return;
-      const q = it.qty || 1, nq = Math.max(0.5, q + d);
-      it.calories = Math.round((Number(it.calories) || 0) / q * nq);
-      it.protein = Math.round((Number(it.protein) || 0) / q * nq);
-      it.qty = nq;
-      saveStudioState();
-      renderAll();
-    }
-
     const FOOD_DB = {
       'nasi goreng': [350, 8], 'mie goreng': [400, 9], 'mie ayam': [400, 15], 'nasi uduk': [300, 6],
       'soto': [250, 15], 'bakso': [300, 15], 'gado-gado': [300, 12], 'pecel': [300, 12],
@@ -4088,6 +3056,18 @@
       if ((m = rest.match(/\b(?:bb|berat(?:\s*badan)?)\s*:?\s*(\d{2,3}(?:[.,]\d)?)/i))) {
         ex.weight = num(m[1]);
         rest = rest.replace(m[0], ' ');
+        const tm = rest.match(/(?:jam|pukul)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam)?/i);
+        const pm = rest.match(/(?:tadi\s+|\b)(pagi|siang|sore|malam)(?:\s+(?:tadi|ini))\b|tadi\s+(pagi|siang|sore|malam)/i);
+        const pod = pm ? (pm[1] || pm[2] || '').toLowerCase() : '';
+        if (tm) {
+          let h = +tm[1]; const p = (tm[3] || pod || '').toLowerCase();
+          if ((p === 'sore' || p === 'malam') && h < 12) h += 12;
+          if (h <= 23) ex.weightTime = `${h}:${tm[2] || '00'}`;
+          rest = rest.replace(tm[0], ' ');
+        } else if (pod) {
+          ex.weightTime = { pagi: '06:30', siang: '12:30', sore: '17:00', malam: '21:00' }[pod];
+        }
+        if (pm) rest = rest.replace(pm[0], ' ');
       }
       if ((m = rest.match(/tidur\s*(\d+(?:[.,]\d+)?)\s*jam/i) || rest.match(/(\d+(?:[.,]\d+)?)\s*jam\s*tidur/i))) {
         ex.sleepHours = num(m[1]);
@@ -4100,7 +3080,6 @@
       }
       return { ex, rest };
     }
-
 
     async function submitHomeQuickDrop() {
       const inp = document.getElementById('home-quick-drop-input');
@@ -4127,7 +3106,7 @@
             contents: [{
               role: 'user',
               parts: [{
-                text: `Baca catatan harian berbahasa Indonesia ini dan isi: weight (kg, hanya jika disebut), sleepHours (jam tidur semalam, hanya jika disebut), waterMl (total minum dalam ml; 1 gelas=250, 1 botol=600; hanya jika disebut), habitIds (id kebiasaan yang jelas sudah dilakukan dari daftar: ${hl.map(h => h.id + ' = ' + h.title).join('; ')}), dan items. Untuk items makanan: kind="food", qty=jumlah porsi, calories dan protein untuk 1 porsi. Untuk aktivitas fisik: kind="activity", qty=1, calories=perkiraan kkal terbakar total (berat badan ${getCurrentWeight().toFixed(1)} kg), protein=0. Jangan masukkan air putih sebagai makanan. Catatan: ${text}`
+                text: `Baca catatan harian berbahasa Indonesia ini dan isi: weight (kg, hanya jika disebut), weightTime (jam timbang format HH:MM 24 jam; isi hanya jika jam atau waktunya disebut: pagi=06:30, siang=12:30, sore=17:00, malam=21:00; kosongkan jika tidak disebut), sleepHours (jam tidur semalam, hanya jika disebut), waterMl (total minum dalam ml; 1 gelas=250, 1 botol=600; hanya jika disebut), habitIds (id kebiasaan yang jelas sudah dilakukan dari daftar: ${hl.map(h => h.id + ' = ' + h.title).join('; ')}), dan items. Untuk items makanan: kind="food", qty=jumlah porsi, calories dan protein untuk 1 porsi. Untuk aktivitas fisik: kind="activity", qty=1, calories=perkiraan kkal terbakar total (berat badan ${getCurrentWeight().toFixed(1)} kg), protein=0. Jangan masukkan air putih sebagai makanan. Catatan: ${text}`
               }]
             }],
             generationConfig: {
@@ -4135,7 +3114,7 @@
               responseSchema: {
                 type: 'OBJECT',
                 properties: {
-                  weight: { type: 'NUMBER' },
+                  weight: { type: 'NUMBER' }, weightTime: { type: 'STRING' },
                   sleepHours: { type: 'NUMBER' },
                   waterMl: { type: 'INTEGER' },
                   habitIds: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -4161,8 +3140,8 @@
       let addedFood = false;
 
       if (data.weight >= 25 && data.weight <= 300) {
-        log.weight = Number(Number(data.weight).toFixed(1));
-        summaryParts.push(`BB ${log.weight} kg`);
+        addWeighIn(log, data.weight, hmToIso(data.weightTime));
+        summaryParts.push(`BB ${Number(data.weight).toFixed(1)} kg${data.weightTime ? ' (' + String(data.weightTime).replace(':', '.') + ')' : ''}`);
       }
       if (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) {
         log.sleepHours = Number(data.sleepHours);
@@ -4213,7 +3192,6 @@
         resBox.innerHTML = `
           <div class="flex items-center justify-between gap-2 bg-[#E5EFE2]/80 border border-[#C6DF8A] rounded-xl px-3 py-2 text-xs text-[#2A2823]">
             <span class="truncate"><strong>Tersimpan:</strong> ${escapeHTML(summaryParts.join(' • '))}</span>
-            <button type="button" onclick="openQuickLogSection('sec-catat-makanan')" class="font-bold text-[#36734E] hover:underline shrink-0">Edit</button>
           </div>
         `;
         resBox.classList.remove('hidden');
@@ -4221,377 +3199,11 @@
       showToast('Tercatat langsung ke hari ini!', 'success');
     }
 
-    async function analyzeDiaryText() {
-      const text = document.getElementById('txt-diary').value.trim();
-      if (!text) {
-        showToast('Tulis dulu apa yang kamu makan atau lakukan.', 'error');
-        return;
-      }
-      const btn = document.getElementById('btn-diary');
-      btn.disabled = true;
-      btn.textContent = 'Menganalisis...';
-      let data = null, offline = false;
-      const key = getSavedGeminiKey();
-      const hl = studioState.habits.filter(h => !['hab_tidur', 'hab_air'].includes(h.id));
-
-      if (key) {
-        try {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`;
-          const item = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, name: { type: 'STRING' }, qty: { type: 'NUMBER' }, calories: { type: 'INTEGER' }, protein: { type: 'INTEGER' } } };
-          const payload = {
-            contents: [{
-              role: 'user',
-              parts: [{
-                text: `Baca catatan harian berbahasa Indonesia ini dan isi: weight (kg, hanya jika disebut), sleepHours (jam tidur semalam, hanya jika disebut), waterMl (total minum dalam ml; 1 gelas=250, 1 botol=600; hanya jika disebut), habitIds (id kebiasaan yang jelas sudah dilakukan dari daftar: ${hl.map(h => h.id + ' = ' + h.title).join('; ')}), dan items. Untuk items makanan: kind="food", qty=jumlah porsi, calories dan protein untuk 1 porsi. Untuk aktivitas fisik: kind="activity", qty=1, calories=perkiraan kkal terbakar total (berat badan ${getCurrentWeight().toFixed(1)} kg), protein=0. Jangan masukkan air putih sebagai makanan. Catatan: ${text}`
-              }]
-            }],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: 'OBJECT',
-                properties: {
-                  weight: { type: 'NUMBER' },
-                  sleepHours: { type: 'NUMBER' },
-                  waterMl: { type: 'INTEGER' },
-                  habitIds: { type: 'ARRAY', items: { type: 'STRING' } },
-                  items: { type: 'ARRAY', items: item }
-                }
-              }
-            }
-          };
-          const r = await postGeminiWithRetry(endpoint, payload);
-          data = JSON.parse(r?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
-        } catch (e) {
-          console.error(e);
-          showToast('AI gagal terhubung, beralih ke mode offline.', 'info');
-        }
-      }
-
-      if (!data) {
-        offline = true;
-        const x = extractExtras(text);
-        data = Object.assign({}, x.ex, { items: offlineDiary(x.rest) });
-      }
-
-      diaryExtra = {};
-      if (data.weight >= 25 && data.weight <= 300) diaryExtra.weight = Number(data.weight);
-      if (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) diaryExtra.sleepHours = Number(data.sleepHours);
-      if (data.waterMl > 0) diaryExtra.waterMl = Math.round(Number(data.waterMl));
-      diaryExtra.habitIds = (data.habitIds || []).filter(id => hl.some(h => h.id === id));
-      diaryItems = (data.items || []).map(i => ({
-        kind: i.kind === 'activity' ? 'activity' : 'food',
-        name: i.name || '?',
-        qty: Number(i.qty) || 1,
-        calories: Number(i.calories) || 0,
-        protein: Number(i.protein) || 0
-      }));
-
-      btn.disabled = false;
-      btn.textContent = 'Analisis Catatan';
-
-      const any = diaryItems.length || Object.keys(diaryExtra).some(k => k === 'habitIds' ? diaryExtra[k].length : diaryExtra[k] != null);
-      if (!any) {
-        showToast('Belum ada item yang dikenali. Coba tulis lebih rinci.', 'error');
-      } else if (offline) {
-        showToast('Mode offline: perkiraan dasar ditampilkan. Periksa sebelum menyimpan.', 'info');
-      }
-      renderDiaryPreview();
-    }
-
-    function renderDiaryPreview() {
-      const el = document.getElementById('diary-preview');
-      const ex = diaryExtra || {}, chips = [];
-      if (ex.weight) chips.push(['weight', `BB ${ex.weight} kg`]);
-      if (ex.sleepHours != null) chips.push(['sleepHours', `Tidur ${ex.sleepHours} jam`]);
-      if (ex.waterMl) chips.push(['waterMl', `Minum +${ex.waterMl} ml`]);
-      (ex.habitIds || []).forEach(id => {
-        const h = studioState.habits.find(x => x.id === id);
-        if (h) chips.push(['h:' + id, h.title]);
-      });
-
-      if (!diaryItems.length && !chips.length) {
-        el.classList.add('hidden');
-        return;
-      }
-
-      el.classList.remove('hidden');
-      const chipsHtml = chips.length
-        ? '<div class="flex flex-wrap gap-2">' + chips.map(([k, l]) =>
-            `<span class="inline-flex items-center gap-1.5 bg-[#E5EFE2] text-[#28563A] font-bold rounded-full pl-3 pr-1.5 py-1 text-xs">${escapeHTML(l)}<button type="button" onclick="diaryExtraDel('${k}')" class="w-6 h-6 rounded-full hover:bg-white/70 text-[#C76B65]">✕</button></span>`
-          ).join('') + '</div>'
-        : '';
-
-      const itemsHtml = diaryItems.map((it, i) => `
-        <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-bold text-[#2A2823] truncate">${it.kind === 'activity' ? '[Aktivitas]' : '[Makanan]'} ${escapeHTML(it.name)}</p>
-            <p class="text-xs text-[#76736A]">${Math.round(it.calories * it.qty)} kkal${it.kind === 'food' ? ' • ' + Math.round(it.protein * it.qty) + 'g protein' : ' terbakar'}</p>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="diaryQty(${i},-0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] font-bold text-[#2A2823]">−</button>
-            <span class="w-9 text-center text-xs font-extrabold text-[#2A2823]">×${it.qty}</span>
-            <button type="button" onclick="diaryQty(${i},0.5)" class="touch-target w-9 h-9 rounded-xl bg-white border border-[#E6E3D8] font-bold text-[#2A2823]">+</button>
-            <button type="button" onclick="diaryDel(${i})" class="touch-target w-9 h-9 rounded-xl text-[#C76B65] font-bold">✕</button>
-          </div>
-        </div>
-      `).join('');
-
-      el.innerHTML = `<p class="text-xs font-bold text-[#36734E]">Periksa hasil analisis sebelum disimpan:</p>` +
-        chipsHtml +
-        itemsHtml +
-        `<button type="button" onclick="saveDiary()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">Simpan Semua ke Catatan</button>`;
-    }
-
-    function diaryExtraDel(k) {
-      if (k.startsWith('h:')) diaryExtra.habitIds = diaryExtra.habitIds.filter(x => x !== k.slice(2));
-      else delete diaryExtra[k];
-      renderDiaryPreview();
-    }
-
-    function diaryQty(i, d) {
-      diaryItems[i].qty = Math.max(0.5, diaryItems[i].qty + d);
-      renderDiaryPreview();
-    }
-
-    function diaryDel(i) {
-      diaryItems.splice(i, 1);
-      renderDiaryPreview();
-    }
-
-    function saveDiary() {
-      const log = ensureDayLog(activeDate), ex = diaryExtra || {};
-      if (ex.weight) log.weight = Number(ex.weight.toFixed(1));
-      if (ex.sleepHours != null) log.sleepHours = ex.sleepHours;
-      if (ex.waterMl) log.waterMl = (log.waterMl || 0) + ex.waterMl;
-      (ex.habitIds || []).forEach(id => {
-        if (!log.completedHabits.includes(id)) log.completedHabits.push(id);
-      });
-      let addedFood = false;
-      diaryItems.forEach(it => {
-        const c = Math.round(it.calories * it.qty), pr = Math.round(it.protein * it.qty);
-        if (it.kind === 'activity') log.activities.push({ name: it.name, kcal: c, source: 'Catatan Bebas AI' });
-        else {
-          log.foods.push({ name: it.name, calories: c, protein: pr, qty: it.qty, at: mealStamp() });
-          addedFood = true;
-        }
-      });
-      if (addedFood) recordLastMealNow();
-      syncSW(log);
-      diaryItems = [];
-      diaryExtra = {};
-      document.getElementById('txt-diary').value = '';
-      saveStudioState();
-      renderAll();
-      renderDiaryPreview();
-      showToast('Semua catatan berhasil disimpan!', 'success');
-    }
-
-    function quickAddSportActivity(name, kcal) {
-      const log = ensureDayLog(activeDate);
-      log.activities.push({ name, kcal: Number(kcal) || 0, source: 'Preset Cepat' });
-      saveStudioState();
-      renderAll();
-      showToast(`+ ${name} (+${Math.round(kcal * 0.5)} kkal kuota makan)`, 'success');
-    }
-
-    function addManualActivity() {
-      const nameEl = document.getElementById('manual-act-name');
-      const kcalEl = document.getElementById('manual-act-kcal');
-      const name = nameEl.value.trim();
-      const kcal = parseInt(kcalEl.value, 10);
-
-      if (!name) {
-        showToast('Isi nama aktivitas terlebih dahulu.', 'error');
-        return;
-      }
-      if (isNaN(kcal) || kcal <= 0) {
-        showToast('Masukkan perkiraan kalori terbakar yang valid.', 'error');
-        return;
-      }
-
-      const log = ensureDayLog(activeDate);
-      log.activities.push({ name, kcal, source: 'Input Manual' });
-      saveStudioState();
-      nameEl.value = '';
-      kcalEl.value = '';
-      renderAll();
-      showToast(`+ ${name} (+${Math.round(kcal * 0.5)} kkal kuota makan)`, 'success');
-    }
-
     function deleteActivity(i) {
       ensureDayLog(activeDate).activities.splice(i, 1);
       saveStudioState();
       renderAll();
       showToast('Aktivitas dihapus.', 'info');
-    }
-
-    function renderActivities() {
-      const summary = getUnifiedDayActivities(activeDate);
-      const container = document.getElementById('activity-list');
-      const bonusBadge = document.getElementById('activity-bonus-badge');
-      const burnedTotal = document.getElementById('activity-burned-total');
-
-      if (bonusBadge) bonusBadge.textContent = `+${summary.totalBonus} kkal jatah makan`;
-      if (burnedTotal) burnedTotal.textContent = `${summary.totalBurned} kkal terbakar`;
-
-      if (!summary.items.length) {
-        container.innerHTML = `<p class="text-xs text-[#76736A] bg-white border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-center">Belum ada olahraga tercatat hari ini. Pilih tombol cepat di atas atau centang kebiasaan olahraga di bawah.</p>`;
-        return;
-      }
-
-      container.innerHTML = summary.items.map(item => {
-        const removeBtn = item.type === 'logged'
-          ? `<button type="button" onclick="deleteActivity(${item.index})" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:text-[#C76B65] hover:bg-[#C76B65]/10 font-bold shrink-0" title="Hapus aktivitas">✕</button>`
-          : `<button type="button" onclick="toggleHabitCompletion('${item.habitId}')" class="touch-target px-2.5 py-1 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[11px] font-bold text-[#76736A] shrink-0" title="Batal centang">Batal</button>`;
-
-        return `
-          <div class="flex items-center justify-between gap-2 bg-white border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="font-bold text-[#2A2823] truncate">${escapeHTML(item.name)}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F0EEE6] text-[#76736A] shrink-0">${escapeHTML(item.source)}</span>
-              </div>
-              <p class="text-[11px] text-[#76736A] mt-0.5">
-                Terbakar ${item.burnedKcal} kkal → <strong class="text-[#36734E]">+${item.bonusKcal} kkal masuk ke jatah makan</strong>
-              </p>
-            </div>
-            ${removeBtn}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderNextStep() {
-      const log = getDayLog(activeDate);
-      const items = [];
-
-      // Observasi netral tanpa nada menggurui
-      if (bodyMissing()) {
-        items.push({
-          title: 'Data profil tubuh belum lengkap',
-          desc: 'Opsional: isi tanggal lahir dan tinggi badan jika ingin target kalori dihitung otomatis.',
-          label: 'Atur',
-          action: () => {
-            switchTab('profil');
-            setTimeout(() => document.getElementById('body-card').scrollIntoView({ behavior: 'smooth' }), 100);
-          }
-        });
-      } else if (log.weight == null) {
-        items.push({
-          title: 'Berat badan hari ini belum tercatat',
-          desc: 'Satu angka pagi hari cukup untuk menjaga akurasi tren rata-rata 7 hari.',
-          label: 'Isi Berat',
-          action: () => openQuickLogSection('sec-catat-berat')
-        });
-      } else if (!log.foods.length) {
-        items.push({
-          title: 'Catatan makan hari ini masih kosong',
-          desc: 'Ketik singkat di kotak Catat Instan di atas atau unggah foto makanan.',
-          label: 'Catat',
-          action: () => {
-            const inp = document.getElementById('home-quick-drop-input');
-            if (inp) inp.focus();
-          }
-        });
-      } else {
-        const hab = getDayHabitSummary(activeDate);
-        items.push({
-          title: 'Catatan inti hari ini sudah masuk',
-          desc: `${log.foods.length} entri makanan • ${hab.completedCount}/${hab.totalCount} kebiasaan tercatat.`,
-          label: null,
-          action: null
-        });
-      }
-
-      // Peringatan (kalori berlebih, air rendah) ikut satu daftar yang sama
-      getActiveInAppAlerts().forEach(a => items.push({
-        title: a.title, desc: a.desc, label: a.actionLabel, action: a.action
-      }));
-
-      window._focusActions = items.map(i => i.action);
-      const list = document.getElementById('ns-list');
-      if (!list) return;
-      list.innerHTML = items.map((it, i) => `
-        <div class="flex items-center justify-between gap-3.5 ${i > 0 ? 'pt-3 border-t border-[#36734E]/15' : ''}">
-          <div class="min-w-0">
-            <p class="text-sm sm:text-base font-extrabold text-[#2A2823] leading-snug">${escapeHTML(it.title)}</p>
-            <p class="text-xs text-[#76736A] mt-0.5 leading-relaxed">${escapeHTML(it.desc)}</p>
-          </div>
-          ${it.action ? `<button type="button" onclick="runFocusAction(${i})" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">${escapeHTML(it.label)}</button>` : ''}
-        </div>
-      `).join('');
-    }
-
-    function runFocusAction(i) {
-      const fn = (window._focusActions || [])[i];
-      if (typeof fn === 'function') fn();
-    }
-
-    function renderDeficitCard(fromUI) {
-      const g = studioState.goals, mEl = document.getElementById('df-maint'), rEl = document.getElementById('df-range');
-      const auto = g.autoTargets !== false, T = computeTargets();
-      mEl.readOnly = auto;
-      if (!fromUI) {
-        mEl.value = auto ? T.maint : (g.maintenance || 2500);
-        rEl.value = Math.min(1000, Math.max(200, auto ? T.def : (g.maintenance || 2500) - g.dailyCalories));
-      }
-      const maint = Number(mEl.value) || 2500, def = Number(rEl.value), wk = g.durationWeeks, sw = g.startWeight;
-      const rate = def * 7 / 7700, end = sw - rate * wk;
-
-      document.getElementById('df-val').textContent = `${def} kkal/hari (jatah makan ±${maint - def} kkal)`;
-      document.getElementById('df-start').textContent = `${sw.toFixed(1)} kg`;
-      document.getElementById('df-end-lbl').textContent = `Minggu ${wk}`;
-      document.getElementById('df-end').textContent = `${end.toFixed(1)} kg`;
-      document.getElementById('df-rate').textContent = `${rate.toFixed(2)} kg/mg`;
-
-      const lines = [[400, '#8AB89A'], [def, '#36734E'], [850, '#D69A50']];
-      const lo = sw - 850 * 7 / 7700 * wk - 0.5, hi = sw + 0.3;
-      const X = x => 30 + x / wk * 275, Y = y => 12 + (hi - y) / (hi - lo) * 130;
-
-      let dfGrid = '';
-      for (let i = 0; i <= 4; i++) {
-        const gy = 12 + i * 130 / 4;
-        dfGrid += `<line x1="30" y1="${gy}" x2="305" y2="${gy}" stroke="#E6E3D8" stroke-width="1"/>`;
-      }
-      const tgt = g.targetWeight;
-      if (tgt >= lo && tgt <= hi) {
-        dfGrid += `<line x1="30" y1="${Y(tgt)}" x2="305" y2="${Y(tgt)}" stroke="#C76B65" stroke-width="1.5" stroke-dasharray="3,4"/><text x="304" y="${Y(tgt) - 4}" fill="#C76B65" font-size="9" font-weight="700" text-anchor="end">Target ${tgt.toFixed(0)}</text>`;
-      }
-      const dfEnds = lines.map(([d, c], i) => `<circle cx="${X(wk)}" cy="${Y(sw - d * 7 / 7700 * wk)}" r="${i === 1 ? 4.5 : 3.5}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`).join('');
-
-      document.getElementById('df-svg').innerHTML = dfGrid +
-        `<text x="4" y="16" fill="#76736A" font-size="10">${sw.toFixed(0)}</text>` +
-        `<text x="4" y="142" fill="#76736A" font-size="10">${lo.toFixed(0)}</text>` +
-        `<text x="30" y="158" fill="#76736A" font-size="10">Mg 0</text>` +
-        `<text x="282" y="158" fill="#76736A" font-size="10">Mg ${wk}</text>` +
-        lines.map(([d, c], i) => `<line x1="${X(0)}" y1="${Y(sw)}" x2="${X(wk)}" y2="${Y(sw - d * 7 / 7700 * wk)}" stroke="${c}" stroke-width="${i === 1 ? 3 : 2}" stroke-linecap="round"/>`).join('') + dfEnds;
-
-      const note = document.getElementById('df-note'), cal = maint - def;
-      if (cal < computeTargets().min) {
-        note.textContent = `Perhatian: Batas kalori di bawah ${computeTargets().min} kkal terlalu ketat untuk kebanyakan orang dewasa dan berisiko memicu kelelahan. Pilih defisit yang lebih nyaman.`;
-        note.className = 'text-xs font-semibold text-[#C76B65] leading-relaxed';
-      } else if (def > 750) {
-        note.textContent = `Defisit ${def} kkal/hari tergolong cukup agresif. Pastikan asupan protein dan tidur tercukupi. Batas makanmu menjadi ${cal} kkal/hari.`;
-        note.className = 'text-xs font-semibold text-[#D69A50] leading-relaxed';
-      } else {
-        note.textContent = `Pilihan seimbang: batas kalori harianmu menjadi ${cal} kkal/hari untuk penurunan berat yang nyaman.`;
-        note.className = 'text-xs text-[#76736A] leading-relaxed';
-      }
-    }
-
-    function applyDeficit() {
-      const maint = Number(document.getElementById('df-maint').value) || 2500;
-      const def = Number(document.getElementById('df-range').value);
-      const G = studioState.goals;
-      if (G.autoTargets !== false) {
-        G.deficit = def;
-      } else {
-        G.maintenance = maint;
-        G.dailyCalories = Math.max(800, maint - def);
-      }
-      saveStudioState();
-      renderAll();
-      showToast('Batas kalori harian diperbarui!', 'success');
     }
 
     function getCurrentWeight() {
@@ -4698,12 +3310,6 @@
       showToast('Profil & pengaturan tersimpan!', 'success');
     }
 
-    function bodyMissing() {
-      const g = studioState.goals;
-      const age = g.birthDate ? calcAgeFromBirthDate(g.birthDate) : Number(g.age);
-      return g.autoTargets !== false && !(g.sex && age >= 14 && Number(g.heightCm) >= 120);
-    }
-
     function renderBodyCard() {
       const g = studioState.goals, card = document.getElementById('body-card');
       if (!card.contains(document.activeElement)) {
@@ -4720,8 +3326,6 @@
         const e = document.getElementById(id);
         if (e) e.disabled = auto;
       });
-      const t = computeTargets(), wt = document.getElementById('water-target');
-      if (wt) wt.textContent = `Target: ${t.water} liter`;
     }
 
     (function migrateSleepWater() {
@@ -4750,44 +3354,6 @@
       };
       if (log.sleepHours != null) set('hab_tidur', log.sleepHours >= 7);
       if (log.waterMl > 0) set('hab_air', log.waterMl >= waterTarget());
-    }
-
-    function setSleep(h) {
-      const l = ensureDayLog(activeDate);
-      l.sleepHours = l.sleepHours === h ? null : h;
-      syncSW(l);
-      saveStudioState();
-      renderAll();
-    }
-
-    function addWater(ml) {
-      const l = ensureDayLog(activeDate);
-      l.waterMl = Math.max(0, (l.waterMl || 0) + ml);
-      syncSW(l);
-      saveStudioState();
-      renderAll();
-    }
-
-    function renderSleepWater() {
-      const l = getDayLog(activeDate), t = waterTarget();
-      document.getElementById('sleep-chips').innerHTML = [4, 5, 6, 7, 8, 9].map(h =>
-        `<button type="button" onclick="setSleep(${h})" class="touch-target py-2.5 rounded-xl text-xs font-bold transition ${l.sleepHours === h ? 'bg-[#36734E] text-white shadow-sm' : 'bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823]'}">${h}j</button>`
-      ).join('');
-
-      document.getElementById('sleep-note').textContent = l.sleepHours == null
-        ? (l.completedHabits.includes('hab_tidur') ? 'Tercatat tidur cukup (≥ 7 jam).' : 'Pilih durasi tidurmu semalam.')
-        : (l.sleepHours >= 7 ? `${l.sleepHours} jam — durasi tidur ideal.` : `${l.sleepHours} jam — usahakan tidur lebih awal malam ini.`);
-
-      const sws = document.getElementById('sleepwater-summary');
-      if (sws) sws.textContent = `${l.sleepHours != null ? 'Tidur ' + l.sleepHours + 'j' : 'Tidur belum diisi'} • Minum ${Math.round(l.waterMl / 250 * 10) / 10}/${Math.round(t / 250 * 10) / 10} gelas`;
-
-      document.getElementById('water-text').textContent = `${l.waterMl} / ${t} ml (${Math.round(l.waterMl / 250 * 10) / 10} gelas)` + (l.waterMl >= t ? ' • Tercapai' : '');
-      document.getElementById('water-bar').style.width = Math.min(100, Math.round(l.waterMl / t * 100)) + '%';
-
-      const hint = document.getElementById('diary-key-hint');
-      hint.innerHTML = getSavedGeminiKey()
-        ? '<span class="text-[#36734E] font-semibold">AI Gemini aktif: berat badan, makanan, aktivitas, tidur, dan minum dibaca otomatis.</span>'
-        : '<span class="text-[#76736A]">Mode offline aktif (perkiraan dasar). <button type="button" onclick="switchTab(\'profil\')" class="underline font-bold text-[#36734E]">Pasang API key</button> untuk analisis AI lebih detail.</span>';
     }
 
     async function testGeminiKey() {
@@ -5032,35 +3598,6 @@
       renderNotificationCard();
     }
 
-    function getActiveInAppAlerts() {
-      const todayIso = formatDateISO(new Date());
-      const todayLog = getDayLog(todayIso);
-      const nut = getDayNutritionSummary(todayIso);
-      const targetWater = waterTarget();
-      const alerts = [];
-
-      if (nut.remainingCalories < 0) {
-        alerts.push({
-          title: 'Kalori Hari Ini Melebihi Batas',
-          desc: `Asupan sudah ${nut.usedCalories} kkal (lebih ${Math.abs(nut.remainingCalories)} kkal dari batas ${nut.allowedCalories} kkal).`,
-          actionLabel: 'Cek Makan',
-          action: () => openQuickLogSection('sec-catat-makanan')
-        });
-      }
-
-      const nowHr = new Date().getHours();
-      if (nowHr >= 10 && todayLog.waterMl < Math.round(targetWater * 0.5)) {
-        alerts.push({
-          title: 'Hidrasi Masih Rendah',
-          desc: `Baru tercatat ${todayLog.waterMl} ml dari target ${targetWater} ml. Tambah 1 gelas air sekarang?`,
-          actionLabel: '+1 Gelas',
-          action: () => { addWater(250); showToast('+1 gelas air (250 ml) dicatat!', 'success'); }
-        });
-      }
-
-      return alerts;
-    }
-
     function renderNotificationCard() {
       const card = document.getElementById('notif-settings-card');
       if (!card) return;
@@ -5241,16 +3778,7 @@
     function renderAll() {
       syncAutoTargets();
       renderHomeTab();
-      renderHeaderAndTodaySummary();
-      renderMorningWeightCard();
-      renderFoodAndScannerCard();
-      renderDailyHabitsCard();
-      renderNextStep();
-      renderActivities();
-      const dfActive = document.activeElement && (document.activeElement.id === 'df-range' || document.activeElement.id === 'df-maint');
-      renderDeficitCard(Boolean(dfActive));
       renderBodyCard();
-      renderSleepWater();
       renderNotificationCard();
       updateProgressNotification();
 
@@ -5282,7 +3810,6 @@
     });
   
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.error)); }
-      initAutoCalSelects();
   </script>
 </body>
 </html>
