@@ -1322,7 +1322,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Notifikasi & Pengingat</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori saat aplikasi terbuka.</p>
+              <p class="text-xs text-[#76736A] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori. Minum (05.00–21.00) & timbang tetap masuk saat aplikasi tertutup.</p>
             </div>
             <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]">Izin Belum Dicek</span>
           </div>
@@ -1366,7 +1366,7 @@
           </div>
 
           <p class="text-[11px] text-[#76736A] leading-relaxed">
-            Catatan: Notifikasi browser/HP bekerja paling baik saat halaman atau PWA terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
+            Catatan: peringatan kalori & notifikasi progres hanya diperbarui saat aplikasi terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
           </p>
         </div>
 
@@ -1663,6 +1663,7 @@
     function saveStudioState() {
       try {
         localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify(studioState));
+        schedulePushSync();
       } catch (err) {
         showToast('Gagal menyimpan data ke browser.', 'error');
       }
@@ -4835,6 +4836,57 @@
       } catch (e) {}
     }
 
+    // ---------- Web Push: pengingat saat aplikasi tertutup ----------
+    const PUSH_ON_KEY = 'turunyuk_push_on';
+    const PUSH_WATER_KEY = 'turunyuk_push_water';
+    let _pushTimer = null;
+    function schedulePushSync() {
+      clearTimeout(_pushTimer);
+      _pushTimer = setTimeout(syncPush, 1500);
+    }
+    function pushPost(path, data) {
+      return fetch('api/' + path, { method: 'POST', body: JSON.stringify(data), keepalive: true });
+    }
+    async function syncPush() {
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return null;
+        const prefs = getNotifPrefs();
+        const reg = await navigator.serviceWorker.ready;
+        let s = await reg.pushManager.getSubscription();
+        if (!prefs.enabled || Notification.permission !== 'granted') {
+          if (s) { await pushPost('unsub', { endpoint: s.endpoint }); await s.unsubscribe(); }
+          localStorage.removeItem(PUSH_ON_KEY);
+          return null;
+        }
+        if (!s) {
+          const r = await fetch('api/key');
+          if (!r.ok) return null;
+          const { key } = await r.json();
+          const bytes = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+          s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+        }
+        const today = formatDateISO(new Date());
+        const log = getDayLog(today);
+        const w = JSON.parse(localStorage.getItem(PUSH_WATER_KEY) || '{}');
+        if (log.waterMl > (w.date === today ? w.ml : 0)) w.at = Date.now();
+        w.date = today; w.ml = log.waterMl;
+        localStorage.setItem(PUSH_WATER_KEY, JSON.stringify(w));
+        const res = await pushPost('sync', {
+          endpoint: s.endpoint,
+          offset: -new Date().getTimezoneOffset(),
+          waterMin: prefs.waterIntervalMinutes,
+          weightTime: prefs.weightReminderTime,
+          lastWater: w.at || 0,
+          waterDone: log.waterMl >= waterTarget() ? today : '',
+          weighed: log.weight != null ? today : ''
+        });
+        if (!res.ok) { localStorage.removeItem(PUSH_ON_KEY); return null; }
+        localStorage.setItem(PUSH_ON_KEY, '1');
+        return s;
+      } catch (e) { return null; }
+    }
+    window.addEventListener('load', schedulePushSync);
+
     function getSentLog() {
       try {
         return JSON.parse(localStorage.getItem(NOTIF_SENT_KEY) || '{}');
@@ -4903,6 +4955,7 @@
         showToast('Pengingat otomatis dijeda.', 'info');
       }
       renderNotificationCard();
+      schedulePushSync();
     }
 
     function saveNotificationPrefs() {
@@ -4917,6 +4970,7 @@
       document.getElementById('notif-progress-refresh').value = prefs.progressRefreshMinutes;
       prefs.weightReminderTime = document.getElementById('notif-weight-hour').value || '07:00';
       setNotifPrefs(prefs);
+      schedulePushSync();
       showToast('Preferensi waktu pengingat disimpan.', 'info');
     }
 
@@ -4961,6 +5015,13 @@
           document.getElementById('notif-enabled').checked = true;
         }
         dispatchSystemNotification('Turun Yuk — Uji Notifikasi', 'Jika pesan ini muncul, notifikasi perangkatmu sudah siap.', 'turunyuk-test');
+        const s = await syncPush();
+        if (s) {
+          await pushPost('test', { endpoint: s.endpoint }).catch(() => {});
+          showToast('Tutup aplikasi sekarang, notifikasi dari server datang ±10 detik lagi.', 'info');
+        } else {
+          showToast('Push server belum tersambung. Cek setelan Cloudflare.', 'info');
+        }
       } else {
         showToast('Notifikasi sistem belum diizinkan browser, tetapi toast/banner di aplikasi tetap muncul.', 'info');
       }
@@ -5122,9 +5183,9 @@
       const todayIso = formatDateISO(now);
       const todayLog = getDayLog(todayIso);
 
-      // 1. Pengingat air minum berkala (07:00 - 21:00)
+      // 1. Pengingat air minum berkala (05:00 - 21:00), dilewati bila push server aktif
       const hr = now.getHours();
-      if (prefs.waterIntervalMinutes > 0 && hr >= 7 && hr <= 21 && todayLog.waterMl < waterTarget()) {
+      if (prefs.waterIntervalMinutes > 0 && !localStorage.getItem(PUSH_ON_KEY) && hr >= 5 && hr < 21 && todayLog.waterMl < waterTarget()) {
         const gapMs = prefs.waterIntervalMinutes * 60 * 1000;
         const wKey = `water_${todayIso}`;
         if (!wasNotifSentRecently(wKey, gapMs)) {
@@ -5139,7 +5200,7 @@
 
       // 2. Pengingat berat badan pagi sesuai jam pilihan
       const [remH, remM] = (prefs.weightReminderTime || '07:00').split(':').map(Number);
-      if (todayLog.weight === null && !isNaN(remH) && !isNaN(remM)) {
+      if (!localStorage.getItem(PUSH_ON_KEY) && todayLog.weight === null && !isNaN(remH) && !isNaN(remM)) {
         const nowMins = hr * 60 + now.getMinutes();
         const remMins = remH * 60 + remM;
         if (nowMins >= remMins && nowMins <= remMins + 60) {

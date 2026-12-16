@@ -1,8 +1,13 @@
 {
   "name": "turunyuk",
   "compatibility_date": "2026-12-09",
+  "main": "worker.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  "kv_namespaces": [{ "binding": "PUSH", "id": "ce2fbc65b13b4ae894c8c2d855af9192" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "keep_vars": true
 }
