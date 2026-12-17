@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF9F5" />
+  <meta name="theme-color" content="#F8FCFA" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="icons/favicon.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -22,17 +22,17 @@
         extend: {
           colors: {
             wellness: {
-              bg: '#F0EEE6',
+              bg: '#F4FAF7',
               surface: '#FFFFFF',
-              primary: '#36734E',
-              primaryDark: '#28563A',
-              softGreen: '#E5EFE2',
-              accentLime: '#C6DF8A',
-              textMain: '#2A2823',
-              textSub: '#76736A',
-              border: '#E6E3D8',
-              warning: '#D69A50',
-              danger: '#C76B65'
+              primary: '#07875A',
+              primaryDark: '#046C47',
+              softGreen: '#DFF7EA',
+              accentLime: '#A3E635',
+              textMain: '#10231B',
+              textSub: '#5A6B64',
+              border: '#E0ECE6',
+              warning: '#F08C00',
+              danger: '#E5484D'
             }
           },
           fontFamily: {
@@ -44,17 +44,17 @@
   </script>
   <style>
     :root {
-      --bg-main: #F0EEE6;
+      --bg-main: #F4FAF7;
       --surface: #FFFFFF;
-      --primary: #36734E;
-      --primary-dark: #28563A;
-      --soft-green: #E5EFE2;
-      --accent-lime: #C6DF8A;
-      --text-main: #2A2823;
-      --text-sub: #76736A;
-      --border-subtle: #E6E3D8;
-      --warning: #D69A50;
-      --danger: #C76B65;
+      --primary: #07875A;
+      --primary-dark: #046C47;
+      --soft-green: #DFF7EA;
+      --accent-lime: #A3E635;
+      --text-main: #10231B;
+      --text-sub: #5A6B64;
+      --border-subtle: #E0ECE6;
+      --warning: #F08C00;
+      --danger: #E5484D;
     }
 
     body {
@@ -64,7 +64,7 @@
     }
     @media (min-width: 768px) { body { padding-bottom: 3rem; } }
     .safe-bottom-nav { padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px)); }
-    #home-week-strip button, [data-num], .tabular-nums { font-variant-numeric: tabular-nums; }
+    [data-num], .tabular-nums { font-variant-numeric: tabular-nums; }
     [id^="home-"][id$="-used"], [id^="hero-"], [id^="food-cal"], [id^="card-avg"], #home-cal-remaining, #home-ws-water, #home-prot-target, #home-cal-limit { font-variant-numeric: tabular-nums; }
 
     * {
@@ -88,12 +88,32 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #F0EEE6;
+      background: #F4FAF7;
     }
     ::-webkit-scrollbar-thumb {
-      background: #CBD5C8;
+      background: #BFDCCD;
       border-radius: 9999px;
     }
+
+    /* Navigator tanggal Beranda */
+    .dnav { display:flex; align-items:center; gap:8px; width:100%; max-width:30rem; margin:0 auto; }
+    .dnav button { font-family:inherit; cursor:pointer; height:60px; flex:none; display:flex; align-items:center; justify-content:center; padding:0; border:0; }
+    .dnav button:focus-visible { outline:2px solid #046C47; outline-offset:2px; }
+    .dnav button:active { transform:scale(.95); }
+    .dnav-arrow { width:36px; background:transparent; color:#07875A; border-radius:12px; }
+    .dnav-arrow svg { width:20px; height:20px; }
+    .dnav-side { width:52px; border-radius:16px; background:#FFFFFF; color:#52645C; border:1px solid #E0ECE6 !important; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .dnav-side.is-today { color:#10231B; box-shadow:inset 0 -4px 0 #07875A; }
+    .dnav-main { flex:1; min-width:0; height:60px; border-radius:16px; background:#FFFFFF; color:#10231B; border:2px solid #CFE1D8 !important; box-shadow:inset 0 -4px 0 #07875A; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
+    .dnav-date { display:flex; align-items:baseline; gap:6px; white-space:nowrap; }
+    .dnav-date b { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .dnav-date span { font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; }
+    .dnav-sub { font-size:11px; font-weight:600; margin-top:3px; white-space:nowrap; color:#07875A; }
+    .dnav-date b { color:#07875A; }
+    .dnav-main.not-today { box-shadow:none; }
+    .dnav-main.not-today .dnav-date b { color:#10231B; }
+    .dnav-main.not-today .dnav-sub { color:#5A6B64; }
+    @media (max-width:359px) { .dnav { gap:5px; } .dnav-arrow { width:32px; } .dnav-side { width:42px; } .dnav-date b { font-size:22px; } .dnav-date span { font-size:11px; } .dnav-sub { font-size:10px; } }
 
     /* Animasi ringan dan fungsional */
     .tab-fade {
@@ -121,7 +141,7 @@
 
     /* Sistem Kartu Modular */
     .card-hero {
-      background: linear-gradient(145deg, #28563A 0%, #36734E 65%, #3E8259 100%);
+      background: linear-gradient(145deg, #046C47 0%, #07875A 65%, #0A9D69 100%);
       color: #FFFFFF;
       border-radius: 24px;
       padding: 20px;
@@ -141,7 +161,7 @@
     .home-ring-grp { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
     .home-ring-grp:focus-visible circle.home-ring-fill { stroke-width: 20; }
     .home-rings-col { -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
-    .home-rings-col:active { background-color: #F0EEE6; }
+    .home-rings-col:active { background-color: #F4FAF7; }
     @media (prefers-reduced-motion: reduce) { .home-ring-fill { transition: none; } }
 
     .card-secondary {
@@ -162,7 +182,7 @@
     input[type="range"]::-webkit-slider-runnable-track {
       height: 8px;
       border-radius: 999px;
-      background: #E5EFE2;
+      background: #DFF7EA;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -170,7 +190,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #36734E;
+      background: #07875A;
       border: 3px solid #FFFFFF;
       box-shadow: 0 2px 6px rgba(32, 57, 44, 0.25);
       margin-top: -8px;
@@ -200,20 +220,20 @@
 
 
     /* ===== Tema minimalis (gaya hangat & datar) ===== */
-    html, body { background-color: #FAF9F5 !important; }
-    ::-webkit-scrollbar-track { background: #FAF9F5; }
+    html, body { background-color: #F8FCFA !important; }
+    ::-webkit-scrollbar-track { background: #F8FCFA; }
     body, button, input, select, textarea, svg text {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     }
     h1, h2, h3 { letter-spacing: -0.01em; }
     .card-hero {
-      background: #36734E !important;
+      background: #07875A !important;
       border-radius: 20px;
       box-shadow: none !important;
     }
     .card-main, .card-secondary {
       background-color: #FFFFFF;
-      border: 1px solid #E6E3D8;
+      border: 1px solid #E0ECE6;
       border-radius: 18px;
       box-shadow: none !important;
     }
@@ -223,24 +243,24 @@
     input[type="range"]::-webkit-slider-thumb { box-shadow: none; }
   </style>
 </head>
-<body class="bg-[#F0EEE6] text-[#2A2823] min-h-screen pb-28 md:pb-12 selection:bg-[#C6DF8A] selection:text-[#2A2823]">
+<body class="bg-[#F4FAF7] text-[#10231B] min-h-screen pb-28 md:pb-12 selection:bg-[#A3E635] selection:text-[#10231B]">
 
   <!-- Container Notifikasi Toast -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Modal Konfirmasi Custom -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-md w-full p-5 sm:p-6 shadow-2xl">
-      <div class="w-11 h-11 rounded-2xl bg-[#C76B65]/15 text-[#C76B65] flex items-center justify-center mb-3">
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#10231B]/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E0ECE6] rounded-[24px] max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="w-11 h-11 rounded-2xl bg-[#E5484D]/15 text-[#E5484D] flex items-center justify-center mb-3">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       </div>
-      <h3 id="confirm-title" class="text-lg font-bold text-[#2A2823] mb-1.5">Konfirmasi</h3>
-      <p id="confirm-message" class="text-sm text-[#76736A] mb-5 leading-relaxed">Apakah Anda yakin?</p>
+      <h3 id="confirm-title" class="text-lg font-bold text-[#10231B] mb-1.5">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-[#5A6B64] mb-5 leading-relaxed">Apakah Anda yakin?</p>
       <div class="flex justify-end gap-2.5">
-        <button id="confirm-cancel" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-sm font-semibold transition">
+        <button id="confirm-cancel" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-sm font-semibold transition">
           Batal
         </button>
-        <button id="confirm-ok" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#C76B65] hover:bg-[#b55a54] text-white text-sm font-bold transition">
+        <button id="confirm-ok" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#E5484D] hover:bg-[#CF353B] text-white text-sm font-bold transition">
           Ya, Lanjutkan
         </button>
       </div>
@@ -250,69 +270,69 @@
 
   <!-- Modal Jam Makan Terakhir (pengganti prompt() bawaan) -->
   <!-- Modal Timbang -->
-  <div id="weigh-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-sm w-full p-5 sm:p-6 space-y-4" style="box-shadow: 0 8px 30px rgba(42,40,35,.12)">
+  <div id="weigh-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#10231B]/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E0ECE6] rounded-[24px] max-w-sm w-full p-5 sm:p-6 space-y-4" style="box-shadow: 0 8px 30px rgba(42,40,35,.12)">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Catat Timbangan</h3>
-          <p id="weigh-modal-date" class="text-xs text-[#76736A] mt-0.5"></p>
+          <h3 class="text-base sm:text-lg font-extrabold text-[#10231B]">Catat Timbangan</h3>
+          <p id="weigh-modal-date" class="text-xs text-[#5A6B64] mt-0.5"></p>
         </div>
-        <button type="button" onclick="closeWeighModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:bg-[#F0EEE6] flex items-center justify-center transition">✕</button>
+        <button type="button" onclick="closeWeighModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#5A6B64] hover:bg-[#F4FAF7] flex items-center justify-center transition">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="weigh-kg" class="block text-xs font-bold text-[#2A2823] mb-1.5">Berat (kg)</label>
-          <input type="number" id="weigh-kg" step="0.1" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault();saveWeighModal();}" class="touch-target tabular-nums w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+          <label for="weigh-kg" class="block text-xs font-bold text-[#10231B] mb-1.5">Berat (kg)</label>
+          <input type="number" id="weigh-kg" step="0.1" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault();saveWeighModal();}" class="touch-target tabular-nums w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
         </div>
         <div>
-          <label for="weigh-time" class="block text-xs font-bold text-[#2A2823] mb-1.5">Jam</label>
-          <input type="time" id="weigh-time" class="touch-target tabular-nums w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+          <label for="weigh-time" class="block text-xs font-bold text-[#10231B] mb-1.5">Jam</label>
+          <input type="time" id="weigh-time" class="touch-target tabular-nums w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeWeighModal()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-bold text-sm transition">Batal</button>
-        <button type="button" onclick="saveWeighModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">Simpan</button>
+        <button type="button" onclick="closeWeighModal()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-bold text-sm transition">Batal</button>
+        <button type="button" onclick="saveWeighModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">Simpan</button>
       </div>
     </div>
   </div>
 
-  <div id="meal-time-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+  <div id="meal-time-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#10231B]/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E0ECE6] rounded-[24px] max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 id="meal-modal-title" class="text-base sm:text-lg font-extrabold text-[#2A2823]">Jam Makan Terakhir</h3>
-          <p id="meal-modal-desc" class="text-xs text-[#76736A] mt-0.5">Dipakai untuk menghitung durasi jeda makan.</p>
+          <h3 id="meal-modal-title" class="text-base sm:text-lg font-extrabold text-[#10231B]">Jam Makan Terakhir</h3>
+          <p id="meal-modal-desc" class="text-xs text-[#5A6B64] mt-0.5">Dipakai untuk menghitung durasi jeda makan.</p>
         </div>
-        <button type="button" onclick="closeLastMealModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:bg-[#F0EEE6] flex items-center justify-center transition">✕</button>
+        <button type="button" onclick="closeLastMealModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#5A6B64] hover:bg-[#F4FAF7] flex items-center justify-center transition">✕</button>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="quickSetMealTimeOffset(0)" class="touch-target px-3 py-1.5 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">Baru saja</button>
-        <button type="button" onclick="quickSetMealTimeOffset(60)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-semibold transition">1 jam lalu</button>
-        <button type="button" onclick="quickSetMealTimeOffset(120)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-semibold transition">2 jam lalu</button>
+        <button type="button" onclick="quickSetMealTimeOffset(0)" class="touch-target px-3 py-1.5 rounded-xl bg-[#DFF7EA] hover:bg-[#C9F0DB] text-[#07875A] text-xs font-bold transition">Baru saja</button>
+        <button type="button" onclick="quickSetMealTimeOffset(60)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-xs font-semibold transition">1 jam lalu</button>
+        <button type="button" onclick="quickSetMealTimeOffset(120)" class="touch-target px-3 py-1.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-xs font-semibold transition">2 jam lalu</button>
       </div>
       <div>
-        <label for="meal-time-input" class="block text-xs font-bold text-[#2A2823] mb-1.5">Atau pilih jam manual</label>
-        <input type="time" id="meal-time-input" class="touch-target tabular-nums w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+        <label for="meal-time-input" class="block text-xs font-bold text-[#10231B] mb-1.5">Atau pilih jam manual</label>
+        <input type="time" id="meal-time-input" class="touch-target tabular-nums w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeLastMealModal()" class="touch-target px-4 py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-sm font-semibold transition">Batal</button>
-        <button type="button" onclick="saveLastMealTimeModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white text-sm font-bold transition">Simpan</button>
+        <button type="button" onclick="closeLastMealModal()" class="touch-target px-4 py-2.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-sm font-semibold transition">Batal</button>
+        <button type="button" onclick="saveLastMealTimeModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white text-sm font-bold transition">Simpan</button>
       </div>
     </div>
   </div>
 
   <!-- Modal Onboarding Bertahap untuk Pemula -->
-  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/60 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-lg w-full p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E6E3D8]">
+  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#10231B]/60 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E0ECE6] rounded-[24px] max-w-lg w-full p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E0ECE6]">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E5EFE2] text-[#36734E]">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#DFF7EA] text-[#07875A]">
             Langkah Awal • <span id="onboard-step-indicator">1 dari 2</span>
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#2A2823] mt-2">Selamat Datang di Turun Yuk</h2>
-          <p class="text-xs sm:text-sm text-[#76736A] mt-1">Pendamping santai & terukur untuk mencapai berat badan sehat tanpa menyiksa diri.</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#10231B] mt-2">Selamat Datang di Turun Yuk</h2>
+          <p class="text-xs sm:text-sm text-[#5A6B64] mt-1">Pendamping santai & terukur untuk mencapai berat badan sehat tanpa menyiksa diri.</p>
         </div>
-        <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target p-2 rounded-xl text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition shrink-0" title="Tutup & pakai bawaan">
+        <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target p-2 rounded-xl text-[#5A6B64] hover:text-[#10231B] hover:bg-[#F4FAF7] transition shrink-0" title="Tutup & pakai bawaan">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -320,40 +340,40 @@
       <!-- Langkah 1: Kenalan & Target Berat -->
       <div id="onboard-step-1" class="space-y-4 mt-4">
         <div>
-          <label for="onboard-name" class="block text-xs font-bold text-[#2A2823] mb-1.5">Nama Panggilan (Opsional)</label>
-          <input type="text" id="onboard-name" placeholder="Contoh: Raka atau Nadia" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+          <label for="onboard-name" class="block text-xs font-bold text-[#10231B] mb-1.5">Nama Panggilan (Opsional)</label>
+          <input type="text" id="onboard-name" placeholder="Contoh: Raka atau Nadia" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label for="onboard-start-weight" class="block text-xs font-bold text-[#2A2823] mb-1.5">Berat Awal (kg)</label>
-            <input type="number" step="0.1" id="onboard-start-weight" value="83" placeholder="83.0" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <label for="onboard-start-weight" class="block text-xs font-bold text-[#10231B] mb-1.5">Berat Awal (kg)</label>
+            <input type="number" step="0.1" id="onboard-start-weight" value="83" placeholder="83.0" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
           </div>
           <div>
-            <label for="onboard-target-weight" class="block text-xs font-bold text-[#2A2823] mb-1.5">Target Berat (kg)</label>
-            <input type="number" step="0.1" id="onboard-target-weight" value="75" placeholder="75.0" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <label for="onboard-target-weight" class="block text-xs font-bold text-[#10231B] mb-1.5">Target Berat (kg)</label>
+            <input type="number" step="0.1" id="onboard-target-weight" value="75" placeholder="75.0" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] focus:outline-none focus:border-[#07875A] focus:bg-white" />
           </div>
           <div>
-            <label for="onboard-weeks" class="block text-xs font-bold text-[#2A2823] mb-1.5">Durasi (Minggu)</label>
-            <input type="number" min="2" max="52" id="onboard-weeks" value="12" placeholder="12" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+            <label for="onboard-weeks" class="block text-xs font-bold text-[#10231B] mb-1.5">Durasi (Minggu)</label>
+            <input type="number" min="2" max="52" id="onboard-weeks" value="12" placeholder="12" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
           </div>
         </div>
 
-        <div class="bg-[#E5EFE2]/70 border border-[#C6DF8A] rounded-2xl p-3.5 text-xs text-[#2A2823] flex items-center justify-between gap-3">
+        <div class="bg-[#DFF7EA]/70 border border-[#A3E635] rounded-2xl p-3.5 text-xs text-[#10231B] flex items-center justify-between gap-3">
           <div>
-            <p class="font-bold text-[#28563A]">Laju Aman Pemula: 0,5 – 0,7 kg/minggu</p>
-            <p class="text-[#76736A] mt-0.5">Contoh ideal: turun 8 kg dalam 12 minggu terasa ringan dan berkelanjutan.</p>
+            <p class="font-bold text-[#046C47]">Laju Aman Pemula: 0,5 – 0,7 kg/minggu</p>
+            <p class="text-[#5A6B64] mt-0.5">Contoh ideal: turun 8 kg dalam 12 minggu terasa ringan dan berkelanjutan.</p>
           </div>
-          <button type="button" onclick="applyRecommendedOnboardingValues()" class="touch-target px-3 py-2 rounded-xl bg-white hover:bg-[#F0EEE6] border border-[#36734E]/30 text-[#36734E] font-bold text-xs shrink-0 transition">
+          <button type="button" onclick="applyRecommendedOnboardingValues()" class="touch-target px-3 py-2 rounded-xl bg-white hover:bg-[#F4FAF7] border border-[#07875A]/30 text-[#07875A] font-bold text-xs shrink-0 transition">
             Pakai Contoh
           </button>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button type="button" onclick="goOnboardingStep(2)" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
+          <button type="button" onclick="goOnboardingStep(2)" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
             Lanjut ke Target Nutrisi →
           </button>
-          <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target py-3 px-4 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#76736A] font-semibold text-sm transition">
+          <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target py-3 px-4 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#5A6B64] font-semibold text-sm transition">
             Lewati
           </button>
         </div>
@@ -363,26 +383,26 @@
       <div id="onboard-step-2" class="hidden space-y-4 mt-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="onboard-calories" class="block text-xs font-bold text-[#2A2823] mb-1.5">Batas Kalori Harian (kkal)</label>
-            <input type="number" step="25" id="onboard-calories" value="1850" placeholder="1850" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
-            <p class="text-[11px] text-[#76736A] mt-1">Energi makan harian agar berat turun stabil.</p>
+            <label for="onboard-calories" class="block text-xs font-bold text-[#10231B] mb-1.5">Batas Kalori Harian (kkal)</label>
+            <input type="number" step="25" id="onboard-calories" value="1850" placeholder="1850" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
+            <p class="text-[11px] text-[#5A6B64] mt-1">Energi makan harian agar berat turun stabil.</p>
           </div>
           <div>
-            <label for="onboard-protein" class="block text-xs font-bold text-[#2A2823] mb-1.5">Target Protein Harian (gram)</label>
-            <input type="number" step="5" id="onboard-protein" value="115" placeholder="115" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E] focus:bg-white" />
-            <p class="text-[11px] text-[#76736A] mt-1">Membantu kenyang lebih lama & menjaga otot.</p>
+            <label for="onboard-protein" class="block text-xs font-bold text-[#10231B] mb-1.5">Target Protein Harian (gram)</label>
+            <input type="number" step="5" id="onboard-protein" value="115" placeholder="115" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] focus:outline-none focus:border-[#07875A] focus:bg-white" />
+            <p class="text-[11px] text-[#5A6B64] mt-1">Membantu kenyang lebih lama & menjaga otot.</p>
           </div>
         </div>
 
-        <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 text-xs text-[#76736A] leading-relaxed">
-          Tenang, semua angka ini bisa kamu ubah kapan saja di tab <strong class="text-[#2A2823]">Profil</strong> atau dihitung otomatis berdasarkan tinggi, umur, dan aktivitasmu.
+        <div class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3.5 text-xs text-[#5A6B64] leading-relaxed">
+          Tenang, semua angka ini bisa kamu ubah kapan saja di tab <strong class="text-[#10231B]">Profil</strong> atau dihitung otomatis berdasarkan tinggi, umur, dan aktivitasmu.
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button type="button" onclick="goOnboardingStep(1)" class="touch-target py-3 px-4 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] font-semibold text-sm transition">
+          <button type="button" onclick="goOnboardingStep(1)" class="touch-target py-3 px-4 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] font-semibold text-sm transition">
             ← Kembali
           </button>
-          <button type="button" onclick="saveOnboardingSetup()" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition shadow-md">
+          <button type="button" onclick="saveOnboardingSetup()" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition shadow-md">
             Mulai Perjalanan Saya
           </button>
         </div>
@@ -395,47 +415,47 @@
 
     <!-- Desktop Sidebar Navigation (Tersembunyi di Mobile) -->
     <aside class="hidden md:flex md:flex-col md:w-64 md:shrink-0">
-      <div class="sticky top-6 bg-white border border-[#E6E3D8] rounded-[24px] p-5 shadow-sm space-y-6">
+      <div class="sticky top-6 bg-white border border-[#E0ECE6] rounded-[24px] p-5 shadow-sm space-y-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-[#36734E] text-white flex items-center justify-center shadow-sm shrink-0">
+          <div class="w-10 h-10 rounded-2xl bg-[#07875A] text-white flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
           <div>
-            <span class="font-extrabold text-base tracking-tight text-[#2A2823] block leading-tight">Turun Yuk</span>
-            <span id="sidebar-goal-badge" class="text-xs font-medium text-[#76736A]">83 → 75 kg</span>
+            <span class="font-extrabold text-base tracking-tight text-[#10231B] block leading-tight">Turun Yuk</span>
+            <span id="sidebar-goal-badge" class="text-xs font-medium text-[#5A6B64]">83 → 75 kg</span>
           </div>
         </div>
 
         <nav class="space-y-1.5" aria-label="Navigasi Utama Desktop">
-          <button type="button" id="desk-nav-beranda" onclick="switchTab('beranda')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold bg-[#E5EFE2] text-[#36734E] transition">
+          <button type="button" id="desk-nav-beranda" onclick="switchTab('beranda')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold bg-[#DFF7EA] text-[#07875A] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             <span>Beranda</span>
           </button>
 
-          <button type="button" id="desk-nav-progres" onclick="switchTab('progres')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
+          <button type="button" id="desk-nav-progres" onclick="switchTab('progres')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#5A6B64] hover:text-[#10231B] hover:bg-[#F4FAF7] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span>Progres</span>
           </button>
 
-          <button type="button" id="desk-nav-profil" onclick="switchTab('profil')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition">
+          <button type="button" id="desk-nav-profil" onclick="switchTab('profil')" class="touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#5A6B64] hover:text-[#10231B] hover:bg-[#F4FAF7] transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             <span>Profil</span>
           </button>
         </nav>
 
-        <button type="button" onclick="triggerHomePhotoScan()" class="touch-target w-full py-2.5 px-3.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+        <button type="button" onclick="triggerHomePhotoScan()" class="touch-target w-full py-2.5 px-3.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>Scan Foto Makanan</span>
         </button>
 
-        <div class="pt-4 border-t border-[#E6E3D8]">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#76736A] mb-1.5">Tanggal Aktif</p>
-          <div class="flex items-center justify-between bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-2.5 py-1.5">
-            <button type="button" onclick="shiftActiveDate(-1)" class="p-1.5 rounded-lg text-[#76736A] hover:text-[#2A2823]" title="Hari Sebelumnya">
+        <div class="pt-4 border-t border-[#E0ECE6]">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5A6B64] mb-1.5">Tanggal Aktif</p>
+          <div class="flex items-center justify-between bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-2.5 py-1.5">
+            <button type="button" onclick="shiftActiveDate(-1)" class="p-1.5 rounded-lg text-[#5A6B64] hover:text-[#10231B]" title="Hari Sebelumnya">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <span id="sidebar-date-label" class="text-xs font-bold text-[#2A2823]">-</span>
-            <button type="button" onclick="shiftActiveDate(1)" class="p-1.5 rounded-lg text-[#76736A] hover:text-[#2A2823]" title="Hari Berikutnya">
+            <span id="sidebar-date-label" class="text-xs font-bold text-[#10231B]">-</span>
+            <button type="button" onclick="shiftActiveDate(1)" class="p-1.5 rounded-lg text-[#5A6B64] hover:text-[#10231B]" title="Hari Berikutnya">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
@@ -455,47 +475,56 @@
         <!-- 1. HEADER PERSONAL (Bersih & Minimalis) -->
         <header class="flex items-center justify-between gap-3 pt-1 lg:col-span-12">
           <div class="min-w-0">
-            <p id="home-time-greeting" class="text-xs font-semibold text-[#76736A]">Selamat pagi</p>
-            <h1 id="home-user-title" class="text-xl sm:text-2xl font-extrabold text-[#2A2823] tracking-tight truncate">Ringkasan Hari Ini</h1>
-            <p id="home-active-date-display" class="text-xs font-medium text-[#36734E] mt-0.5">-</p>
+            <p id="home-time-greeting" class="text-xs font-semibold text-[#5A6B64]">Selamat pagi</p>
+            <h1 id="home-user-title" class="text-xl sm:text-2xl font-extrabold text-[#10231B] tracking-tight truncate">Ringkasan Hari Ini</h1>
+            <p id="home-active-date-display" class="hidden text-xs font-medium text-[#07875A] mt-0.5">-</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="jumpToTodayDate()" id="btn-home-today" class="touch-target px-3 py-2 rounded-xl bg-white border border-[#E6E3D8] text-xs font-bold text-[#36734E] hover:bg-[#E5EFE2] transition hidden">
+            <button type="button" onclick="jumpToTodayDate()" id="btn-home-today" class="touch-target px-3 py-2 rounded-xl bg-white border border-[#E0ECE6] text-xs font-bold text-[#07875A] hover:bg-[#DFF7EA] transition hidden">
               Hari Ini
             </button>
-            <button type="button" onclick="switchTab('profil')" aria-label="Profil &amp; pengaturan" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#36734E] hover:bg-[#E5EFE2] flex items-center justify-center transition">
+            <button type="button" onclick="switchTab('profil')" aria-label="Profil &amp; pengaturan" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#07875A] hover:bg-[#DFF7EA] flex items-center justify-center transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             </button>
           </div>
         </header>
 
-<!-- Weekly date strip -->
-        <div id="home-week-strip" class="lg:col-span-12 grid grid-cols-7 gap-1.5" role="group" aria-label="Pilih hari"></div>
+<!-- Navigator tanggal -->
+        <nav class="dnav lg:col-span-12" aria-label="Pilih tanggal">
+          <button type="button" class="dnav-arrow" onclick="shiftActiveDate(-1)" aria-label="Hari sebelumnya"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+          <button type="button" class="dnav-side" id="dnav-prev" onclick="shiftActiveDate(-1)"></button>
+          <div class="dnav-main" id="dnav-main" aria-live="polite" aria-atomic="true">
+            <span class="dnav-date"><b id="dnav-day"></b><span id="dnav-month"></span></span>
+            <span class="dnav-sub" id="dnav-sub"></span>
+          </div>
+          <button type="button" class="dnav-side" id="dnav-next" onclick="shiftActiveDate(1)"></button>
+          <button type="button" class="dnav-arrow" onclick="shiftActiveDate(1)" aria-label="Hari berikutnya"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+        </nav>
 
         <div class="contents lg:flex lg:flex-col lg:gap-4 lg:col-span-7">
         <!-- 2b. KARTU RING HARIAN -->
         <div class="card-main space-y-3" id="home-rings-card">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Ring Harian</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Ring Harian</p>
           <div id="home-rings-svg" class="mx-auto w-full" style="max-width:196px"></div>
           <div class="grid grid-cols-3 gap-1 pt-1">
             <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0">
-              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#76736A]"><span id="home-rings-dot-cal" class="inline-block w-2 h-2 rounded-full bg-[#36734E]"></span>Kalori</span>
-              <span id="home-rings-val-cal" class="block text-xl font-extrabold text-[#2A2823] tabular-nums leading-tight mt-0.5">0</span>
-              <span id="home-rings-tgt-cal" class="block text-[11px] text-[#76736A] tabular-nums">/0 kkal</span>
+              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5A6B64]"><span id="home-rings-dot-cal" class="inline-block w-2 h-2 rounded-full bg-[#07875A]"></span>Kalori</span>
+              <span id="home-rings-val-cal" class="block text-xl font-extrabold text-[#10231B] tabular-nums leading-tight mt-0.5">0</span>
+              <span id="home-rings-tgt-cal" class="block text-[11px] text-[#5A6B64] tabular-nums">/0 kkal</span>
             </button>
-            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0 border-l border-r border-[#E6E3D8]">
-              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#76736A]"><span id="home-rings-dot-prot" class="inline-block w-2 h-2 rounded-full bg-[#36734E]"></span>Protein</span>
-              <span id="home-rings-val-prot" class="block text-xl font-extrabold text-[#2A2823] tabular-nums leading-tight mt-0.5">0</span>
-              <span id="home-rings-tgt-prot" class="block text-[11px] text-[#76736A] tabular-nums">/0 g</span>
+            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0 border-l border-r border-[#E0ECE6]">
+              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5A6B64]"><span id="home-rings-dot-prot" class="inline-block w-2 h-2 rounded-full bg-[#07875A]"></span>Protein</span>
+              <span id="home-rings-val-prot" class="block text-xl font-extrabold text-[#10231B] tabular-nums leading-tight mt-0.5">0</span>
+              <span id="home-rings-tgt-prot" class="block text-[11px] text-[#5A6B64] tabular-nums">/0 g</span>
             </button>
             <button type="button" onclick="addWaterMl(250)" aria-label="Tambah 250 ml air" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0">
-              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#76736A]"><span id="home-rings-dot-water" class="inline-block w-2 h-2 rounded-full bg-[#36734E]"></span>Air</span>
-              <span id="home-rings-val-water" class="block text-xl font-extrabold text-[#2A2823] tabular-nums leading-tight mt-0.5">0</span>
-              <span id="home-rings-tgt-water" class="block text-[11px] text-[#76736A] tabular-nums">/0 ml</span>
+              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5A6B64]"><span id="home-rings-dot-water" class="inline-block w-2 h-2 rounded-full bg-[#07875A]"></span>Air</span>
+              <span id="home-rings-val-water" class="block text-xl font-extrabold text-[#10231B] tabular-nums leading-tight mt-0.5">0</span>
+              <span id="home-rings-tgt-water" class="block text-[11px] text-[#5A6B64] tabular-nums">/0 ml</span>
             </button>
           </div>
           <div class="flex items-center gap-2 pt-1" role="group" aria-label="Tambah minum air">
-            <button type="button" onclick="addWaterMl(-250)" aria-label="Kurangi 250 ml" class="touch-target w-11 shrink-0 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-extrabold text-lg leading-none transition">−</button>
+            <button type="button" onclick="addWaterMl(-250)" aria-label="Kurangi 250 ml" class="touch-target w-11 shrink-0 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-extrabold text-lg leading-none transition">−</button>
             <button type="button" onclick="addWaterMl(250)" class="touch-target flex-1 py-2.5 rounded-xl bg-[#1B7FAE] hover:bg-[#166A92] text-white font-bold text-sm transition">+ 1 gelas · 250 ml</button>
             <button type="button" onclick="addWaterMl(500)" class="touch-target px-4 py-2.5 rounded-xl bg-[#E3F3FA] hover:bg-[#CDE8F5] text-[#17719A] font-bold text-sm transition">+ 500</button>
           </div>
@@ -504,12 +533,12 @@
         <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
         <div id="home-quick-drop-card" class="card-main p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#2A2823]">Catat Instan</span>
-            <span class="text-[11px] text-[#76736A]">Tulis singkat, periksa, lalu simpan</span>
+            <span class="text-xs font-extrabold text-[#10231B]">Catat Instan</span>
+            <span class="text-[11px] text-[#5A6B64]">Tulis singkat, periksa, lalu simpan</span>
           </div>
           <div class="flex items-end gap-2">
-            <textarea id="home-quick-drop-input" rows="1" oninput="autoGrowQuickDrop(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: nasi ayam, lari 3 km, BB 82.4 jam 6 pagi" class="touch-target flex-1 min-w-0 resize-none overflow-hidden leading-snug bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white"></textarea>
-            <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">
+            <textarea id="home-quick-drop-input" rows="1" oninput="autoGrowQuickDrop(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: nasi ayam, lari 3 km, BB 82.4 jam 6 pagi" class="touch-target flex-1 min-w-0 resize-none overflow-hidden leading-snug bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white"></textarea>
+            <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs sm:text-sm shrink-0 transition">
               Catat
             </button>
           </div>
@@ -519,8 +548,8 @@
         <!-- 3b. GARIS WAKTU MAKAN -->
         <div class="card-main space-y-3">
           <div class="flex items-baseline justify-between gap-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Timeline Makan</p>
-            <span id="home-meal-timeline-sub" class="text-[11px] text-[#76736A]"></span>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Timeline Makan</p>
+            <span id="home-meal-timeline-sub" class="text-[11px] text-[#5A6B64]"></span>
           </div>
           <div id="home-meal-timeline"></div>
         </div>
@@ -528,8 +557,8 @@
         <!-- OLAHRAGA (muncul hanya jika ada) -->
         <div id="home-activity-card" class="hidden card-main !py-3 space-y-2">
           <div class="flex items-center justify-between">
-            <p class="text-xs font-bold text-[#76736A]">Olahraga</p>
-            <span id="home-act-total" class="text-[11px] font-bold text-[#36734E]"></span>
+            <p class="text-xs font-bold text-[#5A6B64]">Olahraga</p>
+            <span id="home-act-total" class="text-[11px] font-bold text-[#07875A]"></span>
           </div>
           <div id="home-activities" class="space-y-1.5"></div>
         </div>
@@ -541,31 +570,31 @@
         <div class="card-main space-y-4" id="home-weight-card">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-bold text-[#76736A]">Timbangan</p>
+              <p class="text-xs font-bold text-[#5A6B64]">Timbangan</p>
               <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="hero-current-weight" class="text-4xl font-extrabold text-[#2A2823] tabular-nums">83.0</span>
-                <span class="text-sm font-bold text-[#76736A]">kg</span>
+                <span id="hero-current-weight" class="text-4xl font-extrabold text-[#10231B] tabular-nums">83.0</span>
+                <span class="text-sm font-bold text-[#5A6B64]">kg</span>
               </div>
-              <p id="hero-weight-badge" class="text-[11px] font-semibold text-[#76736A] mt-0.5">Rata-rata 7H</p>
+              <p id="hero-weight-badge" class="text-[11px] font-semibold text-[#5A6B64] mt-0.5">Rata-rata 7H</p>
             </div>
             <div class="text-right">
-              <p class="text-[11px] font-semibold text-[#76736A]">Menuju target</p>
-              <p id="hero-diff-target" class="text-sm font-extrabold text-[#36734E] mt-1">8.0 kg lagi</p>
+              <p class="text-[11px] font-semibold text-[#5A6B64]">Menuju target</p>
+              <p id="hero-diff-target" class="text-sm font-extrabold text-[#07875A] mt-1">8.0 kg lagi</p>
             </div>
           </div>
           <div id="home-weighins" class="flex flex-wrap gap-2"></div>
-          <button type="button" onclick="openWeighModal()" class="touch-target w-full py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          <button type="button" onclick="openWeighModal()" class="touch-target w-full py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm flex items-center justify-center gap-2 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
             Timbang
           </button>
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-[#76736A]">
-              <span>Awal <span id="hero-start-weight" class="text-[#2A2823] font-bold">83.0 kg</span></span>
-              <span id="hero-progress-pct" class="text-[#36734E] font-extrabold">0%</span>
-              <span>Target <span id="hero-goal-weight" class="text-[#2A2823] font-bold">75.0 kg</span></span>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#5A6B64]">
+              <span>Awal <span id="hero-start-weight" class="text-[#10231B] font-bold">83.0 kg</span></span>
+              <span id="hero-progress-pct" class="text-[#07875A] font-extrabold">0%</span>
+              <span>Target <span id="hero-goal-weight" class="text-[#10231B] font-bold">75.0 kg</span></span>
             </div>
-            <div class="w-full h-2.5 bg-[#E5EFE2] rounded-full overflow-hidden">
-              <div id="hero-progress-bar" class="h-full bg-[#36734E] rounded-full transition-all duration-500" style="width: 0%"></div>
+            <div class="w-full h-2.5 bg-[#DFF7EA] rounded-full overflow-hidden">
+              <div id="hero-progress-bar" class="h-full bg-[#07875A] rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -580,13 +609,13 @@
       <section id="tab-scan" class="hidden space-y-4 tab-fade">
 
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Scan Makanan</h2>
-          <p class="text-xs text-[#76736A] mt-0.5">Foto atau pilih gambar makananmu, AI hitung perkiraan kalori &amp; protein.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Scan Makanan</h2>
+          <p class="text-xs text-[#5A6B64] mt-0.5">Foto atau pilih gambar makananmu, AI hitung perkiraan kalori &amp; protein.</p>
         </div>
 
         <!-- Panel Kamera (Viewfinder + Shutter + Galeri) -->
         <div id="scan-camera-panel" class="space-y-4">
-          <div class="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-[#2A2823] aspect-[3/4] max-h-[60vh] shadow-sm">
+          <div class="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-[#10231B] aspect-[3/4] max-h-[60vh] shadow-sm">
             <video id="scan-video" class="absolute inset-0 w-full h-full object-cover" autoplay playsinline muted></video>
 
             <div class="absolute inset-6 pointer-events-none" aria-hidden="true">
@@ -597,7 +626,7 @@
             </div>
             <p class="absolute bottom-3 inset-x-0 text-center pointer-events-none"><span class="inline-block px-3 py-1 rounded-full bg-black/35 text-[11px] font-semibold text-white">Pastikan cahaya terang dan makanan di dalam bingkai</span></p>
 
-            <div id="scan-cam-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-8 gap-2 bg-[#2A2823]">
+            <div id="scan-cam-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-8 gap-2 bg-[#10231B]">
               <svg class="w-10 h-10 text-white/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               <p class="text-sm font-bold text-white">Pratinjau kamera tidak tersedia</p>
               <p class="text-xs text-white/70 leading-relaxed">Tekan Shutter untuk membuka kamera bawaan HP, atau pilih foto lewat tombol galeri.</p>
@@ -608,40 +637,40 @@
 
           <div class="grid grid-cols-3 items-center max-w-md mx-auto px-4">
             <div class="flex justify-start">
-              <button type="button" onclick="openScanGallery()" aria-label="Pilih foto dari galeri" class="touch-target w-14 h-14 rounded-2xl bg-white border border-[#E6E3D8] text-[#36734E] hover:bg-[#F0EEE6] active:scale-95 flex items-center justify-center shadow-sm transition">
+              <button type="button" onclick="openScanGallery()" aria-label="Pilih foto dari galeri" class="touch-target w-14 h-14 rounded-2xl bg-white border border-[#E0ECE6] text-[#07875A] hover:bg-[#F4FAF7] active:scale-95 flex items-center justify-center shadow-sm transition">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               </button>
             </div>
             <div class="flex justify-center">
-              <button type="button" onclick="captureScanPhoto()" aria-label="Shutter: ambil foto makanan" class="w-20 h-20 rounded-full bg-white ring-4 ring-[#36734E] active:scale-95 transition flex items-center justify-center shadow-md">
-                <span class="w-[60px] h-[60px] rounded-full bg-[#36734E]"></span>
+              <button type="button" onclick="captureScanPhoto()" aria-label="Shutter: ambil foto makanan" class="w-20 h-20 rounded-full bg-white ring-4 ring-[#07875A] active:scale-95 transition flex items-center justify-center shadow-md">
+                <span class="w-[60px] h-[60px] rounded-full bg-[#07875A]"></span>
               </button>
             </div>
             <div></div>
           </div>
-          <p class="text-center text-[11px] text-[#76736A]">Shutter untuk foto langsung &bull; ikon gambar untuk pilih dari galeri</p>
+          <p class="text-center text-[11px] text-[#5A6B64]">Shutter untuk foto langsung &bull; ikon gambar untuk pilih dari galeri</p>
 
           <input type="file" id="ai-food-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiFoodScan(event)" />
           <input type="file" id="ai-food-gallery-input" accept="image/*" class="hidden" onchange="handleAiFoodScan(event)" />
         </div>
 
         <!-- Loading Scan AI -->
-        <div id="ai-scan-loading" class="hidden p-3.5 rounded-xl bg-white border border-[#E6E3D8] flex items-center gap-3">
-          <div class="w-6 h-6 rounded-full border-2 border-[#36734E] border-t-transparent spinner-ring shrink-0"></div>
+        <div id="ai-scan-loading" class="hidden p-3.5 rounded-xl bg-white border border-[#E0ECE6] flex items-center gap-3">
+          <div class="w-6 h-6 rounded-full border-2 border-[#07875A] border-t-transparent spinner-ring shrink-0"></div>
           <div class="text-xs">
-            <p class="font-bold text-[#2A2823]">Menganalisis foto makanan...</p>
-            <p class="text-[#76736A] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
+            <p class="font-bold text-[#10231B]">Menganalisis foto makanan...</p>
+            <p class="text-[#5A6B64] mt-0.5">Menghitung perkiraan porsi, kalori, dan protein.</p>
           </div>
-          <button type="button" onclick="cancelAiScan()" class="touch-target ml-auto shrink-0 px-3 py-1.5 rounded-lg bg-[#F0EEE6] border border-[#E6E3D8] text-xs font-bold text-[#2A2823] hover:bg-[#E5EFE2] transition">Batal</button>
+          <button type="button" onclick="cancelAiScan()" class="touch-target ml-auto shrink-0 px-3 py-1.5 rounded-lg bg-[#F4FAF7] border border-[#E0ECE6] text-xs font-bold text-[#10231B] hover:bg-[#DFF7EA] transition">Batal</button>
         </div>
 
         <!-- Hasil Scan AI: periksa & edit dulu sebelum disimpan (sama seperti Catat Instan) -->
         <div id="ai-preview-card" class="hidden card-main space-y-3 tab-fade">
           <div class="flex items-start gap-3">
-            <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E6E3D8] shrink-0" />
+            <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E0ECE6] shrink-0" />
             <div class="flex-1 min-w-0">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E5EFE2] text-[#36734E]">Hasil Scan AI</span>
-              <p id="ai-preview-note" class="text-xs text-[#76736A] mt-1.5 leading-relaxed"></p>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#DFF7EA] text-[#07875A]">Hasil Scan AI</span>
+              <p id="ai-preview-note" class="text-xs text-[#5A6B64] mt-1.5 leading-relaxed"></p>
             </div>
           </div>
           <div id="ai-review-box"></div>
@@ -658,27 +687,27 @@
         <!-- 1. RINGKASAN PERJALANAN (4 Metric Card) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:col-span-12">
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#76736A]">Berat Awal</p>
-            <p id="prog-start-weight" class="text-lg sm:text-xl font-extrabold text-[#2A2823] mt-1">83.0 kg</p>
-            <p class="text-[11px] text-[#76736A] mt-0.5">Titik mulai</p>
+            <p class="text-[11px] font-semibold text-[#5A6B64]">Berat Awal</p>
+            <p id="prog-start-weight" class="text-lg sm:text-xl font-extrabold text-[#10231B] mt-1">83.0 kg</p>
+            <p class="text-[11px] text-[#5A6B64] mt-0.5">Titik mulai</p>
           </div>
 
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#76736A]">Rata-Rata 7 Hari</p>
-            <p id="kpi-avg7" class="text-lg sm:text-xl font-extrabold text-[#36734E] mt-1">83.0 <span class="text-xs font-normal text-[#76736A]">kg</span></p>
-            <p class="text-[11px] text-[#76736A] mt-0.5">Tren stabil</p>
+            <p class="text-[11px] font-semibold text-[#5A6B64]">Rata-Rata 7 Hari</p>
+            <p id="kpi-avg7" class="text-lg sm:text-xl font-extrabold text-[#07875A] mt-1">83.0 <span class="text-xs font-normal text-[#5A6B64]">kg</span></p>
+            <p class="text-[11px] text-[#5A6B64] mt-0.5">Tren stabil</p>
           </div>
 
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#76736A]">Target Akhir</p>
-            <p id="prog-target-weight" class="text-lg sm:text-xl font-extrabold text-[#2A2823] mt-1">75.0 kg</p>
-            <p id="prog-rem-badge" class="text-[11px] text-[#36734E] font-semibold mt-0.5">Sisa 8.0 kg</p>
+            <p class="text-[11px] font-semibold text-[#5A6B64]">Target Akhir</p>
+            <p id="prog-target-weight" class="text-lg sm:text-xl font-extrabold text-[#10231B] mt-1">75.0 kg</p>
+            <p id="prog-rem-badge" class="text-[11px] text-[#07875A] font-semibold mt-0.5">Sisa 8.0 kg</p>
           </div>
 
           <div class="card-secondary">
-            <p class="text-[11px] font-semibold text-[#76736A]">Total Perubahan</p>
-            <p id="kpi-lost-so-far" class="text-lg sm:text-xl font-extrabold text-[#36734E] mt-1">0.0 kg</p>
-            <p class="text-[11px] text-[#76736A] mt-0.5">Dari berat awal</p>
+            <p class="text-[11px] font-semibold text-[#5A6B64]">Total Perubahan</p>
+            <p id="kpi-lost-so-far" class="text-lg sm:text-xl font-extrabold text-[#07875A] mt-1">0.0 kg</p>
+            <p class="text-[11px] text-[#5A6B64] mt-0.5">Dari berat awal</p>
           </div>
         </div>
 
@@ -686,33 +715,33 @@
         <div class="card-main space-y-3.5 lg:col-span-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Grafik Tren Berat Badan</h2>
-              <p class="text-xs text-[#76736A]">Ketuk titik pada grafik untuk melihat detail catatan tanggal tersebut.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Grafik Tren Berat Badan</h2>
+              <p class="text-xs text-[#5A6B64]">Ketuk titik pada grafik untuk melihat detail catatan tanggal tersebut.</p>
             </div>
 
-            <div class="inline-flex bg-[#F0EEE6] p-1 rounded-xl border border-[#E6E3D8] self-start">
-              <button type="button" id="range-btn-7" onclick="setChartRange('7')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">7 Hari</button>
-              <button type="button" id="range-btn-14" onclick="setChartRange('14')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">14 Hari</button>
-              <button type="button" id="range-btn-30" onclick="setChartRange('30')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">30 Hari</button>
-              <button type="button" id="range-btn-all" onclick="setChartRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition">Semua</button>
+            <div class="inline-flex bg-[#F4FAF7] p-1 rounded-xl border border-[#E0ECE6] self-start">
+              <button type="button" id="range-btn-7" onclick="setChartRange('7')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5A6B64] hover:text-[#10231B] transition">7 Hari</button>
+              <button type="button" id="range-btn-14" onclick="setChartRange('14')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5A6B64] hover:text-[#10231B] transition">14 Hari</button>
+              <button type="button" id="range-btn-30" onclick="setChartRange('30')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5A6B64] hover:text-[#10231B] transition">30 Hari</button>
+              <button type="button" id="range-btn-all" onclick="setChartRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#07875A] text-white transition">Semua</button>
             </div>
           </div>
 
           <!-- Legenda -->
-          <div class="flex flex-wrap items-center gap-4 text-xs text-[#2A2823] bg-[#F0EEE6] px-3.5 py-2 rounded-xl">
-            <span class="flex items-center gap-1.5 font-medium"><span class="w-4 h-0.5 border-t-2 border-dashed border-[#D69A50] inline-block"></span> Garis Proyeksi</span>
-            <span class="flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-[#8AB89A] inline-block"></span> BB Harian</span>
-            <span class="flex items-center gap-1.5 font-bold text-[#36734E]"><span class="w-4 h-0.5 bg-[#36734E] inline-block"></span> Rata-Rata 7 Hari</span>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[#10231B] bg-[#F4FAF7] px-3.5 py-2 rounded-xl">
+            <span class="flex items-center gap-1.5 font-medium"><span class="w-4 h-0.5 border-t-2 border-dashed border-[#F08C00] inline-block"></span> Garis Proyeksi</span>
+            <span class="flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-[#5FD3A0] inline-block"></span> BB Harian</span>
+            <span class="flex items-center gap-1.5 font-bold text-[#07875A]"><span class="w-4 h-0.5 bg-[#07875A] inline-block"></span> Rata-Rata 7 Hari</span>
           </div>
 
-          <div id="progress-chart-container" class="relative w-full bg-[#F0EEE6]/70 border border-[#E6E3D8] rounded-2xl p-2 sm:p-3 select-none">
+          <div id="progress-chart-container" class="relative w-full bg-[#F4FAF7]/70 border border-[#E0ECE6] rounded-2xl p-2 sm:p-3 select-none">
             <svg id="progress-svg-chart" class="w-full h-60 sm:h-72 block overflow-visible"></svg>
-            <div id="svg-chart-tooltip" class="hidden absolute z-20 pointer-events-none bg-white border border-[#E6E3D8] rounded-2xl px-3.5 py-2.5 shadow-xl text-xs min-w-[180px]">
-              <p id="stt-date" class="font-extrabold text-[#2A2823] border-b border-[#E6E3D8] pb-1 mb-1.5">Tanggal</p>
+            <div id="svg-chart-tooltip" class="hidden absolute z-20 pointer-events-none bg-white border border-[#E0ECE6] rounded-2xl px-3.5 py-2.5 shadow-xl text-xs min-w-[180px]">
+              <p id="stt-date" class="font-extrabold text-[#10231B] border-b border-[#E0ECE6] pb-1 mb-1.5">Tanggal</p>
               <div class="space-y-1">
-                <p class="flex justify-between gap-3"><span class="text-[#76736A]">BB Harian:</span> <span id="stt-daily" class="font-bold text-[#2A2823]">-</span></p>
-                <p class="flex justify-between gap-3"><span class="text-[#76736A]">Rata-Rata 7H:</span> <span id="stt-avg7" class="font-extrabold text-[#36734E]">-</span></p>
-                <p class="flex justify-between gap-3"><span class="text-[#76736A]">Proyeksi:</span> <span id="stt-proj" class="font-bold text-[#D69A50]">-</span></p>
+                <p class="flex justify-between gap-3"><span class="text-[#5A6B64]">BB Harian:</span> <span id="stt-daily" class="font-bold text-[#10231B]">-</span></p>
+                <p class="flex justify-between gap-3"><span class="text-[#5A6B64]">Rata-Rata 7H:</span> <span id="stt-avg7" class="font-extrabold text-[#07875A]">-</span></p>
+                <p class="flex justify-between gap-3"><span class="text-[#5A6B64]">Proyeksi:</span> <span id="stt-proj" class="font-bold text-[#F08C00]">-</span></p>
               </div>
             </div>
           </div>
@@ -722,18 +751,18 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 lg:col-span-5">
           <!-- Laju Perubahan -->
           <div class="card-main space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Laju Perubahan</p>
-            <p id="kpi-actual-rate" class="text-2xl font-extrabold text-[#2A2823]">0.00 <span class="text-xs font-normal text-[#76736A]">kg/minggu</span></p>
-            <p id="kpi-target-rate" class="text-xs font-semibold text-[#36734E]">Rencana target: -0.67 kg/minggu</p>
-            <p id="rate-interpretation" class="text-xs text-[#76736A] pt-1 leading-relaxed">Catat minimal 2 hari untuk melihat laju perubahan mingguan.</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Laju Perubahan</p>
+            <p id="kpi-actual-rate" class="text-2xl font-extrabold text-[#10231B]">0.00 <span class="text-xs font-normal text-[#5A6B64]">kg/minggu</span></p>
+            <p id="kpi-target-rate" class="text-xs font-semibold text-[#07875A]">Rencana target: -0.67 kg/minggu</p>
+            <p id="rate-interpretation" class="text-xs text-[#5A6B64] pt-1 leading-relaxed">Catat minimal 2 hari untuk melihat laju perubahan mingguan.</p>
           </div>
 
           <!-- Estimasi Target -->
           <div class="card-main space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Perkiraan Waktu Target</p>
-            <p id="kpi-eta-date" class="text-xl sm:text-2xl font-extrabold text-[#2A2823]">-</p>
-            <p id="kpi-eta-sub" class="text-xs font-semibold text-[#36734E]">Berdasarkan tren saat ini</p>
-            <p class="text-xs text-[#76736A] pt-1 leading-relaxed">Ini adalah perkiraan dinamis yang menyesuaikan dengan konsistensi mingguanmu.</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Perkiraan Waktu Target</p>
+            <p id="kpi-eta-date" class="text-xl sm:text-2xl font-extrabold text-[#10231B]">-</p>
+            <p id="kpi-eta-sub" class="text-xs font-semibold text-[#07875A]">Berdasarkan tren saat ini</p>
+            <p class="text-xs text-[#5A6B64] pt-1 leading-relaxed">Ini adalah perkiraan dinamis yang menyesuaikan dengan konsistensi mingguanmu.</p>
           </div>
         </div>
 
@@ -741,27 +770,27 @@
         <div class="card-main space-y-3.5 lg:col-span-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Kalender Konsistensi</h2>
-              <p class="text-xs text-[#76736A]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#36734E]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Hari konsisten = makan tercatat dan tidak melewati batas kalori. Ketuk tanggal untuk membuka catatan.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Kalender Konsistensi</h2>
+              <p class="text-xs text-[#5A6B64]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#07875A]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Hari konsisten = makan tercatat dan tidak melewati batas kalori. Ketuk tanggal untuk membuka catatan.</p>
             </div>
-            <div class="flex items-center gap-3 text-xs text-[#76736A]">
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F0EEE6] border border-[#E6E3D8] inline-block"></span> Kosong</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#C6DF8A]/60 border border-[#C6DF8A] inline-block"></span> Mulai</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#36734E] inline-block"></span> Konsisten</span>
+            <div class="flex items-center gap-3 text-xs text-[#5A6B64]">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F4FAF7] border border-[#E0ECE6] inline-block"></span> Kosong</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#A3E635]/60 border border-[#A3E635] inline-block"></span> Mulai</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#07875A] inline-block"></span> Konsisten</span>
             </div>
           </div>
 
           <div id="consistency-heatmap-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Diisi via JS -->
           </div>
-          <button type="button" id="btn-heatmap-toggle" onclick="toggleHeatmapWeeks()" class="touch-target hidden w-full py-2.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#36734E] text-xs font-bold transition"></button>
+          <button type="button" id="btn-heatmap-toggle" onclick="toggleHeatmapWeeks()" class="touch-target hidden w-full py-2.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#07875A] text-xs font-bold transition"></button>
         </div>
 
         <!-- 6. KALORI 14 HARI -->
         <div class="card-main space-y-3 lg:col-span-5">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Kalori 14 Hari</h2>
-            <p id="cal-chart-sub" class="text-xs text-[#76736A] mt-0.5"></p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Kalori 14 Hari</h2>
+            <p id="cal-chart-sub" class="text-xs text-[#5A6B64] mt-0.5"></p>
           </div>
           <div id="cal-chart"></div>
         </div>
@@ -779,7 +808,7 @@
         <!-- 0. RINGKASAN PROFIL & TARGET TUBUH -->
         <div id="profile-summary-card" class="card-hero">
           <div class="flex items-center gap-3.5">
-            <div id="ps-avatar" class="w-14 h-14 rounded-2xl bg-[#C6DF8A] text-[#2A2823] flex items-center justify-center text-2xl font-extrabold shrink-0">T</div>
+            <div id="ps-avatar" class="w-14 h-14 rounded-2xl bg-[#A3E635] text-[#10231B] flex items-center justify-center text-2xl font-extrabold shrink-0">T</div>
             <div class="min-w-0">
               <p id="ps-name" class="text-lg font-extrabold truncate">Pengguna</p>
               <p id="ps-goal" class="text-xs text-white/80 tabular-nums">83.0 → 75.0 kg</p>
@@ -793,45 +822,45 @@
         </div>
 
         <!-- PEMILIH KELOMPOK -->
-        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-white border border-[#E6E3D8] rounded-2xl" role="tablist" aria-label="Kelompok pengaturan">
-          <button type="button" role="tab" data-pgroup-btn="target" onclick="switchProfilGroup('target')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E5EFE2] text-[#36734E] transition">Target</button>
-          <button type="button" role="tab" data-pgroup-btn="pengingat" onclick="switchProfilGroup('pengingat')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#76736A] hover:text-[#2A2823] transition">Pengingat</button>
-          <button type="button" role="tab" data-pgroup-btn="lanjutan" onclick="switchProfilGroup('lanjutan')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#76736A] hover:text-[#2A2823] transition">Lanjutan</button>
+        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-white border border-[#E0ECE6] rounded-2xl" role="tablist" aria-label="Kelompok pengaturan">
+          <button type="button" role="tab" data-pgroup-btn="target" onclick="switchProfilGroup('target')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#DFF7EA] text-[#07875A] transition">Target</button>
+          <button type="button" role="tab" data-pgroup-btn="pengingat" onclick="switchProfilGroup('pengingat')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#5A6B64] hover:text-[#10231B] transition">Pengingat</button>
+          <button type="button" role="tab" data-pgroup-btn="lanjutan" onclick="switchProfilGroup('lanjutan')" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#5A6B64] hover:text-[#10231B] transition">Lanjutan</button>
         </div>
 
         <!-- 1. PROFIL & PENGATURAN TUBUH -->
         <div id="body-card" data-pgroup="target" class="card-main space-y-4">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Profil & Pengaturan Tubuh</h2>
-            <p class="text-xs text-[#76736A] mt-0.5">Digunakan untuk menghitung umur otomatis, kebutuhan kalori harian (maintenance), dan protein yang pas.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Profil & Pengaturan Tubuh</h2>
+            <p class="text-xs text-[#5A6B64] mt-0.5">Digunakan untuk menghitung umur otomatis, kebutuhan kalori harian (maintenance), dan protein yang pas.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="sm:col-span-2">
-              <label for="cust-name" class="block text-xs font-bold text-[#2A2823] mb-1">Nama Panggilan</label>
-              <input type="text" id="cust-name" placeholder="Nama kamu" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+              <label for="cust-name" class="block text-xs font-bold text-[#10231B] mb-1">Nama Panggilan</label>
+              <input type="text" id="cust-name" placeholder="Nama kamu" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
             </div>
             <div>
-              <label for="body-sex" class="block text-xs font-bold text-[#2A2823] mb-1">Jenis Kelamin</label>
-              <select id="body-sex" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]">
+              <label for="body-sex" class="block text-xs font-bold text-[#10231B] mb-1">Jenis Kelamin</label>
+              <select id="body-sex" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]">
                 <option value="">Pilih...</option>
                 <option value="L">Laki-laki</option>
                 <option value="P">Perempuan</option>
               </select>
             </div>
             <div>
-              <label for="body-birthdate" class="block text-xs font-bold text-[#2A2823] mb-1">
-                Tanggal Lahir <span id="body-age-badge" class="text-[#36734E] font-extrabold ml-1"></span>
+              <label for="body-birthdate" class="block text-xs font-bold text-[#10231B] mb-1">
+                Tanggal Lahir <span id="body-age-badge" class="text-[#07875A] font-extrabold ml-1"></span>
               </label>
-              <input id="body-birthdate" type="date" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <input id="body-birthdate" type="date" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#2A2823] mb-1">Tinggi Badan (cm)</label>
-              <input id="body-height" type="number" placeholder="Contoh: 170" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <label class="block text-xs font-bold text-[#10231B] mb-1">Tinggi Badan (cm)</label>
+              <input id="body-height" type="number" placeholder="Contoh: 170" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#2A2823] mb-1">Aktivitas Sehari-hari</label>
-              <select id="body-act" oninput="previewBody()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]">
+              <label class="block text-xs font-bold text-[#10231B] mb-1">Aktivitas Sehari-hari</label>
+              <select id="body-act" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]">
                 <option value="1.2">Jarang olahraga (banyak duduk)</option>
                 <option value="1.375">Olahraga ringan 1–3x/minggu</option>
                 <option value="1.55">Olahraga sedang 3–5x/minggu</option>
@@ -839,24 +868,24 @@
             </div>
           </div>
 
-          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#2A2823] cursor-pointer pt-1">
-            <input id="body-auto" type="checkbox" oninput="previewBody()" class="w-5 h-5 rounded accent-[#36734E]" />
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#10231B] cursor-pointer pt-1">
+            <input id="body-auto" type="checkbox" oninput="previewBody()" class="w-5 h-5 rounded accent-[#07875A]" />
             <span>Hitung target kalori, protein & air secara otomatis</span>
           </label>
 
           <div class="space-y-2 pt-1">
             <div class="flex items-baseline justify-between gap-2">
-              <label for="body-deficit" class="block text-xs font-bold text-[#2A2823]">Defisit Kalori Harian</label>
-              <span class="text-sm font-extrabold text-[#36734E] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
+              <label for="body-deficit" class="block text-xs font-bold text-[#10231B]">Defisit Kalori Harian</label>
+              <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
             </div>
             <input id="body-deficit" type="range" min="250" max="1000" step="50" value="650" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
-            <div class="flex justify-between text-[10px] font-semibold text-[#76736A]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
-            <div id="body-deficit-est" class="bg-[#E5EFE2]/70 border border-[#C6DF8A] rounded-xl px-3 py-2.5 text-xs text-[#2A2823] leading-relaxed"></div>
+            <div class="flex justify-between text-[10px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
+            <div id="body-deficit-est" class="bg-[#DFF7EA]/70 border border-[#A3E635] rounded-xl px-3 py-2.5 text-xs text-[#10231B] leading-relaxed"></div>
           </div>
 
-          <div id="body-result" class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 text-xs text-[#2A2823] leading-relaxed"></div>
+          <div id="body-result" class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3.5 text-xs text-[#10231B] leading-relaxed"></div>
 
-          <button type="button" onclick="saveBody()" class="touch-target w-full py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
+          <button type="button" onclick="saveBody()" class="touch-target w-full py-3 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
             Simpan Profil & Preferensi
           </button>
         </div>
@@ -865,42 +894,42 @@
         <div data-pgroup="target" class="card-main space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Target & Program</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Sesuaikan target berat badan, durasi minggu, dan batas nutrisi.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Target & Program</h2>
+              <p class="text-xs text-[#5A6B64] mt-0.5">Sesuaikan target berat badan, durasi minggu, dan batas nutrisi.</p>
             </div>
-            <button type="button" onclick="resetGoalsToDefault()" class="text-xs font-bold text-[#36734E] hover:underline">
+            <button type="button" onclick="resetGoalsToDefault()" class="text-xs font-bold text-[#07875A] hover:underline">
               Reset Rekomendasi
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div>
-              <label for="cust-start-date" class="block text-xs font-bold text-[#2A2823] mb-1">Tanggal Mulai</label>
-              <input type="date" id="cust-start-date" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-start-date" class="block text-xs font-bold text-[#10231B] mb-1">Tanggal Mulai</label>
+              <input type="date" id="cust-start-date" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label for="cust-weeks" class="block text-xs font-bold text-[#2A2823] mb-1">Durasi (Minggu)</label>
-              <input type="number" min="1" max="104" id="cust-weeks" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-weeks" class="block text-xs font-bold text-[#10231B] mb-1">Durasi (Minggu)</label>
+              <input type="number" min="1" max="104" id="cust-weeks" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label for="cust-start-weight" class="block text-xs font-bold text-[#2A2823] mb-1">Berat Awal (kg)</label>
-              <input type="number" step="0.1" id="cust-start-weight" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-start-weight" class="block text-xs font-bold text-[#10231B] mb-1">Berat Awal (kg)</label>
+              <input type="number" step="0.1" id="cust-start-weight" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label for="cust-target-weight" class="block text-xs font-bold text-[#2A2823] mb-1">Target Berat (kg)</label>
-              <input type="number" step="0.1" id="cust-target-weight" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-target-weight" class="block text-xs font-bold text-[#10231B] mb-1">Target Berat (kg)</label>
+              <input type="number" step="0.1" id="cust-target-weight" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label for="cust-calories" class="block text-xs font-bold text-[#2A2823] mb-1">Batas Kalori (kkal)</label>
-              <input type="number" step="25" id="cust-calories" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#2A2823] disabled:opacity-60 focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-calories" class="block text-xs font-bold text-[#10231B] mb-1">Batas Kalori (kkal)</label>
+              <input type="number" step="25" id="cust-calories" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label for="cust-protein" class="block text-xs font-bold text-[#2A2823] mb-1">Target Protein (g)</label>
-              <input type="number" step="5" id="cust-protein" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2.5 text-sm font-bold text-[#36734E] disabled:opacity-60 focus:outline-none focus:border-[#36734E]" />
+              <label for="cust-protein" class="block text-xs font-bold text-[#10231B] mb-1">Target Protein (g)</label>
+              <input type="number" step="5" id="cust-protein" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
             </div>
           </div>
 
-          <button type="button" onclick="saveCustomizationGoals()" class="touch-target w-full sm:w-auto px-6 py-3 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
+          <button type="button" onclick="saveCustomizationGoals()" class="touch-target w-full sm:w-auto px-6 py-3 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
             Simpan Target Program
           </button>
         </div>
@@ -911,51 +940,51 @@
         <div id="notif-settings-card" data-pgroup="pengingat" class="hidden card-main space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Notifikasi & Pengingat</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori. Minum (05.00–21.00) & timbang tetap masuk saat aplikasi tertutup.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Notifikasi & Pengingat</h2>
+              <p class="text-xs text-[#5A6B64] mt-0.5">Pengingat minum air, catat berat pagi, dan batas kalori. Minum (05.00–21.00) & timbang tetap masuk saat aplikasi tertutup.</p>
             </div>
-            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]">Izin Belum Dicek</span>
+            <span id="notif-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F4FAF7] text-[#5A6B64]">Izin Belum Dicek</span>
           </div>
 
-          <label class="flex items-center justify-between gap-3 bg-[#F0EEE6] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
+          <label class="flex items-center justify-between gap-3 bg-[#F4FAF7] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
             <div>
-              <p class="text-xs sm:text-sm font-bold text-[#2A2823]">Aktifkan Pengingat Otomatis</p>
-              <p class="text-[11px] text-[#76736A]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
+              <p class="text-xs sm:text-sm font-bold text-[#10231B]">Aktifkan Pengingat Otomatis</p>
+              <p class="text-[11px] text-[#5A6B64]">Meminta izin notifikasi browser/HP & mengecek pengingat berkala.</p>
             </div>
-            <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
+            <input type="checkbox" id="notif-enabled" onchange="toggleNotificationsEnabled()" class="w-5 h-5 rounded accent-[#07875A] shrink-0" />
           </label>
 
-          <label class="flex items-center justify-between gap-3 bg-[#F0EEE6] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
+          <label class="flex items-center justify-between gap-3 bg-[#F4FAF7] rounded-2xl px-3.5 py-2.5 cursor-pointer select-none">
             <div>
-              <p class="text-xs sm:text-sm font-bold text-[#2A2823]">Notifikasi Progres Harian</p>
-              <p class="text-[11px] text-[#76736A]">Satu notifikasi senyap di panel HP: sisa jatah kalori, timer makan terakhir, dan berat. Diperbarui tiap kamu mencatat.</p>
+              <p class="text-xs sm:text-sm font-bold text-[#10231B]">Notifikasi Progres Harian</p>
+              <p class="text-[11px] text-[#5A6B64]">Satu notifikasi senyap di panel HP: sisa jatah kalori, timer makan terakhir, dan berat. Diperbarui tiap kamu mencatat.</p>
             </div>
-            <input type="checkbox" id="notif-progress" onchange="toggleProgressNotification()" class="w-5 h-5 rounded accent-[#36734E] shrink-0" />
+            <input type="checkbox" id="notif-progress" onchange="toggleProgressNotification()" class="w-5 h-5 rounded accent-[#07875A] shrink-0" />
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label for="notif-water-interval" class="block text-xs font-bold text-[#2A2823] mb-1">Pengingat Minum (menit)</label>
-              <input type="number" id="notif-water-interval" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 90" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <p class="text-[11px] text-[#76736A] mt-1">Isi 0 untuk menonaktifkan.</p>
+              <label for="notif-water-interval" class="block text-xs font-bold text-[#10231B] mb-1">Pengingat Minum (menit)</label>
+              <input type="number" id="notif-water-interval" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 90" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2 text-xs font-bold text-[#10231B] focus:outline-none focus:border-[#07875A]" />
+              <p class="text-[11px] text-[#5A6B64] mt-1">Isi 0 untuk menonaktifkan.</p>
             </div>
             <div>
-              <label for="notif-weight-hour" class="block text-xs font-bold text-[#2A2823] mb-1">Jam Ingat Timbang</label>
-              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+              <label for="notif-weight-hour" class="block text-xs font-bold text-[#10231B] mb-1">Jam Ingat Timbang</label>
+              <input type="time" id="notif-weight-hour" onchange="saveNotificationPrefs()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2 text-xs font-bold text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
             <div>
-              <label for="notif-progress-refresh" class="block text-xs font-bold text-[#2A2823] mb-1">Segarkan Notif Progres (menit)</label>
-              <input type="number" id="notif-progress-refresh" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 15" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-xs font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <p class="text-[11px] text-[#76736A] mt-1">0 = hanya saat kamu mencatat.</p>
+              <label for="notif-progress-refresh" class="block text-xs font-bold text-[#10231B] mb-1">Segarkan Notif Progres (menit)</label>
+              <input type="number" id="notif-progress-refresh" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 15" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2 text-xs font-bold text-[#10231B] focus:outline-none focus:border-[#07875A]" />
+              <p class="text-[11px] text-[#5A6B64] mt-1">0 = hanya saat kamu mencatat.</p>
             </div>
             <div class="flex items-start sm:pt-[22px]">
-              <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition">
+              <button type="button" onclick="sendTestNotification()" class="touch-target w-full py-2.5 px-3 rounded-xl bg-[#DFF7EA] hover:bg-[#C9F0DB] text-[#07875A] font-bold text-xs transition">
                 Uji Notifikasi
               </button>
             </div>
           </div>
 
-          <p class="text-[11px] text-[#76736A] leading-relaxed">
+          <p class="text-[11px] text-[#5A6B64] leading-relaxed">
             Catatan: peringatan kalori & notifikasi progres hanya diperbarui saat aplikasi terbuka. Alert di dalam aplikasi tetap muncul otomatis jika ada pengingat penting.
           </p>
         </div>
@@ -966,34 +995,34 @@
         <details open data-pgroup="lanjutan" class="hidden card-main group">
           <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
-              <h2 class="text-base font-extrabold text-[#2A2823]">Pengaturan Lanjutan &amp; Cadangan Data</h2>
-              <p class="text-xs text-[#76736A] mt-0.5">Koneksi AI Gemini, Export/Import JSON, dan reset data perangkat.</p>
+              <h2 class="text-base font-extrabold text-[#10231B]">Pengaturan Lanjutan &amp; Cadangan Data</h2>
+              <p class="text-xs text-[#5A6B64] mt-0.5">Koneksi AI Gemini, Export/Import JSON, dan reset data perangkat.</p>
             </div>
-            <div class="w-9 h-9 rounded-xl bg-[#F0EEE6] flex items-center justify-center text-[#76736A] shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#F4FAF7] flex items-center justify-center text-[#5A6B64] shrink-0">
               <svg class="w-5 h-5 accordion-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
           </summary>
 
-          <div class="space-y-4 mt-4 pt-4 border-t border-[#E6E3D8]">
+          <div class="space-y-4 mt-4 pt-4 border-t border-[#E0ECE6]">
             <!-- AI Key -->
             <div class="space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs font-bold text-[#2A2823]">Koneksi AI (Gemini API Key)</p>
-                <span id="cust-apikey-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E]">Mode Bawaan</span>
+                <p class="text-xs font-bold text-[#10231B]">Koneksi AI (Gemini API Key)</p>
+                <span id="cust-apikey-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#DFF7EA] text-[#07875A]">Mode Bawaan</span>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input type="password" id="cust-gemini-key" placeholder="Tempel Gemini API Key (AIzaSy...)" class="touch-target flex-1 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2 text-xs font-mono text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
+                <input type="password" id="cust-gemini-key" placeholder="Tempel Gemini API Key (AIzaSy...)" class="touch-target flex-1 bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2 text-xs font-mono text-[#10231B] focus:outline-none focus:border-[#07875A]" />
                 <div class="grid grid-cols-4 sm:flex gap-1.5">
-                  <button type="button" onclick="toggleCustKeyVisibility()" id="btn-cust-key-vis" class="touch-target px-3 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] text-[#2A2823] text-xs font-bold transition">
+                  <button type="button" onclick="toggleCustKeyVisibility()" id="btn-cust-key-vis" class="touch-target px-3 py-2 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-xs font-bold transition">
                     Lihat
                   </button>
-                  <button type="button" onclick="testGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] text-xs font-bold transition">
+                  <button type="button" onclick="testGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#DFF7EA] hover:bg-[#C9F0DB] text-[#07875A] text-xs font-bold transition">
                     Tes
                   </button>
-                  <button type="button" onclick="saveCustGeminiKey()" class="touch-target px-3.5 py-2 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs transition">
+                  <button type="button" onclick="saveCustGeminiKey()" class="touch-target px-3.5 py-2 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs transition">
                     Simpan
                   </button>
-                  <button type="button" onclick="clearCustGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#F0EEE6] hover:bg-[#C76B65]/15 text-[#C76B65] text-xs font-bold transition">
+                  <button type="button" onclick="clearCustGeminiKey()" class="touch-target px-3 py-2 rounded-xl bg-[#F4FAF7] hover:bg-[#E5484D]/15 text-[#E5484D] text-xs font-bold transition">
                     Hapus
                   </button>
                 </div>
@@ -1001,29 +1030,29 @@
             </div>
 
             <!-- Export / Import / Demo / Reset -->
-            <div class="pt-3 border-t border-[#E6E3D8] space-y-3">
-              <p class="text-xs font-bold text-[#2A2823]">Cadangan &amp; Pemulihan Data</p>
+            <div class="pt-3 border-t border-[#E0ECE6] space-y-3">
+              <p class="text-xs font-bold text-[#10231B]">Cadangan &amp; Pemulihan Data</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" onclick="exportBackupJSON()" class="touch-target py-2.5 px-3 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] border border-[#E6E3D8] text-[#2A2823] font-bold text-xs transition flex items-center justify-center gap-1.5">
-                  <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <button type="button" onclick="exportBackupJSON()" class="touch-target py-2.5 px-3 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] border border-[#E0ECE6] text-[#10231B] font-bold text-xs transition flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#07875A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   Export JSON
                 </button>
 
-                <label class="touch-target py-2.5 px-3 rounded-xl bg-[#F0EEE6] hover:bg-[#E5EFE2] border border-[#E6E3D8] text-[#2A2823] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  <svg class="w-4 h-4 text-[#36734E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <label class="touch-target py-2.5 px-3 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] border border-[#E0ECE6] text-[#10231B] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                  <svg class="w-4 h-4 text-[#07875A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                   <span>Import JSON</span>
                   <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
                 </label>
 
-                <button type="button" onclick="loadDemoDataset()" class="touch-target py-2.5 px-3 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] font-bold text-xs transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="loadDemoDataset()" class="touch-target py-2.5 px-3 rounded-xl bg-[#DFF7EA] hover:bg-[#C9F0DB] text-[#07875A] font-bold text-xs transition flex items-center justify-center gap-1.5">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                   Contoh 14 Hari
                 </button>
               </div>
 
               <div class="pt-2 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-[#76736A]">Hapus semua catatan di browser ini:</span>
-                <button type="button" onclick="confirmResetStudioData()" class="touch-target px-3.5 py-2 rounded-xl bg-[#C76B65]/10 hover:bg-[#C76B65] text-[#C76B65] hover:text-white font-bold text-xs transition shrink-0">
+                <span class="text-[11px] text-[#5A6B64]">Hapus semua catatan di browser ini:</span>
+                <button type="button" onclick="confirmResetStudioData()" class="touch-target px-3.5 py-2 rounded-xl bg-[#E5484D]/10 hover:bg-[#E5484D] text-[#E5484D] hover:text-white font-bold text-xs transition shrink-0">
                   Reset Data
                 </button>
               </div>
@@ -1037,22 +1066,22 @@
   </div>
 
   <!-- Mobile Bottom Navigation Bar -->
-  <nav class="safe-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E6E3D8] shadow-[0_-4px_20px_rgba(32,57,44,0.05)]" aria-label="Navigasi Utama Mobile">
+  <nav class="safe-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E0ECE6] shadow-[0_-4px_20px_rgba(32,57,44,0.05)]" aria-label="Navigasi Utama Mobile">
     <div class="max-w-lg mx-auto grid grid-cols-3 items-end px-2 py-1.5 gap-1">
-      <button type="button" id="nav-btn-beranda" onclick="switchTab('beranda')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#E5EFE2] text-[#36734E] transition">
+      <button type="button" id="nav-btn-beranda" onclick="switchTab('beranda')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#DFF7EA] text-[#07875A] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         <span>Beranda</span>
       </button>
 
       <!-- Tombol Scan Makanan (tengah) -->
       <div class="flex flex-col items-center justify-end">
-        <button type="button" id="nav-btn-scan" onclick="triggerHomePhotoScan()" aria-label="Scan Makanan" class="touch-target -mt-7 w-14 h-14 rounded-full bg-[#36734E] hover:bg-[#28563A] active:scale-95 text-white flex items-center justify-center shadow-lg ring-4 ring-white transition">
+        <button type="button" id="nav-btn-scan" onclick="triggerHomePhotoScan()" aria-label="Scan Makanan" class="touch-target -mt-7 w-14 h-14 rounded-full bg-[#07875A] hover:bg-[#046C47] active:scale-95 text-white flex items-center justify-center shadow-lg ring-4 ring-white transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
-        <span class="text-[11px] font-bold text-[#36734E] mt-0.5">Scan</span>
+        <span class="text-[11px] font-bold text-[#07875A] mt-0.5">Scan</span>
       </div>
 
-      <button type="button" id="nav-btn-progres" onclick="switchTab('progres')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition">
+      <button type="button" id="nav-btn-progres" onclick="switchTab('progres')" class="touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#5A6B64] hover:text-[#10231B] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         <span>Progres</span>
       </button>
@@ -1486,7 +1515,7 @@
       document.querySelectorAll('[data-pgroup-btn]').forEach(b => {
         const on = b.dataset.pgroupBtn === g;
         b.className = 'touch-target py-2.5 rounded-xl text-xs sm:text-sm transition ' +
-          (on ? 'font-bold bg-[#E5EFE2] text-[#36734E]' : 'font-semibold text-[#76736A] hover:text-[#2A2823]');
+          (on ? 'font-bold bg-[#DFF7EA] text-[#07875A]' : 'font-semibold text-[#5A6B64] hover:text-[#10231B]');
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1509,19 +1538,19 @@
           if (sec) sec.classList.toggle('hidden', t !== targetTab);
           if (mobBtn) {
             mobBtn.className = 'touch-target -mt-7 w-14 h-14 rounded-full active:scale-95 text-white flex items-center justify-center shadow-lg ring-4 ring-white transition ' +
-              (t === targetTab ? 'bg-[#2A2823]' : 'bg-[#36734E] hover:bg-[#28563A]');
+              (t === targetTab ? 'bg-[#10231B]' : 'bg-[#07875A] hover:bg-[#046C47]');
           }
           return;
         }
 
         if (t === targetTab) {
           if (sec) sec.classList.remove('hidden');
-          if (mobBtn) mobBtn.className = 'touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#E5EFE2] text-[#36734E] transition';
-          if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold bg-[#E5EFE2] text-[#36734E] transition';
+          if (mobBtn) mobBtn.className = 'touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-[#DFF7EA] text-[#07875A] transition';
+          if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold bg-[#DFF7EA] text-[#07875A] transition';
         } else {
           if (sec) sec.classList.add('hidden');
-          if (mobBtn) mobBtn.className = 'touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#76736A] hover:text-[#2A2823] transition';
-          if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#76736A] hover:text-[#2A2823] hover:bg-[#F0EEE6] transition';
+          if (mobBtn) mobBtn.className = 'touch-target flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[11px] font-semibold text-[#5A6B64] hover:text-[#10231B] transition';
+          if (deskBtn) deskBtn.className = 'touch-target w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-[#5A6B64] hover:text-[#10231B] hover:bg-[#F4FAF7] transition';
         }
       });
 
@@ -1574,35 +1603,39 @@
       return 'Selamat malam';
     }
 
-    function dayHasData(iso) {
-      const r = studioState.logs[iso];
-      if (!r || typeof r !== 'object') return false;
-      return r.weight != null || (r.foods && r.foods.length) || (r.activities && r.activities.length) ||
-        r.sleepHours != null || Number(r.waterMl) > 0;
-    }
-
-    function setActiveFromStrip(iso) { activeDate = iso; renderAll(); }
-
-    function renderHomeWeekStrip() {
-      const el = document.getElementById('home-week-strip');
-      if (!el) return;
-      const d = new Date(activeDate + 'T00:00:00');
-      const mondayOffset = (d.getDay() + 6) % 7;
-      const start = addDaysISO(activeDate, -mondayOffset);
-      const names = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    function renderDateNavigator() {
       const todayIso = formatDateISO(new Date());
-      el.innerHTML = names.map((n, idx) => {
-        const iso = addDaysISO(start, idx);
-        const sel = iso === activeDate;
-        const has = dayHasData(iso);
-        const dayNum = Number(iso.slice(8, 10));
-        return `<button type="button" onclick="setActiveFromStrip('${iso}')" aria-pressed="${sel}" aria-label="${formatDateID(iso)}" class="touch-target flex flex-col items-center gap-0.5 py-2 rounded-2xl border transition ${sel ? 'bg-[#36734E] border-[#36734E] text-white shadow-sm' : 'bg-white border-[#E6E3D8] text-[#2A2823] hover:bg-[#E5EFE2]'}">
-          <span class="text-[10px] font-semibold ${sel ? 'text-white/80' : 'text-[#76736A]'}">${n}</span>
-          <span class="text-sm font-extrabold tabular-nums ${iso === todayIso && !sel ? 'text-[#36734E]' : ''}">${dayNum}</span>
-          <span class="w-1.5 h-1.5 rounded-full ${has ? (sel ? 'bg-[#C6DF8A]' : 'bg-[#36734E]') : 'bg-transparent'}"></span>
-        </button>`;
-      }).join('');
+      const dt = parseISO(activeDate);
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const diff = diffDaysISO(todayIso, activeDate);
+      const rel = diff === 0 ? 'Hari ini' : diff === -1 ? 'Kemarin' : diff === 1 ? 'Besok' : diff < 0 ? `${-diff} hari lalu` : `${diff} hari lagi`;
+      const year = dt.getFullYear() !== new Date().getFullYear() ? ` ${dt.getFullYear()}` : '';
+
+      document.getElementById('dnav-day').textContent = dt.getDate();
+      document.getElementById('dnav-month').textContent = months[dt.getMonth()] + year;
+      document.getElementById('dnav-sub').textContent = `${days[dt.getDay()]}, ${rel.toLowerCase()}`;
+      document.getElementById('dnav-main').classList.toggle('not-today', diff !== 0);
+
+      [['dnav-prev', -1], ['dnav-next', 1]].forEach(([id, step]) => {
+        const iso = addDaysISO(activeDate, step);
+        const btn = document.getElementById(id);
+        btn.textContent = parseISO(iso).getDate();
+        btn.setAttribute('aria-label', `Pilih ${formatFullDateID(iso)}`);
+        btn.classList.toggle('is-today', iso === todayIso);
+      });
     }
+
+    // Aplikasi yang dibuka lagi setelah ganti hari ikut pindah ke hari ini
+    let lastSeenToday = formatDateISO(new Date());
+    function syncDayRollover() {
+      const todayIso = formatDateISO(new Date());
+      if (todayIso === lastSeenToday) return;
+      if (activeDate === lastSeenToday) activeDate = todayIso;
+      lastSeenToday = todayIso;
+      renderAll();
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncDayRollover(); });
 
     function renderHomeTab() {
       const g = studioState.goals;
@@ -1612,7 +1645,7 @@
 
       // 1. Header Personal
       document.getElementById('home-time-greeting').textContent = getTimeOfDayGreeting();
-      document.getElementById('home-user-title').textContent = g.userName ? g.userName : 'Ringkasan Hari Ini';
+      document.getElementById('home-user-title').textContent = g.userName ? g.userName : (activeDate === todayIso ? 'Ringkasan Hari Ini' : 'Ringkasan Harian');
       document.getElementById('home-active-date-display').textContent = formatFullDateID(activeDate);
       document.getElementById('sidebar-date-label').textContent = formatDateID(activeDate, true);
       document.getElementById('sidebar-goal-badge').textContent = `${g.startWeight} → ${g.targetWeight} kg`;
@@ -1643,7 +1676,7 @@
       renderHomeWeighIns(analytics);
       renderHomeActivities();
 
-      renderHomeWeekStrip();
+      renderDateNavigator();
       renderMealTimeline();
     }
 
@@ -1697,7 +1730,7 @@
 
       if (sessions.length === 0) {
         if (subEl) subEl.textContent = '';
-        el.innerHTML = `<p class="text-xs text-[#76736A] py-3 text-center bg-[#F0EEE6] rounded-2xl">${
+        el.innerHTML = `<p class="text-xs text-[#5A6B64] py-3 text-center bg-[#F4FAF7] rounded-2xl">${
           log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada catatan waktunya.' : ('Belum ada makanan yang dicatat. Jam makan akan muncul di sini.' + (isToday && studioState.lastMealAt ? ` Makan terakhir ${formatClockHM(studioState.lastMealAt)} • ${formatElapsedSince(studioState.lastMealAt)} lalu.` : ''))
         }</p>`;
         return;
@@ -1706,41 +1739,41 @@
       if (subEl) subEl.textContent = `${sessions.length} sesi makan`;
 
       let html = '<div class="relative pl-6">';
-      html += '<div class="absolute left-[7px] top-2 bottom-2 w-px bg-[#E6E3D8]"></div>';
+      html += '<div class="absolute left-[7px] top-2 bottom-2 w-px bg-[#E0ECE6]"></div>';
 
       sessions.forEach((ses, n) => {
         if (n > 0) {
           const gap = (ses.startT - sessions[n - 1].endT) / 60000;
-          html += `<div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F0EEE6] text-[11px] font-bold text-[#76736A] tabular-nums">Jeda ${formatGapMins(gap)}</span></div>`;
+          html += `<div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4FAF7] text-[11px] font-bold text-[#5A6B64] tabular-nums">Jeda ${formatGapMins(gap)}</span></div>`;
         }
         const kcal = Math.round(ses.items.reduce((sum, x) => sum + (Number(x.f.calories) || 0) * (Number(x.f.qty) || 1), 0));
         const rows = ses.items.map(x => foodRowHTML(x.f, x.i)).join('');
         const idxs = ses.items.map(x => x.i).join(',');
         html += `
           <div class="relative">
-            <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-[#36734E] border-[3px] border-white ring-1 ring-[#36734E]"></span>
+            <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-[#07875A] border-[3px] border-white ring-1 ring-[#07875A]"></span>
             <div class="flex items-center justify-between gap-2">
-              <p class="text-sm font-extrabold text-[#2A2823] tabular-nums">${formatClockHM(new Date(ses.startT).toISOString())}</p>
-              <button type="button" onclick="editMealSession('${idxs}')" class="text-[11px] font-bold text-[#36734E] hover:underline shrink-0">Ubah jam</button>
+              <p class="text-sm font-extrabold text-[#10231B] tabular-nums">${formatClockHM(new Date(ses.startT).toISOString())}</p>
+              <button type="button" onclick="editMealSession('${idxs}')" class="text-[11px] font-bold text-[#07875A] hover:underline shrink-0">Ubah jam</button>
             </div>
             <div class="mt-1 space-y-0.5">${rows}</div>
-            ${ses.items.length > 1 ? `<p class="text-[11px] font-bold text-[#76736A] mt-0.5 tabular-nums">Total ${kcal.toLocaleString('id-ID')} kkal</p>` : ''}
+            ${ses.items.length > 1 ? `<p class="text-[11px] font-bold text-[#5A6B64] mt-0.5 tabular-nums">Total ${kcal.toLocaleString('id-ID')} kkal</p>` : ''}
           </div>`;
       });
 
       if (isToday) {
         const since = (Date.now() - sessions[sessions.length - 1].endT) / 60000;
         html += `
-          <div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F0EEE6] text-[11px] font-bold text-[#76736A] tabular-nums">Jeda ${formatGapMins(since)}</span></div>
+          <div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4FAF7] text-[11px] font-bold text-[#5A6B64] tabular-nums">Jeda ${formatGapMins(since)}</span></div>
           <div class="relative">
-            <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-white border-2 border-[#C6DF8A] ring-1 ring-[#36734E]"></span>
-            <p class="text-sm font-extrabold text-[#36734E]">Sekarang</p>
+            <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-white border-2 border-[#A3E635] ring-1 ring-[#07875A]"></span>
+            <p class="text-sm font-extrabold text-[#07875A]">Sekarang</p>
           </div>`;
       }
       html += '</div>';
       if (untimed > 0) {
         const old = log.foods.map((f, i) => ({ f, i })).filter(x => !x.f || !x.f.at || isNaN(new Date(x.f.at).getTime()));
-        html += `<div class="mt-3 pt-3 border-t border-[#E6E3D8]"><p class="text-[11px] font-bold text-[#76736A] mb-1">Tanpa jam</p>${old.map(x => foodRowHTML(x.f, x.i)).join('')}</div>`;
+        html += `<div class="mt-3 pt-3 border-t border-[#E0ECE6]"><p class="text-[11px] font-bold text-[#5A6B64] mb-1">Tanpa jam</p>${old.map(x => foodRowHTML(x.f, x.i)).join('')}</div>`;
       }
       el.innerHTML = html;
     }
@@ -1748,7 +1781,7 @@
     function foodRowHTML(f, i) {
       const q = Number(f.qty) || 1;
       const kcal = Math.round((Number(f.calories) || 0) * q);
-      return `<div class="flex items-center justify-between gap-2"><p class="text-xs text-[#2A2823] min-w-0 break-words">${escapeHTML(f.name)}${q !== 1 ? ` <span class="text-[#76736A]">×${q}</span>` : ''} <span class="text-[#76736A] tabular-nums">· ${kcal.toLocaleString('id-ID')} kkal</span></p><button type="button" onclick="deleteFood(${i})" aria-label="Hapus makanan" class="w-6 h-6 shrink-0 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></div>`;
+      return `<div class="flex items-center justify-between gap-2"><p class="text-xs text-[#10231B] min-w-0 break-words">${escapeHTML(f.name)}${q !== 1 ? ` <span class="text-[#5A6B64]">×${q}</span>` : ''} <span class="text-[#5A6B64] tabular-nums">· ${kcal.toLocaleString('id-ID')} kkal</span></p><button type="button" onclick="deleteFood(${i})" aria-label="Hapus makanan" class="w-6 h-6 shrink-0 rounded-full text-[#5A6B64] hover:bg-[#E0ECE6] leading-none">×</button></div>`;
     }
 
     function deleteFood(i) {
@@ -1940,7 +1973,7 @@
       if (!sum.items.length) { el.innerHTML = ''; return; }
       el.innerHTML = sum.items.map(a => {
         const del = `deleteActivity(${a.index})`;
-        return `<div class="flex items-center justify-between gap-2 bg-[#F0EEE6] rounded-xl pl-3 pr-1.5 py-2"><div class="min-w-0"><p class="text-xs font-bold text-[#2A2823] truncate">${escapeHTML(a.name)}</p><p class="text-[11px] text-[#76736A] tabular-nums">${a.burnedKcal} kkal terbakar · <span class="font-bold text-[#36734E]">+${a.bonusKcal} jatah</span></p></div><button type="button" onclick="${del}" aria-label="Hapus olahraga" class="w-6 h-6 shrink-0 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></div>`;
+        return `<div class="flex items-center justify-between gap-2 bg-[#F4FAF7] rounded-xl pl-3 pr-1.5 py-2"><div class="min-w-0"><p class="text-xs font-bold text-[#10231B] truncate">${escapeHTML(a.name)}</p><p class="text-[11px] text-[#5A6B64] tabular-nums">${a.burnedKcal} kkal terbakar · <span class="font-bold text-[#07875A]">+${a.bonusKcal} jatah</span></p></div><button type="button" onclick="${del}" aria-label="Hapus olahraga" class="w-6 h-6 shrink-0 rounded-full text-[#5A6B64] hover:bg-[#E0ECE6] leading-none">×</button></div>`;
       }).join('');
     }
 
@@ -1992,12 +2025,12 @@
       const list = getDayLog(activeDate).weighIns;
       const avg = analytics && analytics.latest ? ` · rata-rata 7H ${analytics.currentAvg7.toFixed(1)}` : '';
       if (!list.length) {
-        el.innerHTML = '<p class="text-xs text-[#76736A]">Belum ada timbangan hari ini. Ketuk <b>Timbang</b> di bawah untuk mencatat.</p>';
+        el.innerHTML = '<p class="text-xs text-[#5A6B64]">Belum ada timbangan hari ini. Ketuk <b>Timbang</b> di bawah untuk mencatat.</p>';
         return;
       }
       el.innerHTML = list.map((w, i) => {
         const t = w.at ? formatClockHM(w.at) : '';
-        return `<span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full bg-[#F0EEE6] text-xs font-bold text-[#2A2823] tabular-nums">${t ? `<span class="text-[#76736A]">${t}</span>` : ''}<span>${w.kg.toFixed(1)} kg</span><button type="button" onclick="deleteWeighIn(${i})" aria-label="Hapus timbangan" class="w-5 h-5 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></span>`;
+        return `<span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full bg-[#F4FAF7] text-xs font-bold text-[#10231B] tabular-nums">${t ? `<span class="text-[#5A6B64]">${t}</span>` : ''}<span>${w.kg.toFixed(1)} kg</span><button type="button" onclick="deleteWeighIn(${i})" aria-label="Hapus timbangan" class="w-5 h-5 rounded-full text-[#5A6B64] hover:bg-[#E0ECE6] leading-none">×</button></span>`;
       }).join('');
       const last = list[list.length - 1];
       document.getElementById('hero-current-weight').textContent = last.kg.toFixed(1);
@@ -2021,12 +2054,12 @@
       rows.forEach((r, i) => {
         const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
         const h = Math.max(r.used > 0 ? H - pb - y(r.used) : 2, 2);
-        const col = r.used === 0 ? '#E6E3D8' : (r.used > r.lim ? '#D69A50' : '#36734E');
+        const col = r.used === 0 ? '#E0ECE6' : (r.used > r.lim ? '#F08C00' : '#07875A');
         bars += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${col}"/>`;
-        if (i % 2 === (days - 1) % 2) bars += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" font-size="9" fill="#76736A" text-anchor="middle">${+r.d.slice(8)}</text>`;
+        if (i % 2 === (days - 1) % 2) bars += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" font-size="9" fill="#5A6B64" text-anchor="middle">${+r.d.slice(8)}</text>`;
         pts.push(`${(x + w / 2).toFixed(1)},${y(r.lim).toFixed(1)}`);
       });
-      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Kalori 14 hari terakhir">${bars}<polyline points="${pts.join(' ')}" fill="none" stroke="#2A2823" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/></svg>`;
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Kalori 14 hari terakhir">${bars}<polyline points="${pts.join(' ')}" fill="none" stroke="#10231B" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/></svg>`;
       const logged = rows.filter(r => r.used > 0);
       const sub = document.getElementById('cal-chart-sub');
       if (sub) {
@@ -2382,19 +2415,19 @@
       if (!box) return;
       const d = scanDraft;
       if (!d) { box.innerHTML = ''; return; }
-      let h = '<div class="border border-[#C6DF8A] bg-[#F7FAF3] rounded-2xl p-3 space-y-3">';
-      h += '<p class="text-xs font-extrabold text-[#2A2823]">Periksa &amp; edit dulu sebelum disimpan</p>';
+      let h = '<div class="border border-[#A3E635] bg-[#F1FCF6] rounded-2xl p-3 space-y-3">';
+      h += '<p class="text-xs font-extrabold text-[#10231B]">Periksa &amp; edit dulu sebelum disimpan</p>';
       if (!d.items.length) {
-        h += '<p class="text-xs text-[#76736A]">Semua baris dihapus. Ketuk Batal untuk scan ulang.</p>';
+        h += '<p class="text-xs text-[#5A6B64]">Semua baris dihapus. Ketuk Batal untuk scan ulang.</p>';
       }
       d.items.forEach((it, i) => {
-        h += `<div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-2">
+        h += `<div class="bg-white border border-[#E0ECE6] rounded-xl p-2.5 space-y-2">
           <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E] shrink-0">Makanan</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DFF7EA] text-[#07875A] shrink-0">Makanan</span>
             <input type="text" value="${escapeHTML(it.name)}" oninput="scanItem(${i}, 'name', this.value)" aria-label="Nama" class="${QD_INP}">
-            <button type="button" onclick="scanRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#C76B65] hover:bg-[#F0EEE6] text-lg font-bold leading-none">×</button>
+            <button type="button" onclick="scanRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#E5484D] hover:bg-[#F4FAF7] text-lg font-bold leading-none">×</button>
           </div>
-          ${it.portion ? `<p class="text-[11px] text-[#76736A] -mt-1">Perkiraan AI: ${escapeHTML(it.portion)}</p>` : ''}
+          ${it.portion ? `<p class="text-[11px] text-[#5A6B64] -mt-1">Perkiraan AI: ${escapeHTML(it.portion)}</p>` : ''}
           <div class="grid grid-cols-3 gap-2">
             <div><label class="${QD_LBL}">Porsi</label><input type="number" step="0.5" min="0" inputmode="decimal" value="${it.qty}" oninput="scanItem(${i}, 'qty', this.value)" class="${QD_INP}"></div>
             <div><label class="${QD_LBL}">Kkal (total)</label><input id="sd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="scanItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
@@ -2402,10 +2435,10 @@
           </div>
         </div>`;
       });
-      if (d.items.length) h += '<p id="sd-total" class="text-[11px] font-semibold text-[#76736A]"></p>';
+      if (d.items.length) h += '<p id="sd-total" class="text-[11px] font-semibold text-[#5A6B64]"></p>';
       h += `<div class="flex items-center gap-2 pt-0.5">
-          <button type="button" onclick="closeAiPreviewCard()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-bold text-xs sm:text-sm transition">Batal</button>
-          <button type="button" onclick="saveScanDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
+          <button type="button" onclick="closeAiPreviewCard()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-bold text-xs sm:text-sm transition">Batal</button>
+          <button type="button" onclick="saveScanDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
         </div></div>`;
       box.innerHTML = h;
       updateScanTotal();
@@ -2495,7 +2528,7 @@
 
       document.getElementById('prog-start-weight').textContent = `${g.startWeight.toFixed(1)} kg`;
       document.getElementById('kpi-avg7').innerHTML =
-        `${a.currentAvg7.toFixed(1)} <span class="text-xs font-normal text-[#76736A]">kg</span>`;
+        `${a.currentAvg7.toFixed(1)} <span class="text-xs font-normal text-[#5A6B64]">kg</span>`;
       document.getElementById('prog-target-weight').textContent = `${g.targetWeight.toFixed(1)} kg`;
       document.getElementById('prog-rem-badge').textContent = a.remainingToTarget <= 0
         ? 'Target tercapai'
@@ -2506,7 +2539,7 @@
 
       const actFormatted = a.actualWeeklyRate > 0 ? `+${a.actualWeeklyRate.toFixed(2)}` : a.actualWeeklyRate.toFixed(2);
       document.getElementById('kpi-actual-rate').innerHTML =
-        `${actFormatted} <span class="text-xs font-normal text-[#76736A]">kg/mg</span>`;
+        `${actFormatted} <span class="text-xs font-normal text-[#5A6B64]">kg/mg</span>`;
 
       const tgtFormatted = a.targetWeeklyRate > 0 ? `+${a.targetWeeklyRate.toFixed(2)}` : a.targetWeeklyRate.toFixed(2);
       document.getElementById('kpi-target-rate').textContent = `Rencana target: ${tgtFormatted} kg/mg`;
@@ -2537,9 +2570,9 @@
       ['7', '14', '30', 'all'].forEach(k => {
         const btn = document.getElementById(`range-btn-${k}`);
         if (k === rangeKey) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#07875A] text-white transition';
         } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5A6B64] hover:text-[#10231B] transition';
         }
       });
       renderProgressSvgChart(computeWeightSeries());
@@ -2593,7 +2626,7 @@
       const xOf = (dayIdx) => padL + ((dayIdx - startDayIdx) / xSpan) * plotW;
       const yOf = (w) => padT + ((maxY - w) / ySpan) * plotH;
 
-      let markup = '<defs><linearGradient id="pgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#36734E" stop-opacity="0.28"/><stop offset="100%" stop-color="#36734E" stop-opacity="0"/></linearGradient></defs>';
+      let markup = '<defs><linearGradient id="pgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#07875A" stop-opacity="0.28"/><stop offset="100%" stop-color="#07875A" stop-opacity="0"/></linearGradient></defs>';
 
       // Grid horizontal Y
       const gridRows = 4;
@@ -2601,8 +2634,8 @@
         const val = maxY - (ySpan * i) / gridRows;
         const yPos = yOf(val);
         markup += `
-          <line x1="${padL}" y1="${yPos}" x2="${width - padR}" y2="${yPos}" stroke="#E6E3D8" stroke-width="1" />
-          <text x="${padL - 7}" y="${yPos + 4}" fill="#76736A" font-size="10" font-weight="500" text-anchor="end">${val.toFixed(1)}</text>
+          <line x1="${padL}" y1="${yPos}" x2="${width - padR}" y2="${yPos}" stroke="#E0ECE6" stroke-width="1" />
+          <text x="${padL - 7}" y="${yPos + 4}" fill="#5A6B64" font-size="10" font-weight="500" text-anchor="end">${val.toFixed(1)}</text>
         `;
       }
 
@@ -2613,21 +2646,21 @@
         const xPos = xOf(dIdx);
         const tickDateStr = addDaysISO(startDate, dIdx);
         markup += `
-          <line x1="${xPos}" y1="${padT}" x2="${xPos}" y2="${height - padB}" stroke="#E6E3D8" stroke-width="1" stroke-dasharray="2,3" />
-          <text x="${xPos}" y="${height - 8}" fill="#76736A" font-size="10" font-weight="500" text-anchor="middle">${formatDateID(tickDateStr, true)}</text>
+          <line x1="${xPos}" y1="${padT}" x2="${xPos}" y2="${height - padB}" stroke="#E0ECE6" stroke-width="1" stroke-dasharray="2,3" />
+          <text x="${xPos}" y="${height - 8}" fill="#5A6B64" font-size="10" font-weight="500" text-anchor="middle">${formatDateID(tickDateStr, true)}</text>
         `;
       }
 
       // Garis referensi Target Akhir (hanya bila masuk rentang grafik)
       const yTarget = yOf(targetWeight);
       if (yTarget >= padT && yTarget <= height - padB) {
-        markup += `<line x1="${padL}" y1="${yTarget}" x2="${width - padR}" y2="${yTarget}" stroke="#C76B65" stroke-width="1.5" stroke-dasharray="2,4" opacity="0.8" />
-          <text x="${width - padR}" y="${yTarget - 5}" fill="#C76B65" font-size="10" font-weight="700" text-anchor="end">Target ${targetWeight.toFixed(1)}</text>`;
+        markup += `<line x1="${padL}" y1="${yTarget}" x2="${width - padR}" y2="${yTarget}" stroke="#E5484D" stroke-width="1.5" stroke-dasharray="2,4" opacity="0.8" />
+          <text x="${width - padR}" y="${yTarget - 5}" fill="#E5484D" font-size="10" font-weight="700" text-anchor="end">Target ${targetWeight.toFixed(1)}</text>`;
       }
 
       // Garis Proyeksi Target
       markup += `
-        <line x1="${xOf(startDayIdx)}" y1="${yOf(projStartW)}" x2="${xOf(endDayIdx)}" y2="${yOf(projEndW)}" stroke="#D69A50" stroke-width="2" stroke-dasharray="5,4" opacity="0.9" />
+        <line x1="${xOf(startDayIdx)}" y1="${yOf(projStartW)}" x2="${xOf(endDayIdx)}" y2="${yOf(projEndW)}" stroke="#F08C00" stroke-width="2" stroke-dasharray="5,4" opacity="0.9" />
       `;
 
       if (filteredPoints.length > 0) {
@@ -2636,8 +2669,8 @@
           const avgLine = filteredPoints.map(p => `${xOf(p.dayOffset).toFixed(1)},${yOf(p.avg7).toFixed(1)}`).join(' ');
           const areaPts = `${xOf(filteredPoints[0].dayOffset).toFixed(1)},${height - padB} ${avgLine} ${xOf(filteredPoints[filteredPoints.length - 1].dayOffset).toFixed(1)},${height - padB}`;
           markup += `<polygon points="${areaPts}" fill="url(#pgGrad)" />`;
-          markup += `<polyline fill="none" stroke="#8AB89A" stroke-width="1.5" opacity="0.65" points="${dailyLine}" />`;
-          markup += `<polyline fill="none" stroke="#36734E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${avgLine}" />`;
+          markup += `<polyline fill="none" stroke="#5FD3A0" stroke-width="1.5" opacity="0.65" points="${dailyLine}" />`;
+          markup += `<polyline fill="none" stroke="#07875A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${avgLine}" />`;
         }
 
         filteredPoints.forEach(p => {
@@ -2646,8 +2679,8 @@
           const cyAvg = yOf(p.avg7);
 
           markup += `
-            <circle cx="${cx}" cy="${cyDaily}" r="3.5" fill="#8AB89A" />
-            <circle cx="${cx}" cy="${cyAvg}" r="4.5" fill="#36734E" stroke="#FFFFFF" stroke-width="1.8" />
+            <circle cx="${cx}" cy="${cyDaily}" r="3.5" fill="#5FD3A0" />
+            <circle cx="${cx}" cy="${cyAvg}" r="4.5" fill="#07875A" stroke="#FFFFFF" stroke-width="1.8" />
             <circle cx="${cx}" cy="${cyAvg}" r="16" fill="transparent" class="cursor-pointer"
               onmouseenter="showSvgTooltip(event, '${p.date}', ${p.weight}, ${p.avg7}, ${p.projected})"
               onclick="showSvgTooltip(event, '${p.date}', ${p.weight}, ${p.avg7}, ${p.projected})"
@@ -2656,7 +2689,7 @@
         });
       } else {
         markup += `
-          <text x="${width / 2}" y="${height / 2}" fill="#76736A" font-size="11.5" font-weight="500" text-anchor="middle">
+          <text x="${width / 2}" y="${height / 2}" fill="#5A6B64" font-size="11.5" font-weight="500" text-anchor="middle">
             Belum ada catatan berat badan pada rentang ini.
           </text>
         `;
@@ -2718,15 +2751,15 @@
           const nutDay = getDayNutritionSummary(dateStr);
           const hasActivity = log.weight !== null || log.foods.length > 0;
 
-          let boxStyle = 'bg-white border-[#E6E3D8] text-[#76736A]';
+          let boxStyle = 'bg-white border-[#E0ECE6] text-[#5A6B64]';
           if (isGoodCalorieDay(dateStr)) {
-            boxStyle = 'bg-[#36734E] border-[#36734E] text-white font-bold';
+            boxStyle = 'bg-[#07875A] border-[#07875A] text-white font-bold';
             goodDaysInWeek++;
           } else if (hasActivity) {
-            boxStyle = 'bg-[#C6DF8A]/60 border-[#C6DF8A] text-[#2A2823] font-semibold';
+            boxStyle = 'bg-[#A3E635]/60 border-[#A3E635] text-[#10231B] font-semibold';
           }
 
-          const isCurrent = dateStr === activeDate ? 'ring-2 ring-[#2A2823] ring-offset-1' : '';
+          const isCurrent = dateStr === activeDate ? 'ring-2 ring-[#10231B] ring-offset-1' : '';
           const dayNum = parseISO(dateStr).getDate();
 
           cells += `
@@ -2739,10 +2772,10 @@
 
         const weekStartLabel = formatDateID(addDaysISO(startIso, w * 7), true);
         html += `
-          <div class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3">
+          <div class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3">
             <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-bold text-[#2A2823]">Minggu ${w + 1} <span class="text-[#76736A] font-normal">(${weekStartLabel})</span></span>
-              <span class="text-xs font-bold ${goodDaysInWeek >= 5 ? 'text-[#36734E]' : 'text-[#76736A]'}">${goodDaysInWeek}/7</span>
+              <span class="font-bold text-[#10231B]">Minggu ${w + 1} <span class="text-[#5A6B64] font-normal">(${weekStartLabel})</span></span>
+              <span class="text-xs font-bold ${goodDaysInWeek >= 5 ? 'text-[#07875A]' : 'text-[#5A6B64]'}">${goodDaysInWeek}/7</span>
             </div>
             <div class="grid grid-cols-7 gap-1.5">${cells}</div>
           </div>
@@ -2985,9 +3018,9 @@
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       const styles = {
-        success: 'bg-[#28563A] border-[#36734E] text-white',
-        error: 'bg-[#C76B65] border-[#b55a54] text-white',
-        info: 'bg-white border-[#E6E3D8] text-[#2A2823]'
+        success: 'bg-[#046C47] border-[#07875A] text-white',
+        error: 'bg-[#E5484D] border-[#CF353B] text-white',
+        info: 'bg-white border-[#E0ECE6] text-[#10231B]'
       };
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-semibold tab-fade ${styles[type] || styles.info}`;
       el.textContent = message;
@@ -3108,8 +3141,8 @@
 
     /* ===== Catat Instan: kotak melebar ke bawah + pratinjau yang bisa diedit sebelum disimpan ===== */
     let quickDropDraft = null;
-    const QD_INP = 'w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white';
-    const QD_LBL = 'block text-[10px] font-bold text-[#76736A] mb-0.5';
+    const QD_INP = 'w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white';
+    const QD_LBL = 'block text-[10px] font-bold text-[#5A6B64] mb-0.5';
 
     function autoGrowQuickDrop(el) {
       el = el || document.getElementById('home-quick-drop-input');
@@ -3213,8 +3246,8 @@
         resBox.innerHTML = '';
         return;
       }
-      let h = '<div class="border border-[#C6DF8A] bg-[#F7FAF3] rounded-2xl p-3 space-y-3">';
-      h += '<p class="text-xs font-extrabold text-[#2A2823]">Periksa &amp; edit dulu sebelum disimpan</p>';
+      let h = '<div class="border border-[#A3E635] bg-[#F1FCF6] rounded-2xl p-3 space-y-3">';
+      h += '<p class="text-xs font-extrabold text-[#10231B]">Periksa &amp; edit dulu sebelum disimpan</p>';
 
       const ex = [];
       if (d.weight != null) {
@@ -3231,11 +3264,11 @@
 
       d.items.forEach((it, i) => {
         const isAct = it.kind === 'activity';
-        h += `<div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-2">
+        h += `<div class="bg-white border border-[#E0ECE6] rounded-xl p-2.5 space-y-2">
           <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E] shrink-0">${isAct ? 'Olahraga' : 'Makanan'}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DFF7EA] text-[#07875A] shrink-0">${isAct ? 'Olahraga' : 'Makanan'}</span>
             <input type="text" value="${escapeHTML(it.name)}" oninput="qdItem(${i}, 'name', this.value)" aria-label="Nama" class="${QD_INP}">
-            <button type="button" onclick="qdRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#C76B65] hover:bg-[#F0EEE6] text-lg font-bold leading-none">×</button>
+            <button type="button" onclick="qdRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#E5484D] hover:bg-[#F4FAF7] text-lg font-bold leading-none">×</button>
           </div>`;
         if (isAct) {
           h += `<div><label class="${QD_LBL}">Kkal terbakar</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>`;
@@ -3249,10 +3282,10 @@
         h += '</div>';
       });
 
-      if (d.items.length) h += '<p id="qd-total" class="text-[11px] font-semibold text-[#76736A]"></p>';
+      if (d.items.length) h += '<p id="qd-total" class="text-[11px] font-semibold text-[#5A6B64]"></p>';
       h += `<div class="flex items-center gap-2 pt-0.5">
-          <button type="button" onclick="cancelQuickDropDraft()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-bold text-xs sm:text-sm transition">Batal</button>
-          <button type="button" onclick="saveQuickDropDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
+          <button type="button" onclick="cancelQuickDropDraft()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-bold text-xs sm:text-sm transition">Batal</button>
+          <button type="button" onclick="saveQuickDropDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
         </div></div>`;
 
       resBox.innerHTML = h;
@@ -3372,7 +3405,7 @@
       const resBox = document.getElementById('home-quick-drop-result');
       if (resBox) {
         resBox.innerHTML = `
-          <div class="flex items-center justify-between gap-2 bg-[#E5EFE2]/80 border border-[#C6DF8A] rounded-xl px-3 py-2 text-xs text-[#2A2823]">
+          <div class="flex items-center justify-between gap-2 bg-[#DFF7EA]/80 border border-[#A3E635] rounded-xl px-3 py-2 text-xs text-[#10231B]">
             <span class="truncate"><strong>Tersimpan:</strong> ${escapeHTML(summaryParts.join(' • '))}</span>
           </div>
         `;
@@ -3469,11 +3502,11 @@
     function previewBody() {
       const v = bodyFormValues(), t = computeTargets(v);
       document.getElementById('body-result').innerHTML =
-        (t.ok ? '' : '<p class="text-[#D69A50] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
+        (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}${t.bmr ? ' • Metabolisme dasar ' + Math.round(t.bmr) + ' kkal' : ''}<br>` +
-        `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="text-[#36734E]">${t.cal} kkal/hari</b><br>` +
-        `Target protein: <b class="text-[#36734E]">${t.prot} g</b> • Kebutuhan air: <b>${t.water} liter/hari</b>` +
-        (v.autoTargets ? '' : '<br><span class="text-[#76736A]">Mode otomatis dimatikan: kamu bisa mengatur angka manual di kartu Target & Program.</span>');
+        `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="text-[#07875A]">${t.cal} kkal/hari</b><br>` +
+        `Target protein: <b class="text-[#07875A]">${t.prot} g</b> • Kebutuhan air: <b>${t.water} liter/hari</b>` +
+        (v.autoTargets ? '' : '<br><span class="text-[#5A6B64]">Mode otomatis dimatikan: kamu bisa mengatur angka manual di kartu Target & Program.</span>');
       renderDeficitEstimate(v, t);
     }
 
@@ -3502,13 +3535,13 @@
         } else {
           html += '<br>Berat badanmu sudah mencapai target.';
         }
-        html += '<br><span class="text-[#76736A]">Perkiraan kasar (7.700 kkal ≈ 1 kg lemak); hasil nyata bisa berbeda.</span>';
+        html += '<br><span class="text-[#5A6B64]">Perkiraan kasar (7.700 kkal ≈ 1 kg lemak); hasil nyata bisa berbeda.</span>';
       }
       if (v.autoTargets && eff < v.deficit) {
-        html += `<br><span class="text-[#D69A50] font-semibold">Defisit dibatasi karena batas minimal ${t.min.toLocaleString('id-ID')} kkal/hari.</span>`;
+        html += `<br><span class="text-[#F08C00] font-semibold">Defisit dibatasi karena batas minimal ${t.min.toLocaleString('id-ID')} kkal/hari.</span>`;
       }
       if (!v.autoTargets) {
-        html += '<br><span class="text-[#D69A50] font-semibold">Mode otomatis mati: slider tidak mengubah batas kalori. Estimasi memakai batas kalori manualmu.</span>';
+        html += '<br><span class="text-[#F08C00] font-semibold">Mode otomatis mati: slider tidak mengubah batas kalori. Estimasi memakai batas kalori manualmu.</span>';
       }
       box.innerHTML = html;
     }
@@ -3679,18 +3712,18 @@
       if (!badge) return;
       if (!('Notification' in window)) {
         badge.textContent = 'Browser Tidak Mendukung';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F0EEE6] text-[#76736A]';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F4FAF7] text-[#5A6B64]';
         return;
       }
       if (Notification.permission === 'granted') {
         badge.textContent = 'Izin Aktif';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#E5EFE2] text-[#36734E]';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#DFF7EA] text-[#07875A]';
       } else if (Notification.permission === 'denied') {
         badge.textContent = 'Diblokir Browser';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#C76B65]/15 text-[#C76B65]';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#E5484D]/15 text-[#E5484D]';
       } else {
         badge.textContent = 'Belum Diizinkan';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#D69A50]/20 text-[#2A2823]';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#F08C00]/20 text-[#10231B]';
       }
     }
 
@@ -3979,7 +4012,7 @@
 
     function homeRingsPale(hex, mix) {
       const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
-      if (!m) return '#E6E3D8';
+      if (!m) return '#E0ECE6';
       const c = [m[1], m[2], m[3]].map(h => {
         const v = parseInt(h, 16);
         return Math.round(v + (255 - v) * mix).toString(16).padStart(2, '0');
@@ -3997,10 +4030,10 @@
         const arc = full * G.sweep / 360;
         const common = `cx="${G.cx}" cy="${G.cy}" r="${r}" fill="none" stroke-width="${G.stroke}" stroke-linecap="round" transform="rotate(${G.start} ${G.cx} ${G.cy})" stroke-dasharray="${arc.toFixed(2)} ${full.toFixed(2)}" pointer-events="stroke"`;
         defs += `<linearGradient id="home-ring-grad-${n}" gradientUnits="userSpaceOnUse" x1="20" y1="210" x2="240" y2="40">` +
-          `<stop id="home-ring-grad-${n}-a" offset="0" stop-color="#36734E" />` +
-          `<stop id="home-ring-grad-${n}-b" offset="1" stop-color="#36734E" /></linearGradient>`;
+          `<stop id="home-ring-grad-${n}-a" offset="0" stop-color="#07875A" />` +
+          `<stop id="home-ring-grad-${n}-b" offset="1" stop-color="#07875A" /></linearGradient>`;
         parts += `<g class="home-ring-grp" id="home-ring-${n}" role="button" tabindex="0" aria-label="">` +
-          `<circle id="home-ring-${n}-track" ${common} stroke="#E6E3D8" style="stroke-dashoffset:0" />` +
+          `<circle id="home-ring-${n}-track" ${common} stroke="#E0ECE6" style="stroke-dashoffset:0" />` +
           `<circle id="home-ring-${n}-fill" class="home-ring-fill" data-arc="${arc.toFixed(2)}" ${common} stroke="url(#home-ring-grad-${n})" style="stroke-dashoffset:${arc.toFixed(2)}" />` +
           `</g>`;
       });
@@ -4008,8 +4041,8 @@
         `<svg viewBox="0 0 260 226" width="100%" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Ring harian: kalori, protein, air" style="display:block;overflow:visible">` +
         `<defs>${defs}</defs>` +
         parts +
-        `<text id="home-ring-center-num" x="130" y="127" text-anchor="middle" font-size="30" font-weight="800" fill="#2A2823" style="font-variant-numeric:tabular-nums" pointer-events="none">0</text>` +
-        `<text id="home-ring-center-lbl" x="130" y="147" text-anchor="middle" font-size="13" font-weight="600" fill="#76736A" pointer-events="none">kkal tersisa</text>` +
+        `<text id="home-ring-center-num" x="130" y="127" text-anchor="middle" font-size="30" font-weight="800" fill="#10231B" style="font-variant-numeric:tabular-nums" pointer-events="none">0</text>` +
+        `<text id="home-ring-center-lbl" x="130" y="147" text-anchor="middle" font-size="13" font-weight="600" fill="#5A6B64" pointer-events="none">kkal tersisa</text>` +
         `</svg>`;
       names.forEach(n => {
         const g = document.getElementById('home-ring-' + n);
@@ -4052,7 +4085,7 @@
       const tgtProt = Math.round(Number(nut.targetProt) || 0);
 
       const calRatio = ratioOf(usedCal, allowCal);
-      const GREEN = '#36734E', ORANGE = '#D69A50', RED = '#C76B65', VIOLET = '#8A63D2', SKY = '#2FA4D9';
+      const GREEN = '#07875A', ORANGE = '#F08C00', RED = '#E5484D', VIOLET = '#7C5CFC', SKY = '#0EA5E9';
       const calColor = usedCal > allowCal ? RED : (calRatio >= 0.9 ? ORANGE : GREEN);
 
       const rings = [
@@ -4089,7 +4122,7 @@
       const diff = allowCal - usedCal;
       if (diff >= 0) {
         num.textContent = fmt(diff);
-        num.setAttribute('fill', '#2A2823');
+        num.setAttribute('fill', '#10231B');
         lbl.textContent = 'kkal tersisa';
       } else {
         num.textContent = '+' + fmt(-diff);
@@ -4123,6 +4156,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       runScheduledNotificationTick();
       setInterval(() => {
+        syncDayRollover();
         renderMealTimeline();
         runScheduledNotificationTick();
       }, 60000);
