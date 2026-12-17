@@ -136,6 +136,14 @@
       box-shadow: 0 4px 16px -4px rgba(32, 57, 44, 0.04);
     }
 
+    /* Ring Harian */
+    .home-ring-fill { transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease; }
+    .home-ring-grp { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+    .home-ring-grp:focus-visible circle.home-ring-fill { stroke-width: 20; }
+    .home-rings-col { -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
+    .home-rings-col:active { background-color: #F0EEE6; }
+    @media (prefers-reduced-motion: reduce) { .home-ring-fill { transition: none; } }
+
     .card-secondary {
       background-color: var(--surface);
       border: 1px solid var(--border-subtle);
@@ -465,54 +473,36 @@
         <div id="home-week-strip" class="lg:col-span-12 grid grid-cols-7 gap-1.5" role="group" aria-label="Pilih hari"></div>
 
         <div class="contents lg:flex lg:flex-col lg:gap-4 lg:col-span-7">
-        <!-- 3. KARTU NUTRISI HARIAN -->
-        <div class="card-main space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div class="min-w-0 flex items-start gap-4">
-              <div id="home-cal-ring" class="shrink-0"></div>
-              <div class="min-w-0">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Nutrisi Harian</p>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span id="home-cal-remaining" class="text-3xl sm:text-4xl font-extrabold text-[#2A2823] tracking-tight">1850</span>
-                <span id="home-cal-remaining-label" class="text-xs sm:text-sm font-semibold text-[#36734E]">kkal tersisa</span>
-              </div>
-              <p id="home-cal-sub" class="text-xs text-[#76736A] mt-0.5">0 dimakan dari jatah 1.850 kkal</p>
-              <div id="home-cal-bonus-pill" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E5EFE2] text-[#28563A] text-[11px] font-bold">
-                <span>+0 kkal bonus aktivitas</span>
-              </div>
-              <div id="home-last-meal-row" class="mt-2 pt-2 border-t border-[#E6E3D8] flex flex-wrap items-center gap-2 text-xs text-[#76736A]">
-                <span id="home-last-meal-text">Makan terakhir: belum tercatat</span>
-                <button type="button" onclick="adjustLastMealTime()" class="text-[11px] font-bold text-[#36734E] hover:underline shrink-0">Ubah jam</button>
-              </div>
-              </div>
-            </div>
+        <!-- 2b. KARTU RING HARIAN -->
+        <div class="card-main space-y-3" id="home-rings-card">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#76736A]">Ring Harian</p>
+          <div id="home-rings-svg" class="mx-auto w-full" style="max-width:196px"></div>
+          <div class="grid grid-cols-3 gap-1 pt-1">
+            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0">
+              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#76736A]"><span id="home-rings-dot-cal" class="inline-block w-2 h-2 rounded-full bg-[#36734E]"></span>Kalori</span>
+              <span id="home-rings-val-cal" class="block text-xl font-extrabold text-[#2A2823] tabular-nums leading-tight mt-0.5">0</span>
+              <span id="home-rings-tgt-cal" class="block text-[11px] text-[#76736A] tabular-nums">/0 kkal</span>
+            </button>
+            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0 border-l border-r border-[#E6E3D8]">
+              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#76736A]"><span id="home-rings-dot-prot" class="inline-block w-2 h-2 rounded-full bg-[#36734E]"></span>Protein</span>
+              <span id="home-rings-val-prot" class="block text-xl font-extrabold text-[#2A2823] tabular-nums leading-tight mt-0.5">0</span>
+              <span id="home-rings-tgt-prot" class="block text-[11px] text-[#76736A] tabular-nums">/0 g</span>
+            </button>
+            <button type="button" onclick="addWaterMl(250)" aria-label="Tambah 250 ml air" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0">
+              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#76736A]"><span id="home-rings-dot-water" class="inline-block w-2 h-2 rounded-full bg-[#36734E]"></span>Air</span>
+              <span id="home-rings-val-water" class="block text-xl font-extrabold text-[#2A2823] tabular-nums leading-tight mt-0.5">0</span>
+              <span id="home-rings-tgt-water" class="block text-[11px] text-[#76736A] tabular-nums">/0 ml</span>
+            </button>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-
-            <!-- Bar Protein -->
-            <div class="bg-[#F0EEE6] rounded-2xl p-3.5 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#2A2823]">Protein</span>
-                <span class="font-semibold text-[#76736A]"><span id="home-prot-used" class="text-[#2A2823] font-bold">0</span> / <span id="home-prot-target">115</span> g</span>
-              </div>
-              <div class="w-full h-2.5 bg-[#E6E3D8] rounded-full overflow-hidden">
-                <div id="home-prot-bar" class="h-full bg-[#5C8D70] rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
+          <div class="flex items-center gap-2 pt-1" role="group" aria-label="Tambah minum air">
+            <button type="button" onclick="addWaterMl(-250)" aria-label="Kurangi 250 ml" class="touch-target w-11 shrink-0 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-extrabold text-lg leading-none transition">−</button>
+            <button type="button" onclick="addWaterMl(250)" class="touch-target flex-1 py-2.5 rounded-xl bg-[#1B7FAE] hover:bg-[#166A92] text-white font-bold text-sm transition">+ 1 gelas · 250 ml</button>
+            <button type="button" onclick="addWaterMl(500)" class="touch-target px-4 py-2.5 rounded-xl bg-[#E3F3FA] hover:bg-[#CDE8F5] text-[#17719A] font-bold text-sm transition">+ 500</button>
           </div>
         </div>
 
-        <!-- OLAHRAGA (muncul hanya jika ada) -->
-        <div id="home-activity-card" class="hidden card-main !py-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-bold text-[#76736A]">Olahraga</p>
-            <span id="home-act-total" class="text-[11px] font-bold text-[#36734E]"></span>
-          </div>
-          <div id="home-activities" class="space-y-1.5"></div>
-        </div>
         <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
-        <div class="card-main p-3.5 sm:p-4 space-y-2.5">
+        <div id="home-quick-drop-card" class="card-main p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-[#2A2823]">Catat Instan</span>
             <span class="text-[11px] text-[#76736A]">Tulis singkat, periksa, lalu simpan</span>
@@ -533,6 +523,15 @@
             <span id="home-meal-timeline-sub" class="text-[11px] text-[#76736A]"></span>
           </div>
           <div id="home-meal-timeline"></div>
+        </div>
+
+        <!-- OLAHRAGA (muncul hanya jika ada) -->
+        <div id="home-activity-card" class="hidden card-main !py-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-[#76736A]">Olahraga</p>
+            <span id="home-act-total" class="text-[11px] font-bold text-[#36734E]"></span>
+          </div>
+          <div id="home-activities" class="space-y-1.5"></div>
         </div>
 
         </div>
@@ -636,48 +635,16 @@
           <button type="button" onclick="cancelAiScan()" class="touch-target ml-auto shrink-0 px-3 py-1.5 rounded-lg bg-[#F0EEE6] border border-[#E6E3D8] text-xs font-bold text-[#2A2823] hover:bg-[#E5EFE2] transition">Batal</button>
         </div>
 
-        <!-- Hasil Scan AI (Dapat Diedit) -->
+        <!-- Hasil Scan AI: periksa & edit dulu sebelum disimpan (sama seperti Catat Instan) -->
         <div id="ai-preview-card" class="hidden card-main space-y-3 tab-fade">
           <div class="flex items-start gap-3">
             <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E6E3D8] shrink-0" />
             <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E5EFE2] text-[#36734E]">Hasil Scan (Bisa Diedit)</span>
-                <button type="button" onclick="closeAiPreviewCard()" class="text-xs font-semibold text-[#76736A] hover:text-[#2A2823]">Batal</button>
-              </div>
-              <input type="text" id="ai-preview-name" class="touch-target w-full mt-1.5 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-1.5 text-sm font-bold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-              <p id="ai-preview-note" class="text-xs text-[#76736A] mt-1 leading-relaxed"></p>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E5EFE2] text-[#36734E]">Hasil Scan AI</span>
+              <p id="ai-preview-note" class="text-xs text-[#76736A] mt-1.5 leading-relaxed"></p>
             </div>
           </div>
-
-          <div id="ai-preview-breakdown" class="hidden bg-[#F0EEE6] rounded-xl p-2.5 text-xs text-[#2A2823] space-y-1"></div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-[#76736A] mb-1">Kalori (kkal)</label>
-              <input type="number" id="ai-preview-cal" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-sm font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E]" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#76736A] mb-1">Protein (gram)</label>
-              <input type="number" id="ai-preview-prot" class="touch-target w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3 py-2 text-sm font-extrabold text-[#36734E] focus:outline-none focus:border-[#36734E]" />
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-[#F0EEE6] rounded-xl px-3.5 py-2">
-            <span class="text-xs font-bold text-[#2A2823]">Jumlah porsi</span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="updateAiQty(-0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6E3D8] text-base font-bold text-[#2A2823]">−</button>
-              <span id="ai-qty-label" class="w-12 text-center font-extrabold text-sm text-[#2A2823]">×1</span>
-              <button type="button" onclick="updateAiQty(0.5)" class="touch-target w-11 h-11 rounded-xl bg-white border border-[#E6E3D8] text-base font-bold text-[#2A2823]">+</button>
-            </div>
-          </div>
-
-          <button type="button" onclick="addAiPreviewToLog()" class="touch-target w-full py-3 px-4 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">
-            Simpan ke Catatan Makanan
-          </button>
-          <button type="button" onclick="closeAiPreviewCard()" class="touch-target w-full py-2.5 px-4 rounded-xl bg-white border border-[#E6E3D8] text-[#2A2823] font-bold text-sm hover:bg-[#F0EEE6] transition">
-            Scan Lagi
-          </button>
+          <div id="ai-review-box"></div>
         </div>
 
       </section>
@@ -724,9 +691,10 @@
             </div>
 
             <div class="inline-flex bg-[#F0EEE6] p-1 rounded-xl border border-[#E6E3D8] self-start">
-              <button type="button" id="range-btn-all" onclick="setChartRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition">Semua</button>
-              <button type="button" id="range-btn-30" onclick="setChartRange('30')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">30 Hari</button>
+              <button type="button" id="range-btn-7" onclick="setChartRange('7')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">7 Hari</button>
               <button type="button" id="range-btn-14" onclick="setChartRange('14')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">14 Hari</button>
+              <button type="button" id="range-btn-30" onclick="setChartRange('30')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#76736A] hover:text-[#2A2823] transition">30 Hari</button>
+              <button type="button" id="range-btn-all" onclick="setChartRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition">Semua</button>
             </div>
           </div>
 
@@ -774,7 +742,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Kalender Konsistensi</h2>
-              <p class="text-xs text-[#76736A]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#36734E]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Ketuk tanggal untuk membuka catatan.</p>
+              <p class="text-xs text-[#76736A]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#36734E]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Hari konsisten = makan tercatat dan tidak melewati batas kalori. Ketuk tanggal untuk membuka catatan.</p>
             </div>
             <div class="flex items-center gap-3 text-xs text-[#76736A]">
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F0EEE6] border border-[#E6E3D8] inline-block"></span> Kosong</span>
@@ -1123,14 +1091,6 @@
       { id: 'preset_gorengan', name: 'Gorengan', calories: 200, protein: 2 }
     ];
 
-    const DEFAULT_HABITS = [
-      { id: 'hab_lari', title: 'Lari 3 km', bonusCalories: 210, recoveryWarning: false },
-      { id: 'hab_squat', title: 'Latihan Kekuatan / Squat', bonusCalories: 80, recoveryWarning: true },
-      { id: 'hab_tidur', title: 'Tidur ≥ 7 jam', bonusCalories: 0, recoveryWarning: false },
-      { id: 'hab_air', title: 'Minum air cukup', bonusCalories: 0, recoveryWarning: false },
-      { id: 'hab_manis', title: 'Tanpa manis/gorengan berlebih', bonusCalories: 0, recoveryWarning: false }
-    ];
-
     function formatDateISO(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1144,7 +1104,6 @@
         lastMealAt: null,
         goals: { ...RECOMMENDED_GOALS },
         foodPresets: DEFAULT_FOOD_PRESETS.map(item => ({ ...item })),
-        habits: DEFAULT_HABITS.map(item => ({ ...item })),
         logs: {}
       };
     }
@@ -1170,16 +1129,11 @@
           ? parsed.foodPresets
           : DEFAULT_FOOD_PRESETS.map(item => ({ ...item }));
 
-        const habits = Array.isArray(parsed.habits) && parsed.habits.length > 0
-          ? parsed.habits
-          : DEFAULT_HABITS.map(item => ({ ...item }));
-
         return {
           onboardingCompleted: Boolean(parsed.onboardingCompleted),
           lastMealAt: typeof parsed.lastMealAt === 'string' ? parsed.lastMealAt : null,
           goals: mergedGoals,
           foodPresets,
-          habits,
           logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {}
         };
       } catch (err) {
@@ -1248,7 +1202,7 @@
     function getDayLog(isoStr) {
       const raw = studioState.logs[isoStr];
       if (!raw || typeof raw !== 'object') {
-        return { weight: null, weighIns: [], foods: [], completedHabits: [], activities: [], sleepHours: null, waterMl: 0 };
+        return { weight: null, weighIns: [], foods: [], activities: [], sleepHours: null, waterMl: 0 };
       }
       let wi = Array.isArray(raw.weighIns)
         ? raw.weighIns.filter(w => w && !isNaN(Number(w.kg)) && Number(w.kg) > 0).map(w => ({ kg: Number(w.kg), at: w.at || null }))
@@ -1260,7 +1214,6 @@
         weight: wi.length ? wi[0].kg : null,
         weighIns: wi,
         foods: Array.isArray(raw.foods) ? raw.foods : [],
-        completedHabits: Array.isArray(raw.completedHabits) ? raw.completedHabits : [],
         activities: Array.isArray(raw.activities) ? raw.activities : [],
         sleepHours: raw.sleepHours != null && !isNaN(Number(raw.sleepHours)) ? Number(raw.sleepHours) : null,
         waterMl: Number(raw.waterMl) || 0
@@ -1278,7 +1231,7 @@
 
     /**
      * =========================================================================
-     * KALKULASI ANALITIK BERAT BADAN, KALORI & KEBIASAAN
+     * KALKULASI ANALITIK BERAT BADAN & KALORI
      * =========================================================================
      */
 
@@ -1297,25 +1250,6 @@
           burnedKcal: burned,
           bonusKcal: Math.round(burned * 0.5)
         });
-      });
-
-      // 2. Kebiasaan harian berkalori yang dicentang (hindari duplikasi jika nama mirip sudah tercatat di atas)
-      studioState.habits.forEach(hab => {
-        if (log.completedHabits.includes(hab.id) && (Number(hab.bonusCalories) || 0) > 0) {
-          const normTitle = hab.title.toLowerCase().slice(0, 6);
-          const alreadyLogged = unified.some(u => u.name.toLowerCase().includes(normTitle));
-          if (!alreadyLogged) {
-            const burned = Number(hab.bonusCalories) || 0;
-            unified.push({
-              type: 'habit',
-              habitId: hab.id,
-              name: hab.title,
-              source: 'Checklist Kebiasaan',
-              burnedKcal: burned,
-              bonusKcal: Math.round(burned * 0.5)
-            });
-          }
-        }
       });
 
       const totalBurned = unified.reduce((s, x) => s + x.burnedKcal, 0);
@@ -1347,16 +1281,11 @@
       };
     }
 
-    function getDayHabitSummary(isoStr) {
+    function isGoodCalorieDay(isoStr) {
       const log = getDayLog(isoStr);
-      const totalHabits = studioState.habits.length;
-      const validCompleted = log.completedHabits.filter(id => studioState.habits.some(h => h.id === id));
-      const pct = totalHabits > 0 ? Math.round((validCompleted.length / totalHabits) * 100) : 0;
-      return {
-        completedCount: validCompleted.length,
-        totalCount: totalHabits,
-        percent: pct
-      };
+      if (!log.foods.length) return false;
+      const n = getDayNutritionSummary(isoStr);
+      return n.usedCalories <= n.allowedCalories;
     }
 
     function computeWeightSeries() {
@@ -1434,15 +1363,17 @@
         etaSub = `Perkiraan ±${weeksLeft.toFixed(1)} minggu lagi`;
       }
 
-      let totalScoreSum = 0;
+      // Hari konsisten = ada makanan tercatat dan tidak melewati batas kalori
+      const todayIsoC = formatDateISO(new Date());
       let consistentDays = 0;
+      let elapsedDays = 0;
       for (let i = 0; i < totalDays; i++) {
         const dIso = addDaysISO(startDate, i);
-        const hSummary = getDayHabitSummary(dIso);
-        totalScoreSum += hSummary.percent;
-        if (hSummary.percent >= 75) consistentDays++;
+        if (dIso > todayIsoC) break;
+        elapsedDays++;
+        if (isGoodCalorieDay(dIso)) consistentDays++;
       }
-      const avgConsistencyPct = Math.round(totalScoreSum / totalDays);
+      const avgConsistencyPct = elapsedDays > 0 ? Math.round((consistentDays / elapsedDays) * 100) : 0;
 
       return {
         series,
@@ -1458,6 +1389,7 @@
         etaSub,
         avgConsistencyPct,
         consistentDays,
+        elapsedDays,
         totalDays
       };
     }
@@ -1646,7 +1578,7 @@
       const r = studioState.logs[iso];
       if (!r || typeof r !== 'object') return false;
       return r.weight != null || (r.foods && r.foods.length) || (r.activities && r.activities.length) ||
-        (r.completedHabits && r.completedHabits.length) || r.sleepHours != null || Number(r.waterMl) > 0;
+        r.sleepHours != null || Number(r.waterMl) > 0;
     }
 
     function setActiveFromStrip(iso) { activeDate = iso; renderAll(); }
@@ -1672,25 +1604,9 @@
       }).join('');
     }
 
-    function renderHomeCalRing(nut) {
-      const el = document.getElementById('home-cal-ring');
-      if (!el) return;
-      const r = 34, C = 2 * Math.PI * r;
-      const ratio = Math.max(0, nut.usedCalories / Math.max(1, nut.allowedCalories));
-      const over = ratio > 1;
-      const dash = Math.min(1, ratio) * C;
-      const color = over ? '#D69A50' : '#36734E';
-      el.innerHTML = `<svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${Math.round(ratio * 100)} persen jatah kalori terpakai">
-        <circle cx="42" cy="42" r="${r}" fill="none" stroke="#E5EFE2" stroke-width="8"/>
-        <circle cx="42" cy="42" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} ${C}" transform="rotate(-90 42 42)" style="transition:stroke-dasharray .5s ease"/>
-        <text x="42" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#2A2823" style="font-variant-numeric:tabular-nums">${Math.round(ratio * 100)}%</text>
-      </svg>`;
-    }
-
     function renderHomeTab() {
       const g = studioState.goals;
       const analytics = computeWeightSeries();
-      const nut = getDayNutritionSummary(activeDate);
       const log = getDayLog(activeDate);
       const todayIso = formatDateISO(new Date());
 
@@ -1727,43 +1643,7 @@
       renderHomeWeighIns(analytics);
       renderHomeActivities();
 
-      // 3. Kartu Nutrisi Harian
-      const remCalEl = document.getElementById('home-cal-remaining');
-      const remCalLbl = document.getElementById('home-cal-remaining-label');
-      if (nut.remainingCalories >= 0) {
-        remCalEl.textContent = nut.remainingCalories.toLocaleString('id-ID');
-        remCalEl.className = 'text-3xl sm:text-4xl font-extrabold text-[#2A2823] tracking-tight';
-        remCalLbl.textContent = 'kkal tersisa';
-        remCalLbl.className = 'text-xs sm:text-sm font-semibold text-[#36734E]';
-      } else {
-        remCalEl.textContent = Math.abs(nut.remainingCalories).toLocaleString('id-ID');
-        remCalEl.className = 'text-3xl sm:text-4xl font-extrabold text-[#D69A50] tracking-tight';
-        remCalLbl.textContent = 'kkal di atas batas';
-        remCalLbl.className = 'text-xs sm:text-sm font-semibold text-[#D69A50]';
-      }
-
-      document.getElementById('home-cal-sub').textContent =
-        `${nut.usedCalories.toLocaleString('id-ID')} dimakan dari jatah ${nut.allowedCalories.toLocaleString('id-ID')} kkal` +
-        (nut.bonusCal > 0 ? ` (dasar ${nut.baseCal.toLocaleString('id-ID')} + ${nut.bonusCal} aktivitas)` : '');
-
-      const bonusPill = document.getElementById('home-cal-bonus-pill');
-      if (bonusPill) {
-        if (nut.bonusCal > 0) {
-          bonusPill.textContent = `+${nut.bonusCal} kkal kuota dari ${nut.burnedCal} kkal aktivitas`;
-          bonusPill.classList.remove('hidden');
-        } else {
-          bonusPill.classList.add('hidden');
-        }
-      }
-
-      document.getElementById('home-prot-used').textContent = nut.usedProtein;
-      document.getElementById('home-prot-target').textContent = nut.targetProt;
-      const protPct = Math.min(100, Math.round((nut.usedProtein / Math.max(1, nut.targetProt)) * 100));
-      document.getElementById('home-prot-bar').style.width = `${protPct}%`;
-
       renderHomeWeekStrip();
-      renderHomeCalRing(nut);
-      renderHomeLastMealTimer();
       renderMealTimeline();
     }
 
@@ -1818,7 +1698,7 @@
       if (sessions.length === 0) {
         if (subEl) subEl.textContent = '';
         el.innerHTML = `<p class="text-xs text-[#76736A] py-3 text-center bg-[#F0EEE6] rounded-2xl">${
-          log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada catatan waktunya.' : 'Belum ada makanan yang dicatat. Jam makan akan muncul di sini.'
+          log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada catatan waktunya.' : ('Belum ada makanan yang dicatat. Jam makan akan muncul di sini.' + (isToday && studioState.lastMealAt ? ` Makan terakhir ${formatClockHM(studioState.lastMealAt)} • ${formatElapsedSince(studioState.lastMealAt)} lalu.` : ''))
         }</p>`;
         return;
       }
@@ -1943,29 +1823,6 @@
       return dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.');
     }
 
-    function renderHomeLastMealTimer() {
-      const el = document.getElementById('home-last-meal-text');
-      if (!el) return;
-
-      const lastMealAt = studioState.lastMealAt;
-      if (!lastMealAt) {
-        el.textContent = 'Makan terakhir: belum tercatat';
-        return;
-      }
-
-      const clock = formatClockHM(lastMealAt);
-      const elapsed = formatElapsedSince(lastMealAt);
-      el.innerHTML = `Makan terakhir <strong class="text-[#2A2823]">${clock}</strong> • <strong class="text-[#36734E]">${elapsed}</strong> belum makan`;
-    }
-
-    function adjustLastMealTime() {
-      const input = document.getElementById('meal-time-input');
-      input.value = studioState.lastMealAt ? formatClockHM(studioState.lastMealAt).replace('.', ':') : '';
-      const m = document.getElementById('meal-time-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
     function closeLastMealModal() {
       editingMealIdxs = null;
       document.getElementById('meal-modal-title').textContent = 'Jam Makan Terakhir';
@@ -1978,7 +1835,7 @@
     function applyLastMealDate(chosen) {
       if (editingMealIdxs) { applyMealSessionTime(chosen.getHours(), chosen.getMinutes()); return; }
       recordLastMealNow(chosen);
-      renderHomeLastMealTimer();
+      renderMealTimeline();
       updateProgressNotification(true);
       closeLastMealModal();
       showToast(`Jam makan terakhir diatur ke ${formatClockHM(chosen.toISOString())}.`, 'success');
@@ -2057,7 +1914,6 @@
       }
       const log = ensureDayLog(activeDate);
       addWeighIn(log, kg, hmToIso(document.getElementById('weigh-time').value));
-      syncSW(log);
       saveStudioState();
       closeWeighModal();
       renderAll();
@@ -2083,10 +1939,52 @@
       if (card) card.classList.toggle('hidden', !sum.items.length);
       if (!sum.items.length) { el.innerHTML = ''; return; }
       el.innerHTML = sum.items.map(a => {
-        const del = a.type === 'habit' ? `toggleHabitCompletion('${a.habitId}')` : `deleteActivity(${a.index})`;
+        const del = `deleteActivity(${a.index})`;
         return `<div class="flex items-center justify-between gap-2 bg-[#F0EEE6] rounded-xl pl-3 pr-1.5 py-2"><div class="min-w-0"><p class="text-xs font-bold text-[#2A2823] truncate">${escapeHTML(a.name)}</p><p class="text-[11px] text-[#76736A] tabular-nums">${a.burnedKcal} kkal terbakar · <span class="font-bold text-[#36734E]">+${a.bonusKcal} jatah</span></p></div><button type="button" onclick="${del}" aria-label="Hapus olahraga" class="w-6 h-6 shrink-0 rounded-full text-[#76736A] hover:bg-[#E6E3D8] leading-none">×</button></div>`;
       }).join('');
     }
+
+    function addWaterMl(ml, iso) {
+      iso = iso || activeDate;
+      const log = ensureDayLog(iso);
+      log.waterMl = Math.max(0, (Number(log.waterMl) || 0) + ml);
+      saveStudioState();
+      renderAll();
+      showToast(`${ml > 0 ? '+' : ''}${ml} ml • ${log.waterMl.toLocaleString('id-ID')}/${waterTarget().toLocaleString('id-ID')} ml`, 'success');
+    }
+
+    // Tambah air dari tombol notifikasi: service worker menyimpan antrean, halaman menerapkannya
+    async function applyPendingWater() {
+      try {
+        if (!('caches' in window)) return;
+        const c = await caches.open('turunyuk-pending');
+        const r = await c.match('pending-water');
+        if (!r) return;
+        await c.delete('pending-water');
+        const arr = await r.json();
+        const perDay = {};
+        (Array.isArray(arr) ? arr : []).forEach(x => {
+          const d = formatDateISO(new Date(Number(x.at) || Date.now()));
+          perDay[d] = (perDay[d] || 0) + (Number(x.ml) || 0);
+        });
+        let total = 0;
+        Object.keys(perDay).forEach(d => {
+          const log = ensureDayLog(d);
+          log.waterMl = Math.max(0, (Number(log.waterMl) || 0) + perDay[d]);
+          total += perDay[d];
+        });
+        if (total > 0) {
+          saveStudioState();
+          renderAll();
+          showToast(`+${total} ml dari notifikasi tercatat.`, 'success');
+        }
+      } catch (e) {}
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'pending-water') applyPendingWater(); });
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) applyPendingWater(); });
+    window.addEventListener('load', applyPendingWater);
 
     function renderHomeWeighIns(analytics) {
       const el = document.getElementById('home-weighins');
@@ -2139,18 +2037,6 @@
           sub.textContent = `Rata-rata ${avg.toLocaleString('id-ID')} kkal/hari · ${ok} dari ${logged.length} hari dalam jatah. Garis putus-putus = jatah.`;
         }
       }
-    }
-
-    function toggleHabitCompletion(habitId) {
-      const log = ensureDayLog(activeDate);
-      const exists = log.completedHabits.includes(habitId);
-      if (exists) {
-        log.completedHabits = log.completedHabits.filter(id => id !== habitId);
-      } else {
-        log.completedHabits.push(habitId);
-      }
-      saveStudioState();
-      renderAll();
     }
 
     /**
@@ -2455,26 +2341,17 @@
         if (!rawJson) throw new Error('Respon AI kosong.');
 
         const parsed = JSON.parse(rawJson);
-        document.getElementById('ai-preview-name').value = parsed.mealName || 'Makanan Hasil Scan';
         document.getElementById('ai-preview-note').textContent = parsed.note || '';
-        document.getElementById('ai-preview-cal').value = Math.max(0, Number(parsed.totalCalories) || 0);
-        document.getElementById('ai-preview-prot').value = Math.max(0, Number(parsed.totalProtein) || 0);
-        aiBase = { cal: Number(parsed.totalCalories) || 0, prot: Number(parsed.totalProtein) || 0 };
-        aiQty = 1;
-        updateAiQty(0);
-
-        const breakdownEl = document.getElementById('ai-preview-breakdown');
-        if (Array.isArray(parsed.items) && parsed.items.length > 0) {
-          breakdownEl.innerHTML = parsed.items.map(it => `
-            <div class="flex justify-between gap-2">
-              <span class="truncate">• ${escapeHTML(it.name)} <span class="text-[#76736A]">(${escapeHTML(it.portion || '-')})</span></span>
-              <span class="shrink-0 font-semibold text-[#2A2823]">${it.calories} kkal • ${it.protein}g</span>
-            </div>
-          `).join('');
-          breakdownEl.classList.remove('hidden');
-        } else {
-          breakdownEl.classList.add('hidden');
+        const rows = (Array.isArray(parsed.items) ? parsed.items : []).map(it => {
+          const uc = Math.max(0, Number(it.calories) || 0), up = Math.max(0, Number(it.protein) || 0);
+          return { name: it.name || 'Makanan', portion: it.portion || '', qty: 1, _uc: uc, _up: up, cal: Math.round(uc), prot: Math.round(up) };
+        });
+        if (!rows.length) {
+          const uc = Math.max(0, Number(parsed.totalCalories) || 0), up = Math.max(0, Number(parsed.totalProtein) || 0);
+          rows.push({ name: parsed.mealName || 'Makanan Hasil Scan', portion: '', qty: 1, _uc: uc, _up: up, cal: Math.round(uc), prot: Math.round(up) });
         }
+        scanDraft = { items: rows };
+        renderScanDraft();
 
         previewEl.classList.remove('hidden');
         scanOk = true;
@@ -2497,21 +2374,109 @@
       }
     }
 
-    function addAiPreviewToLog() {
-      const name = document.getElementById('ai-preview-name').value.trim() || 'Scan Foto Makanan';
-      const calories = Math.max(0, parseInt(document.getElementById('ai-preview-cal').value, 10) || 0);
-      const protein = Math.max(0, parseInt(document.getElementById('ai-preview-prot').value, 10) || 0);
+    /* ===== Periksa hasil Scan AI: baris bisa diedit/dihapus, total, Batal/Simpan (sama seperti Catat Instan) ===== */
+    let scanDraft = null;
 
+    function renderScanDraft() {
+      const box = document.getElementById('ai-review-box');
+      if (!box) return;
+      const d = scanDraft;
+      if (!d) { box.innerHTML = ''; return; }
+      let h = '<div class="border border-[#C6DF8A] bg-[#F7FAF3] rounded-2xl p-3 space-y-3">';
+      h += '<p class="text-xs font-extrabold text-[#2A2823]">Periksa &amp; edit dulu sebelum disimpan</p>';
+      if (!d.items.length) {
+        h += '<p class="text-xs text-[#76736A]">Semua baris dihapus. Ketuk Batal untuk scan ulang.</p>';
+      }
+      d.items.forEach((it, i) => {
+        h += `<div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E] shrink-0">Makanan</span>
+            <input type="text" value="${escapeHTML(it.name)}" oninput="scanItem(${i}, 'name', this.value)" aria-label="Nama" class="${QD_INP}">
+            <button type="button" onclick="scanRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#C76B65] hover:bg-[#F0EEE6] text-lg font-bold leading-none">×</button>
+          </div>
+          ${it.portion ? `<p class="text-[11px] text-[#76736A] -mt-1">Perkiraan AI: ${escapeHTML(it.portion)}</p>` : ''}
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="${QD_LBL}">Porsi</label><input type="number" step="0.5" min="0" inputmode="decimal" value="${it.qty}" oninput="scanItem(${i}, 'qty', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL}">Kkal (total)</label><input id="sd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="scanItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL}">Protein (g)</label><input id="sd-prot-${i}" type="number" inputmode="numeric" value="${it.prot}" oninput="scanItem(${i}, 'prot', this.value)" class="${QD_INP}"></div>
+          </div>
+        </div>`;
+      });
+      if (d.items.length) h += '<p id="sd-total" class="text-[11px] font-semibold text-[#76736A]"></p>';
+      h += `<div class="flex items-center gap-2 pt-0.5">
+          <button type="button" onclick="closeAiPreviewCard()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-bold text-xs sm:text-sm transition">Batal</button>
+          <button type="button" onclick="saveScanDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
+        </div></div>`;
+      box.innerHTML = h;
+      updateScanTotal();
+    }
+
+    function updateScanTotal() {
+      const el = document.getElementById('sd-total');
+      if (!el || !scanDraft) return;
+      let c = 0, p = 0;
+      scanDraft.items.forEach(it => { c += it.cal; p += it.prot; });
+      el.textContent = `Makanan: ${c.toLocaleString('id-ID')} kkal • ${p} g protein`;
+    }
+
+    function scanItem(i, key, val) {
+      const it = scanDraft && scanDraft.items[i];
+      if (!it) return;
+      if (key === 'name') { it.name = val; return; }
+      const n = Math.max(0, parseFloat(String(val).replace(',', '.')) || 0);
+      if (key === 'qty') {
+        it.qty = n;
+        it.cal = Math.round(it._uc * n);
+        it.prot = Math.round(it._up * n);
+        const c = document.getElementById('sd-cal-' + i), pr = document.getElementById('sd-prot-' + i);
+        if (c) c.value = it.cal;
+        if (pr) pr.value = it.prot;
+      } else if (key === 'cal') {
+        it.cal = Math.round(n);
+        it._uc = it.qty > 0 ? n / it.qty : n;
+      } else if (key === 'prot') {
+        it.prot = Math.round(n);
+        it._up = it.qty > 0 ? n / it.qty : n;
+      }
+      updateScanTotal();
+    }
+
+    function scanRemove(i) {
+      if (!scanDraft) return;
+      scanDraft.items.splice(i, 1);
+      renderScanDraft();
+    }
+
+    function saveScanDraft() {
+      const d = scanDraft;
+      if (!d) return;
       const log = ensureDayLog(activeDate);
-      log.foods.push({ name: `${name} (Scan AI)`, calories, protein, qty: aiQty, at: mealStamp() });
+      const stamp = mealStamp();
+      const saved = [];
+      let totalCal = 0;
+      d.items.forEach(it => {
+        const name = (it.name || '').trim();
+        if (!name && !(it.cal > 0) && !(it.prot > 0)) return;
+        const nm = name || 'Scan Foto Makanan';
+        log.foods.push({ name: nm, calories: it.cal, protein: it.prot, qty: it.qty || 1, at: stamp, source: 'Scan AI' });
+        saved.push(nm);
+        totalCal += it.cal;
+      });
+      if (!saved.length) {
+        showToast('Tidak ada yang bisa disimpan. Isi atau pertahankan minimal satu baris.', 'error');
+        return;
+      }
       recordLastMealNow();
       saveStudioState();
       renderAll();
       closeAiPreviewCard();
-      showToast(`+ ${name} (${calories} kkal) tersimpan!`, 'success');
+      showToast(`+ ${saved.length > 1 ? saved.length + ' item' : saved[0]} (${totalCal.toLocaleString('id-ID')} kkal) tersimpan!`, 'success');
     }
 
     function closeAiPreviewCard() {
+      scanDraft = null;
+      const box = document.getElementById('ai-review-box');
+      if (box) box.innerHTML = '';
       document.getElementById('ai-preview-card').classList.add('hidden');
       setScanPanelVisible(true);
       if (isScanTabActive()) startScanCamera();
@@ -2561,7 +2526,7 @@
       document.getElementById('kpi-eta-sub').textContent = a.etaSub;
 
       document.getElementById('kpi-consistency-score').textContent = `${a.avgConsistencyPct}%`;
-      document.getElementById('kpi-consistency-sub').textContent = `${a.consistentDays} dari ${a.totalDays} hari konsisten`;
+      document.getElementById('kpi-consistency-sub').textContent = `${a.consistentDays} dari ${a.elapsedDays} hari berjalan konsisten`;
 
       renderProgressSvgChart(a);
       renderConsistencyHeatmap(a);
@@ -2569,7 +2534,7 @@
 
     function setChartRange(rangeKey) {
       chartRangeFilter = rangeKey;
-      ['all', '30', '14'].forEach(k => {
+      ['7', '14', '30', 'all'].forEach(k => {
         const btn = document.getElementById(`range-btn-${k}`);
         if (k === rangeKey) {
           btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#36734E] text-white transition';
@@ -2750,11 +2715,11 @@
           const dayIdx = w * 7 + d;
           const dateStr = addDaysISO(startIso, dayIdx);
           const log = getDayLog(dateStr);
-          const habitInfo = getDayHabitSummary(dateStr);
-          const hasActivity = log.weight !== null || log.foods.length > 0 || habitInfo.completedCount > 0;
+          const nutDay = getDayNutritionSummary(dateStr);
+          const hasActivity = log.weight !== null || log.foods.length > 0;
 
           let boxStyle = 'bg-white border-[#E6E3D8] text-[#76736A]';
-          if (habitInfo.percent >= 75) {
+          if (isGoodCalorieDay(dateStr)) {
             boxStyle = 'bg-[#36734E] border-[#36734E] text-white font-bold';
             goodDaysInWeek++;
           } else if (hasActivity) {
@@ -2765,7 +2730,7 @@
           const dayNum = parseISO(dateStr).getDate();
 
           cells += `
-            <button type="button" onclick="jumpFromHeatmapToDate('${dateStr}')" title="${formatDateID(dateStr)} • Kebiasaan ${habitInfo.percent}%"
+            <button type="button" onclick="jumpFromHeatmapToDate('${dateStr}')" title="${formatDateID(dateStr)}${log.foods.length ? ' • ' + Math.round(nutDay.usedCalories).toLocaleString('id-ID') + '/' + Math.round(nutDay.allowedCalories).toLocaleString('id-ID') + ' kkal' : ''}"
               class="h-9 rounded-xl border ${boxStyle} ${isCurrent} flex items-center justify-center text-xs transition hover:scale-105">
               ${dayNum}
             </button>
@@ -2911,17 +2876,10 @@
           const baseW = Number(studioState.goals.startWeight) || 83;
           const offsets = [0.0, -0.2, 0.1, -0.3, -0.5, -0.4, -0.7, -0.8, -0.7, -1.0, -1.1, -1.0, -1.3, -1.4];
 
-          const hIds = studioState.habits.map(h => h.id);
           const demoLogs = {};
 
           for (let i = 0; i < 14; i++) {
             const dIso = addDaysISO(startIso, i);
-            const completed = [];
-            if (hIds[0] && i % 2 === 0) completed.push(hIds[0]);
-            if (hIds[1] && i % 2 === 1) completed.push(hIds[1]);
-            if (hIds[2] && i !== 5) completed.push(hIds[2]);
-            if (hIds[3] && i !== 9) completed.push(hIds[3]);
-
             demoLogs[dIso] = {
               weight: Number((baseW + offsets[i]).toFixed(1)),
               foods: [
@@ -2933,7 +2891,6 @@
                 { name: 'Dada ayam', calories: 165, protein: 31, qty: 1 },
                 { name: 'Pisang', calories: 90, protein: 1, qty: 1 }
               ],
-              completedHabits: completed,
               activities: [],
               sleepHours: i % 3 === 0 ? 6 : 7,
               waterMl: i % 4 === 0 ? 1750 : 2250
@@ -2988,9 +2945,6 @@
             foodPresets: Array.isArray(incoming.foodPresets) && incoming.foodPresets.length > 0
               ? incoming.foodPresets
               : DEFAULT_FOOD_PRESETS.map(item => ({ ...item })),
-            habits: Array.isArray(incoming.habits) && incoming.habits.length > 0
-              ? incoming.habits
-              : DEFAULT_HABITS.map(item => ({ ...item })),
             logs: incoming.logs
           };
           activeDate = computeInitialActiveDate();
@@ -3009,7 +2963,7 @@
     function confirmResetStudioData() {
       openConfirm(
         'Reset Seluruh Data?',
-        'Seluruh catatan berat badan, makanan, kebiasaan, dan preset akan dihapus dari perangkat ini. Sebaiknya Export JSON terlebih dahulu.',
+        'Seluruh catatan berat badan, makanan, dan preset akan dihapus dari perangkat ini. Sebaiknya Export JSON terlebih dahulu.',
         () => {
           studioState = createInitialState();
           activeDate = computeInitialActiveDate();
@@ -3080,12 +3034,6 @@
     /* ===== Fitur Tambahan (Porsi, Diary AI/Offline, Simulasi Defisit, Target Otomatis, Tidur & Air) ===== */
     let aiBase = { cal: 0, prot: 0 }, aiQty = 1, diaryItems = [], diaryExtra = {};
 
-    function updateAiQty(d) {
-      aiQty = Math.max(0.5, aiQty + d);
-      document.getElementById('ai-qty-label').textContent = '×' + aiQty;
-      document.getElementById('ai-preview-cal').value = Math.round(aiBase.cal * aiQty);
-      document.getElementById('ai-preview-prot').value = Math.round(aiBase.prot * aiQty);
-    }
 
     const FOOD_DB = {
       'nasi goreng': [350, 8], 'mie goreng': [400, 9], 'mie ayam': [400, 15], 'nasi uduk': [300, 6],
@@ -3185,7 +3133,6 @@
 
       let data = null;
       const key = getSavedGeminiKey();
-      const hl = studioState.habits.filter(h => !['hab_tidur', 'hab_air'].includes(h.id));
 
       if (key) {
         try {
@@ -3195,7 +3142,7 @@
             contents: [{
               role: 'user',
               parts: [{
-                text: `Baca catatan harian berbahasa Indonesia ini dan isi: weight (kg, hanya jika disebut), weightTime (jam timbang format HH:MM 24 jam; isi hanya jika jam atau waktunya disebut: pagi=06:30, siang=12:30, sore=17:00, malam=21:00; kosongkan jika tidak disebut), sleepHours (jam tidur semalam, hanya jika disebut), waterMl (total minum dalam ml; 1 gelas=250, 1 botol=600; hanya jika disebut), habitIds (id kebiasaan yang jelas sudah dilakukan dari daftar: ${hl.map(h => h.id + ' = ' + h.title).join('; ')}), dan items. Untuk items makanan: kind="food", qty=jumlah porsi, calories dan protein untuk 1 porsi. Untuk aktivitas fisik: kind="activity", qty=1, calories=perkiraan kkal terbakar total (berat badan ${getCurrentWeight().toFixed(1)} kg), protein=0. Jangan masukkan air putih sebagai makanan. Catatan: ${text}`
+                text: `Baca catatan harian berbahasa Indonesia ini dan isi: weight (kg, hanya jika disebut), weightTime (jam timbang format HH:MM 24 jam; isi hanya jika jam atau waktunya disebut: pagi=06:30, siang=12:30, sore=17:00, malam=21:00; kosongkan jika tidak disebut), sleepHours (jam tidur semalam, hanya jika disebut), waterMl (total minum dalam ml; 1 gelas=250, 1 botol=600; hanya jika disebut), dan items. Untuk items makanan: kind="food", qty=jumlah porsi, calories dan protein untuk 1 porsi. Untuk aktivitas fisik: kind="activity", qty=1, calories=perkiraan kkal terbakar total (berat badan ${getCurrentWeight().toFixed(1)} kg), protein=0. Jangan masukkan air putih sebagai makanan. Catatan: ${text}`
               }]
             }],
             generationConfig: {
@@ -3206,7 +3153,6 @@
                   weight: { type: 'NUMBER' }, weightTime: { type: 'STRING' },
                   sleepHours: { type: 'NUMBER' },
                   waterMl: { type: 'INTEGER' },
-                  habitIds: { type: 'ARRAY', items: { type: 'STRING' } },
                   items: { type: 'ARRAY', items: item }
                 }
               }
@@ -3244,11 +3190,10 @@
         weightTime: data.weightTime ? String(data.weightTime).replace('.', ':') : '',
         sleepHours: (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) ? Number(data.sleepHours) : null,
         waterMl: data.waterMl > 0 ? Math.round(Number(data.waterMl)) : null,
-        habits: hl.filter(h => (data.habitIds || []).includes(h.id)).map(h => ({ id: h.id, title: h.title, on: true })),
         items
       };
 
-      if (draft.weight == null && draft.sleepHours == null && draft.waterMl == null && !draft.habits.length && !items.length) {
+      if (draft.weight == null && draft.sleepHours == null && draft.waterMl == null && !items.length) {
         showToast('Belum terbaca. Coba tulis lebih spesifik (mis: Nasi telur, Lari 3 km, BB 82).', 'error');
         return;
       }
@@ -3283,12 +3228,6 @@
         ex.push(`<div><label class="${QD_LBL}">Minum (ml)</label><input type="number" step="50" inputmode="numeric" value="${d.waterMl}" oninput="qdSet('waterMl', this.value)" class="${QD_INP}"></div>`);
       }
       if (ex.length) h += `<div class="grid grid-cols-2 gap-2">${ex.join('')}</div>`;
-
-      if (d.habits.length) {
-        h += '<div class="space-y-1.5">' + d.habits.map((hb, i) =>
-          `<label class="flex items-center gap-2 text-xs font-semibold text-[#2A2823] cursor-pointer"><input type="checkbox" ${hb.on ? 'checked' : ''} onchange="qdHabit(${i}, this.checked)" class="w-4 h-4 rounded accent-[#36734E]"><span>${escapeHTML(hb.title)}</span></label>`
-        ).join('') + '</div>';
-      }
 
       d.items.forEach((it, i) => {
         const isAct = it.kind === 'activity';
@@ -3340,10 +3279,6 @@
       if (key === 'weightTime') { quickDropDraft.weightTime = val; return; }
       const n = parseFloat(String(val).replace(',', '.'));
       quickDropDraft[key] = isNaN(n) ? null : (key === 'waterMl' ? Math.round(n) : n);
-    }
-
-    function qdHabit(i, on) {
-      if (quickDropDraft && quickDropDraft.habits[i]) quickDropDraft.habits[i].on = !!on;
     }
 
     function qdItem(i, key, val) {
@@ -3407,12 +3342,6 @@
         log.waterMl = (log.waterMl || 0) + d.waterMl;
         summaryParts.push(`Minum +${d.waterMl}ml`);
       }
-      d.habits.filter(hb => hb.on).forEach(hb => {
-        if (!log.completedHabits.includes(hb.id)) {
-          log.completedHabits.push(hb.id);
-          summaryParts.push(hb.title);
-        }
-      });
       d.items.forEach(it => {
         const name = (it.name || '').trim();
         if (!name && !(it.cal > 0) && !(it.prot > 0)) return;
@@ -3433,7 +3362,6 @@
       }
 
       if (addedFood) recordLastMealNow();
-      syncSW(log);
       saveStudioState();
 
       const inp = document.getElementById('home-quick-drop-input');
@@ -3621,32 +3549,8 @@
       });
     }
 
-    (function migrateSleepWater() {
-      const H = studioState.habits, old = H.find(h => h.id === 'hab_tidur' && /air cukup/i.test(h.title));
-      if (old && !H.some(h => h.id === 'hab_air')) {
-        old.title = 'Tidur ≥ 7 jam';
-        H.splice(H.indexOf(old) + 1, 0, { id: 'hab_air', title: 'Minum air cukup', bonusCalories: 0, recoveryWarning: false });
-        Object.values(studioState.logs).forEach(l => {
-          if (l && Array.isArray(l.completedHabits) && l.completedHabits.includes('hab_tidur') && !l.completedHabits.includes('hab_air')) {
-            l.completedHabits.push('hab_air');
-          }
-        });
-        saveStudioState();
-      }
-    })();
-
     function waterTarget() {
       return Math.round(computeTargets().water * 1000);
-    }
-
-    function syncSW(log) {
-      const set = (id, ok) => {
-        const has = log.completedHabits.includes(id);
-        if (ok && !has) log.completedHabits.push(id);
-        if (!ok && has) log.completedHabits = log.completedHabits.filter(x => x !== id);
-      };
-      if (log.sleepHours != null) set('hab_tidur', log.sleepHours >= 7);
-      if (log.waterMl > 0) set('hab_air', log.waterMl >= waterTarget());
     }
 
     async function testGeminiKey() {
@@ -3735,7 +3639,7 @@
           offset: -new Date().getTimezoneOffset(),
           progressMin: prefs.progressNotif ? prefs.progressRefreshMinutes : 0,
           progressDay: today,
-          progress: (c => ({ title: c.title, body: c.pushBody }))(buildProgressNotifContent()),
+          progress: (c => ({ title: c.title, body: c.pushBody, mealAt: c.mealAt, wt: c.weightTxt }))(buildProgressNotifContent()),
           progressNew: { title: `${Math.round(studioState.goals.dailyCalories).toLocaleString('id-ID')} kkal tersisa`, body: 'Belum ada catatan hari ini' },
           waterMin: prefs.waterIntervalMinutes,
           weightTime: prefs.weightReminderTime,
@@ -3848,13 +3752,13 @@
         if (navigator.serviceWorker && navigator.serviceWorker.ready) {
           navigator.serviceWorker.ready.then(reg => {
             if (reg && typeof reg.showNotification === 'function') {
-              reg.showNotification(title, {
+              reg.showNotification(title, Object.assign({
                 body,
                 tag,
                 renotify: true,
                 icon: NOTIF_LARGE_ICON,
                 badge: 'icons/badge-96.png'
-              });
+              }, tag === 'turunyuk-water' ? { actions: [{ action: 'add-water', title: '+ Air 250 ml' }] } : {}));
             } else {
               new Notification(title, { body, tag, icon: NOTIF_LARGE_ICON });
             }
@@ -3933,7 +3837,8 @@
 
       const body = `${mealTxt} • ${weightTxt}`;
       const pushBody = studioState.lastMealAt && log.foods.length ? `Makan ${formatClockHM(studioState.lastMealAt)} • ${weightTxt}` : `Belum makan • ${weightTxt}`;
-      return { title, body, pushBody, sig: `${iso}|${title}|${mealTxt}|${weightTxt}` };
+      const mealAt = studioState.lastMealAt && log.foods.length ? new Date(studioState.lastMealAt).getTime() : 0;
+      return { title, body, pushBody, mealAt, weightTxt, sig: `${iso}|${title}|${mealTxt}|${weightTxt}` };
     }
 
     async function closeProgressNotification() {
@@ -3973,7 +3878,7 @@
           if (navigator.serviceWorker) {
             const reg = await navigator.serviceWorker.ready;
             if (reg && typeof reg.showNotification === 'function') {
-              await reg.showNotification(c.title, opts);
+              await reg.showNotification(c.title, Object.assign({ actions: [{ action: 'add-water', title: '+ Air 250 ml' }] }, opts));
               return;
             }
           }
@@ -4068,9 +3973,135 @@
       }
     }
 
+    /* ===== Ring Harian: kalori (luar), protein, air (dalam) ===== */
+    const HOME_RINGS_GEO = { cx: 130, cy: 130, stroke: 18, sweep: 270, start: 135, radii: [112, 88, 64] };
+    let homeRingsBuilt = false;
+
+    function homeRingsPale(hex, mix) {
+      const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+      if (!m) return '#E6E3D8';
+      const c = [m[1], m[2], m[3]].map(h => {
+        const v = parseInt(h, 16);
+        return Math.round(v + (255 - v) * mix).toString(16).padStart(2, '0');
+      });
+      return '#' + c.join('');
+    }
+
+    function homeRingsBuild(wrap) {
+      const G = HOME_RINGS_GEO;
+      const names = ['cal', 'prot', 'water'];
+      let parts = '', defs = '';
+      names.forEach((n, i) => {
+        const r = G.radii[i];
+        const full = 2 * Math.PI * r;
+        const arc = full * G.sweep / 360;
+        const common = `cx="${G.cx}" cy="${G.cy}" r="${r}" fill="none" stroke-width="${G.stroke}" stroke-linecap="round" transform="rotate(${G.start} ${G.cx} ${G.cy})" stroke-dasharray="${arc.toFixed(2)} ${full.toFixed(2)}" pointer-events="stroke"`;
+        defs += `<linearGradient id="home-ring-grad-${n}" gradientUnits="userSpaceOnUse" x1="20" y1="210" x2="240" y2="40">` +
+          `<stop id="home-ring-grad-${n}-a" offset="0" stop-color="#36734E" />` +
+          `<stop id="home-ring-grad-${n}-b" offset="1" stop-color="#36734E" /></linearGradient>`;
+        parts += `<g class="home-ring-grp" id="home-ring-${n}" role="button" tabindex="0" aria-label="">` +
+          `<circle id="home-ring-${n}-track" ${common} stroke="#E6E3D8" style="stroke-dashoffset:0" />` +
+          `<circle id="home-ring-${n}-fill" class="home-ring-fill" data-arc="${arc.toFixed(2)}" ${common} stroke="url(#home-ring-grad-${n})" style="stroke-dashoffset:${arc.toFixed(2)}" />` +
+          `</g>`;
+      });
+      wrap.innerHTML =
+        `<svg viewBox="0 0 260 226" width="100%" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Ring harian: kalori, protein, air" style="display:block;overflow:visible">` +
+        `<defs>${defs}</defs>` +
+        parts +
+        `<text id="home-ring-center-num" x="130" y="127" text-anchor="middle" font-size="30" font-weight="800" fill="#2A2823" style="font-variant-numeric:tabular-nums" pointer-events="none">0</text>` +
+        `<text id="home-ring-center-lbl" x="130" y="147" text-anchor="middle" font-size="13" font-weight="600" fill="#76736A" pointer-events="none">kkal tersisa</text>` +
+        `</svg>`;
+      names.forEach(n => {
+        const g = document.getElementById('home-ring-' + n);
+        g.addEventListener('click', () => addWaterMl(250));
+        g.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); addWaterMl(250); }
+        });
+      });
+      homeRingsBuilt = true;
+      // paksa reflow agar isi ring beranimasi dari kosong saat pertama kali dirender
+      void wrap.getBoundingClientRect();
+    }
+
+    function scrollToQuickDrop() {
+      const el = document.getElementById('home-quick-drop-card');
+      if (!el) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }
+
+    function renderHomeRings() {
+      const wrap = document.getElementById('home-rings-svg');
+      if (!wrap) return;
+      if (!homeRingsBuilt || !document.getElementById('home-ring-cal-fill')) homeRingsBuild(wrap);
+
+      const fmt = n => Math.round(Number(n) || 0).toLocaleString('id-ID');
+      const ratioOf = (used, target) => {
+        used = Number(used) || 0; target = Number(target) || 0;
+        if (target > 0) return used / target;
+        return used > 0 ? 1 : 0;
+      };
+
+      const nut = getDayNutritionSummary(activeDate);
+      const waterMl = Number(getDayLog(activeDate).waterMl) || 0;
+      const waterTgt = Number(waterTarget()) || 0;
+
+      const usedCal = Math.round(Number(nut.usedCalories) || 0);
+      const allowCal = Math.round(Number(nut.allowedCalories) || 0);
+      const usedProt = Math.round(Number(nut.usedProtein) || 0);
+      const tgtProt = Math.round(Number(nut.targetProt) || 0);
+
+      const calRatio = ratioOf(usedCal, allowCal);
+      const GREEN = '#36734E', ORANGE = '#D69A50', RED = '#C76B65', VIOLET = '#8A63D2', SKY = '#2FA4D9';
+      const calColor = usedCal > allowCal ? RED : (calRatio >= 0.9 ? ORANGE : GREEN);
+
+      const rings = [
+        { key: 'cal',   ratio: calRatio,                       color: calColor, name: 'Kalori',  used: usedCal,  target: allowCal, unit: 'kkal' },
+        { key: 'prot',  ratio: ratioOf(usedProt, tgtProt),     color: VIOLET,    name: 'Protein', used: usedProt, target: tgtProt,  unit: 'gram' },
+        { key: 'water', ratio: ratioOf(waterMl, waterTgt),     color: SKY,    name: 'Air',     used: Math.round(waterMl), target: Math.round(waterTgt), unit: 'ml' }
+      ];
+
+      rings.forEach(r => {
+        const fill = document.getElementById(`home-ring-${r.key}-fill`);
+        const track = document.getElementById(`home-ring-${r.key}-track`);
+        const grp = document.getElementById(`home-ring-${r.key}`);
+        const arc = parseFloat(fill.getAttribute('data-arc')) || 0;
+        const pct = Math.max(0, Math.min(1, r.ratio));
+        fill.style.strokeDashoffset = (arc * (1 - pct)).toFixed(2);
+        const gA = document.getElementById(`home-ring-grad-${r.key}-a`), gB = document.getElementById(`home-ring-grad-${r.key}-b`);
+        if (gA) gA.setAttribute('stop-color', homeRingsPale(r.color, 0.38));
+        if (gB) gB.setAttribute('stop-color', r.color);
+        track.setAttribute('stroke', homeRingsPale(r.color, 0.8));
+        const pctTxt = Math.round(r.ratio * 100);
+        grp.setAttribute('aria-label', `${r.name}: ${fmt(r.used)} dari ${fmt(r.target)} ${r.unit}, ${pctTxt} persen. Ketuk untuk menambah 250 ml air.`);
+
+        const dot = document.getElementById(`home-rings-dot-${r.key}`);
+        const done = r.key !== 'cal' && r.target > 0 && r.ratio >= 1;
+        if (dot) { dot.style.backgroundColor = r.color; dot.style.boxShadow = done ? `0 0 0 3px ${homeRingsPale(r.color, 0.75)}` : 'none'; }
+        const val = document.getElementById(`home-rings-val-${r.key}`);
+        if (val) val.textContent = fmt(r.used) + (done ? ' ✓' : '');
+        const tgt = document.getElementById(`home-rings-tgt-${r.key}`);
+        if (tgt) tgt.textContent = `/${fmt(r.target)} ${r.key === 'prot' ? 'g' : r.unit}`;
+      });
+
+      const num = document.getElementById('home-ring-center-num');
+      const lbl = document.getElementById('home-ring-center-lbl');
+      const diff = allowCal - usedCal;
+      if (diff >= 0) {
+        num.textContent = fmt(diff);
+        num.setAttribute('fill', '#2A2823');
+        lbl.textContent = 'kkal tersisa';
+      } else {
+        num.textContent = '+' + fmt(-diff);
+        num.setAttribute('fill', RED);
+        lbl.textContent = 'kkal lewat';
+      }
+    }
+
     function renderAll() {
       syncAutoTargets();
       renderHomeTab();
+      renderHomeRings();
       renderBodyCard();
       renderNotificationCard();
       updateProgressNotification();
@@ -4092,7 +4123,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       runScheduledNotificationTick();
       setInterval(() => {
-        renderHomeLastMealTimer();
         renderMealTimeline();
         runScheduledNotificationTick();
       }, 60000);

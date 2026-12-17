@@ -23,6 +23,14 @@ async function notify(env, id, endpoint, state, msgs) {
   if (r.status === 404 || r.status === 410) await Promise.all([env.PUSH.delete('sub:' + id), env.PUSH.delete('state:' + id)]);
 }
 
+const elapsedText = ms => {
+  const t = Math.max(0, Math.floor(ms / 60000)), h = Math.floor(t / 60), m = t % 60;
+  if (!h && !m) return 'baru saja';
+  if (!h) return `${m} menit lalu`;
+  if (!m) return `${h} jam lalu`;
+  return `${h} jam ${m} menit lalu`;
+};
+
 async function check(env, name) {
   const sub = await env.PUSH.get(name, 'json');
   if (!sub) return;
@@ -53,7 +61,15 @@ async function check(env, name) {
     if (now - Math.max(start, state.progress || 0) >= every * 60000 - 60000) {
       state.progress = now;
       const p = sub.progressDay === day ? sub.progress : sub.progressNew;
-      if (p) msgs.push({ title: p.title, body: p.body, tag: 'turunyuk-progress', silent: true });
+      if (p) {
+        let body = p.body;
+        if (p.mealAt && p.wt) { // durasi sejak makan terakhir dihitung saat notifikasi dikirim
+          const ml = new Date(p.mealAt + sub.offset * 60000);
+          const clock = String(ml.getUTCHours()).padStart(2, '0') + '.' + String(ml.getUTCMinutes()).padStart(2, '0');
+          body = `Makan ${clock} (${elapsedText(now - p.mealAt)}) • ${p.wt}`;
+        }
+        msgs.push({ title: p.title, body, tag: 'turunyuk-progress', silent: true });
+      }
     }
   }
   if (msgs.length) await notify(env, id, sub.endpoint, state, msgs);
@@ -75,9 +91,14 @@ export default {
     if (!b || !okEndpoint(b.endpoint)) return json({ error: 'data tidak valid' }, 400);
     const id = await idOf(b.endpoint);
     if (path === '/api/sync') {
-      const txt = p => p && { title: String(p.title || '').slice(0, 80), body: String(p.body || '').slice(0, 160) };
+      const txt = p => p && { title: String(p.title || '').slice(0, 80), body: String(p.body || '').slice(0, 160), mealAt: Number(p.mealAt) || 0, wt: String(p.wt || '').slice(0, 40) };
       const rec = JSON.stringify({ progressMin: Number(b.progressMin) || 0, progressDay: String(b.progressDay || '').slice(0, 10), progress: txt(b.progress), progressNew: txt(b.progressNew),  endpoint: b.endpoint, offset: Number(b.offset) || 0, waterMin: Number(b.waterMin) || 0, weightTime: String(b.weightTime || '07:00').slice(0, 5), lastWater: Number(b.lastWater) || 0, waterDone: String(b.waterDone || '').slice(0, 10), weighed: String(b.weighed || '').slice(0, 10) });
       if ((await env.PUSH.get('sub:' + id)) !== rec) await env.PUSH.put('sub:' + id, rec);
+      return json({ ok: true });
+    }
+    if (path === '/api/water') { // tombol "+ Air" di notifikasi: tunda pengingat minum berikutnya
+      const sub = await env.PUSH.get('sub:' + id, 'json');
+      if (sub) { sub.lastWater = Date.now(); await env.PUSH.put('sub:' + id, JSON.stringify(sub)); }
       return json({ ok: true });
     }
     if (path === '/api/unsub') {
