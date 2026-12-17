@@ -548,7 +548,7 @@
 
             <div class="bg-[#DFF7EA]/70 border border-[#A3E635] rounded-2xl p-3.5 mt-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-[#046C47]">Progres Hari Ini</span>
+                <span class="text-xs font-bold text-[#046C47]">Progres</span>
                 <span id="daily-challenge-status" class="text-xs sm:text-sm font-extrabold tabular-nums"></span>
               </div>
               <div class="w-full h-2.5 bg-white rounded-full overflow-hidden">
@@ -564,7 +564,7 @@
           </div>
         </div>
 
-        <!-- 2c. TANTANGAN MINGGUAN (ACAK 1-2x / MINGGU) -->
+        <!-- 2c. TANTANGAN MINGGUAN (SAMA DENGAN BANNER) -->
         <div id="home-weekly-quests-card" class="card-main space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -4179,118 +4179,58 @@
     }
 
     /* ===== Tantangan Mingguan Acak (1-2x / minggu, verifikasi otomatis dari log) ===== */
-    const WEEKLY_QUEST_POOL = [
-      { id: 'cal_safe_3', title: '3 Hari Kalori Aman', desc: '3 hari dalam minggu ini makan tercatat & tidak lewat batas kalori.', target: 3 },
-      { id: 'fast_12h', title: 'Jeda Makan 12 Jam', desc: 'Ada jeda antar sesi makan (termasuk semalaman lintas hari) minimal 12 jam di Timeline Makan.', target: 1 },
-      { id: 'water_full', title: 'Target Air Tercapai', desc: 'Penuhi target minum air harian minimal 1 hari minggu ini.', target: 1 },
-      { id: 'move_day', title: 'Gerak Tercatat', desc: 'Catat minimal 1 aktivitas olahraga/gerak di minggu ini.', target: 1 },
-      { id: 'weigh_day', title: 'Timbang Tercatat', desc: 'Catat berat badan di timbangan minimal 1 hari minggu ini.', target: 1 }
-    ];
-
-    function getWeekWindowISO(refIso) {
-      const startIso = studioState.goals.startDate || formatDateISO(new Date());
-      const diff = Math.max(0, diffDaysISO(startIso, refIso));
-      const weekIdx = Math.floor(diff / 7);
-      const weekStart = addDaysISO(startIso, weekIdx * 7);
-      const weekEnd = addDaysISO(weekStart, 6);
-      return { weekKey: `${startIso}_w${weekIdx}`, weekIdx, weekStart, weekEnd };
-    }
-
-    function pickRandomQuests(count) {
-      const pool = [...WEEKLY_QUEST_POOL];
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      return pool.slice(0, count).map(q => q.id);
-    }
-
-    function ensureWeeklyQuests(refIso = activeDate) {
-      const win = getWeekWindowISO(refIso);
-      if (!studioState.weeklyQuests || typeof studioState.weeklyQuests !== 'object') {
-        studioState.weeklyQuests = {};
-      }
-      if (!Array.isArray(studioState.weeklyQuests[win.weekKey]) || !studioState.weeklyQuests[win.weekKey].length) {
-        const count = Math.random() < 0.5 ? 1 : 2;
-        studioState.weeklyQuests[win.weekKey] = pickRandomQuests(count);
-        saveStudioState();
-      }
-      return { win, ids: studioState.weeklyQuests[win.weekKey] };
-    }
-
-    function evaluateQuestProgress(questId, win) {
-      let current = 0;
-      let maxGapHours = 0;
-      let hasActivity = false;
-      let hasWeigh = false;
-      const weekSessions = [];
-
-      for (let d = -1; d < 7; d++) {
-        const iso = addDaysISO(win.weekStart, d);
-        const log = getDayLog(iso);
-
-        if (questId === 'fast_12h') {
-          const sessions = buildMealSessions(log.foods || []);
-          sessions.forEach(s => weekSessions.push(s));
-        }
-
-        if (d < 0) continue;
-
-        if (questId === 'cal_safe_3' && isGoodCalorieDay(iso)) current++;
-        if (questId === 'water_full' && (Number(log.waterMl) || 0) >= waterTarget()) current = 1;
-        if (questId === 'move_day' && (log.activities || []).length > 0) hasActivity = true;
-        if (questId === 'weigh_day' && (log.weight !== null || (log.weighIns || []).length > 0)) hasWeigh = true;
-      }
-
-      if (questId === 'fast_12h') {
-        weekSessions.sort((a, b) => a.startT - b.startT);
-        for (let i = 1; i < weekSessions.length; i++) {
-          const gapHrs = (weekSessions[i].startT - weekSessions[i - 1].endT) / 3600000;
-          if (gapHrs > maxGapHours) maxGapHours = gapHrs;
-        }
-      }
-
-      if (questId === 'move_day') current = hasActivity ? 1 : 0;
-      if (questId === 'weigh_day') current = hasWeigh ? 1 : 0;
-      if (questId === 'fast_12h') current = maxGapHours >= 12 ? 1 : 0;
-
-      return current;
-    }
-
     function renderWeeklyQuests() {
       const listEl = document.getElementById('weekly-quests-list');
       const periodEl = document.getElementById('weekly-quest-period');
-      if (!listEl) return;
+      const cardEl = document.getElementById('home-weekly-quests-card');
+      if (!listEl || !cardEl) return;
 
-      const { win, ids } = ensureWeeklyQuests(activeDate);
-      if (periodEl) {
-        periodEl.textContent = `Minggu ${win.weekIdx + 1} (${formatDateID(win.weekStart, true)} – ${formatDateID(win.weekEnd, true)}) • ${ids.length} tantangan`;
+      const todayIso = formatDateISO(new Date());
+      const dow = (parseISO(activeDate).getDay() + 6) % 7;
+      const start = addDaysISO(activeDate, (dow < 3 ? 0 : 3) - dow);
+      const end = addDaysISO(start, dow < 3 ? 2 : 3);
+      if (periodEl) periodEl.textContent = `${formatDateID(start, true)} – ${formatDateID(end, true)} • ${dow < 3 ? 'Senin–Rabu' : 'Kamis–Minggu'}`;
+
+      // Sebelum tanggal mulai program di Profil: tidak ada tantangan
+      if (activeDate < studioState.goals.startDate) {
+        cardEl.classList.add('hidden');
+        return;
       }
 
-      listEl.innerHTML = ids.map(id => {
-        const q = WEEKLY_QUEST_POOL.find(x => x.id === id);
-        if (!q) return '';
-        const doneCount = evaluateQuestProgress(q.id, win);
-        const pct = Math.min(100, Math.round((doneCount / q.target) * 100));
-        const isDone = doneCount >= q.target;
+      // Tanggal masa depan: tantangan masih dirahasiakan
+      if (activeDate > todayIso) {
+        cardEl.classList.remove('hidden');
+        listEl.innerHTML = `
+          <div class="bg-[#F4FAF7] border border-dashed border-[#E0ECE6] rounded-2xl p-3 text-center">
+            <p class="text-xs sm:text-sm font-extrabold text-[#10231B]">🔒 Tantangan masih rahasia</p>
+            <p class="text-[11px] text-[#5A6B64] mt-0.5">Akan terbuka pada harinya.</p>
+          </div>`;
+        return;
+      }
 
-        return `
-          <div class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-xs sm:text-sm font-extrabold text-[#10231B]">${escapeHTML(q.title)}</p>
-                <p class="text-[11px] text-[#5A6B64] mt-0.5">${escapeHTML(q.desc)}</p>
-              </div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${isDone ? 'bg-[#DFF7EA] text-[#07875A]' : 'bg-white text-[#5A6B64] border border-[#E0ECE6]'}">
-                ${isDone ? 'Selesai ✓' : `${Math.min(doneCount, q.target)}/${q.target}`}
-              </span>
+      const q = DAILY_CHALLENGE_POOL.find(x => x.id === getOrCreateDailyChallenge(challengeSlotKey(activeDate)).id);
+      const prog = evaluateChallenge(q, end < todayIso ? end : todayIso);
+      const expired = end < todayIso && !prog.met;
+
+      // Hanya di hari ini kartu yang sudah selesai disembunyikan; tanggal lampau tetap tampil
+      cardEl.classList.toggle('hidden', activeDate === todayIso && prog.done);
+
+      const badge = prog.met ? 'Selesai ✓' : expired ? 'Hangus' : prog.label;
+      const tone = prog.met ? 'bg-[#DFF7EA] text-[#07875A]' : expired ? 'bg-rose-50 text-rose-700' : 'bg-white text-[#5A6B64] border border-[#E0ECE6]';
+
+      listEl.innerHTML = `
+        <div class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-extrabold text-[#10231B]">${escapeHTML(q.title)}</p>
+              <p class="text-[11px] text-[#5A6B64] mt-0.5">${escapeHTML(q.desc)}</p>
             </div>
-            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#E0ECE6]">
-              <div class="h-full bg-[#07875A] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-            </div>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${tone}">${escapeHTML(badge)}</span>
           </div>
-        `;
-      }).join('');
+          <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#E0ECE6]">
+            <div class="h-full ${expired ? 'bg-[#5A6B64]' : 'bg-[#07875A]'} rounded-full transition-all duration-300" style="width: ${prog.pct}%"></div>
+          </div>
+        </div>`;
     }
 
     /* ===== Banner Tantangan (muncul 2x seminggu, bisa ditutup) ===== */
@@ -4308,8 +4248,9 @@
       },
       {
         id: 'day_cal_safe',
-        title: 'Jaga Makan Tetap di Batas Kalori',
-        desc: 'Catat makanan hari ini dan jaga total kalori tetap di bawah atau pas batas jatah harian.',
+        need: 3,
+        title: '3 Hari Makan di Batas Kalori',
+        desc: 'Catat makananmu dan jaga kalori tidak lewat batas selama 3 hari di periode ini.',
         check: (iso) => {
           const log = getDayLog(iso);
           const nut = getDayNutritionSummary(iso);
@@ -4375,8 +4316,10 @@
       },
       {
         id: 'day_weigh_once',
-        title: 'Catat Timbangan Hari Ini',
-        desc: 'Timbang berat badanmu dan catat di kartu Timbangan untuk memantau tren 7 hari.',
+        need: 2,
+        streak: true,
+        title: 'Timbang 2 Hari Berturut-turut',
+        desc: 'Catat berat badanmu 2 hari berturut-turut di periode ini.',
         check: (iso) => {
           const log = getDayLog(iso);
           const done = log.weight !== null || (log.weighIns || []).length > 0;
@@ -4413,16 +4356,46 @@
       ensureDailyChallengeState();
       let entry = studioState.dailyChallenges[dayIso];
       if (!entry || !DAILY_CHALLENGE_POOL.some(q => q.id === entry.id)) {
-        entry = { id: pickDailyChallengeId(dayIso), dismissed: false };
+        const otherId = dayIso.endsWith('_B') ? getOrCreateDailyChallenge(dayIso.slice(0, -1) + 'A').id : null;
+        entry = { id: pickDailyChallengeId(dayIso, otherId), dismissed: false };
         studioState.dailyChallenges[dayIso] = entry;
         saveStudioState();
       }
       return entry;
     }
 
+    // Selesai (lalu hilang) baru dihitung dari hari yang sudah berakhir; "met" termasuk hari ini
+    function evaluateChallenge(quest, dayIso) {
+      const key = challengeSlotKey(dayIso);
+      const days = [];
+      for (let iso = dayIso; challengeSlotKey(iso) === key; iso = addDaysISO(iso, -1)) days.unshift(iso);
+      const results = days.map(iso => quest.check(iso));
+      const need = quest.need || 1;
+      const score = (list) => {
+        let total = 0, run = 0, best = 0;
+        list.forEach(r => {
+          run = r.done ? run + 1 : 0;
+          if (r.done) total++;
+          best = Math.max(best, run);
+        });
+        return quest.streak ? best : total;
+      };
+      const todayIso = formatDateISO(new Date());
+      const count = Math.min(need, score(results));
+      const met = count >= need;
+      const done = score(results.filter((_, i) => days[i] < todayIso)) >= need;
+      const last = results[results.length - 1];
+      if (need === 1) {
+        const hit = results.find(r => r.done) || last;
+        return { met, done, pct: hit.pct, label: hit.label };
+      }
+      const unit = quest.streak ? 'hari berturut' : 'hari';
+      return { met, done, pct: Math.round((count / need) * 100), label: `${count}/${need} ${unit}` };
+    }
+
     function dismissDailyChallengeBanner() {
       const entry = getOrCreateDailyChallenge(challengeSlotKey(activeDate));
-      entry.dismissed = true;
+      entry.dismissedOn = formatDateISO(new Date());
       saveStudioState();
       renderDailyChallengeBanner();
     }
@@ -4432,19 +4405,23 @@
       if (!banner) return;
 
       // Pop-up hanya untuk hari ini, tidak saat melihat tanggal lain
-      if (activeDate !== formatDateISO(new Date())) {
+      if (activeDate !== formatDateISO(new Date()) || activeDate < studioState.goals.startDate) {
         banner.classList.add('hidden');
         return;
       }
 
       const entry = getOrCreateDailyChallenge(challengeSlotKey(activeDate));
-      if (entry.dismissed) {
+      if (entry.dismissedOn === formatDateISO(new Date())) {
         banner.classList.add('hidden');
         return;
       }
 
       const quest = DAILY_CHALLENGE_POOL.find(q => q.id === entry.id) || DAILY_CHALLENGE_POOL[0];
-      const prog = quest.check(activeDate);
+      const prog = evaluateChallenge(quest, activeDate);
+      if (prog.done) {
+        banner.classList.add('hidden');
+        return;
+      }
 
       const subDateEl = document.getElementById('daily-challenge-subdate');
       if (subDateEl) subDateEl.textContent = formatFullDateID(activeDate);
@@ -4452,8 +4429,8 @@
       document.getElementById('daily-challenge-title').textContent = quest.title;
       document.getElementById('daily-challenge-desc').textContent = quest.desc;
       const statusEl = document.getElementById('daily-challenge-status');
-      statusEl.textContent = prog.done ? `Selesai ✓ • ${prog.label}` : prog.label;
-      statusEl.className = prog.done
+      statusEl.textContent = prog.met ? `Tercapai ✓ • ${prog.label}` : prog.label;
+      statusEl.className = prog.met
         ? 'text-xs sm:text-sm font-extrabold text-[#07875A] tabular-nums'
         : 'text-xs sm:text-sm font-extrabold text-[#10231B] tabular-nums';
 
