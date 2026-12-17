@@ -241,6 +241,33 @@
 
 
   <!-- Modal Jam Makan Terakhir (pengganti prompt() bawaan) -->
+  <!-- Modal Timbang -->
+  <div id="weigh-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-sm w-full p-5 sm:p-6 space-y-4" style="box-shadow: 0 8px 30px rgba(42,40,35,.12)">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-[#2A2823]">Catat Timbangan</h3>
+          <p id="weigh-modal-date" class="text-xs text-[#76736A] mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeWeighModal()" aria-label="Tutup" class="touch-target w-9 h-9 rounded-xl text-[#76736A] hover:bg-[#F0EEE6] flex items-center justify-center transition">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="weigh-kg" class="block text-xs font-bold text-[#2A2823] mb-1.5">Berat (kg)</label>
+          <input type="number" id="weigh-kg" step="0.1" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault();saveWeighModal();}" class="touch-target tabular-nums w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+        </div>
+        <div>
+          <label for="weigh-time" class="block text-xs font-bold text-[#2A2823] mb-1.5">Jam</label>
+          <input type="time" id="weigh-time" class="touch-target tabular-nums w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-base font-extrabold text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeWeighModal()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-bold text-sm transition">Batal</button>
+        <button type="button" onclick="saveWeighModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm transition">Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <div id="meal-time-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2823]/50 backdrop-blur-sm p-4">
     <div class="bg-white border border-[#E6E3D8] rounded-[24px] max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-2">
@@ -488,13 +515,10 @@
         <div class="card-main p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-[#2A2823]">Catat Instan</span>
-            <span class="text-[11px] text-[#76736A]">Tulis singkat atau foto makanan, langsung beres</span>
+            <span class="text-[11px] text-[#76736A]">Tulis singkat, periksa, lalu simpan</span>
           </div>
-          <div class="flex items-center gap-2">
-            <input type="text" id="home-quick-drop-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: nasi ayam, lari 3 km, BB 82.4 jam 6 pagi" class="touch-target flex-1 min-w-0 bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white" />
-            <button type="button" onclick="triggerHomePhotoScan()" aria-label="Scan Foto Makanan" title="Foto makanan" class="touch-target w-11 h-11 rounded-xl bg-[#E5EFE2] hover:bg-[#d5e5d0] text-[#36734E] flex items-center justify-center shrink-0 transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </button>
+          <div class="flex items-end gap-2">
+            <textarea id="home-quick-drop-input" rows="1" oninput="autoGrowQuickDrop(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: nasi ayam, lari 3 km, BB 82.4 jam 6 pagi" class="touch-target flex-1 min-w-0 resize-none overflow-hidden leading-snug bg-[#F0EEE6] border border-[#E6E3D8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white"></textarea>
             <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm shrink-0 transition">
               Catat
             </button>
@@ -531,6 +555,10 @@
             </div>
           </div>
           <div id="home-weighins" class="flex flex-wrap gap-2"></div>
+          <button type="button" onclick="openWeighModal()" class="touch-target w-full py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+            Timbang
+          </button>
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-semibold text-[#76736A]">
               <span>Awal <span id="hero-start-weight" class="text-[#2A2823] font-bold">83.0 kg</span></span>
@@ -847,6 +875,16 @@
             <input id="body-auto" type="checkbox" oninput="previewBody()" class="w-5 h-5 rounded accent-[#36734E]" />
             <span>Hitung target kalori, protein & air secara otomatis</span>
           </label>
+
+          <div class="space-y-2 pt-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <label for="body-deficit" class="block text-xs font-bold text-[#2A2823]">Defisit Kalori Harian</label>
+              <span class="text-sm font-extrabold text-[#36734E] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
+            </div>
+            <input id="body-deficit" type="range" min="250" max="1000" step="50" value="650" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
+            <div class="flex justify-between text-[10px] font-semibold text-[#76736A]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
+            <div id="body-deficit-est" class="bg-[#E5EFE2]/70 border border-[#C6DF8A] rounded-xl px-3 py-2.5 text-xs text-[#2A2823] leading-relaxed"></div>
+          </div>
 
           <div id="body-result" class="bg-[#F0EEE6] border border-[#E6E3D8] rounded-2xl p-3.5 text-xs text-[#2A2823] leading-relaxed"></div>
 
@@ -1987,6 +2025,45 @@
       log.weight = arr[0].kg; // tren grafik pakai timbangan pertama hari itu
     }
 
+    function openWeighModal() {
+      const list = getDayLog(activeDate).weighIns || [];
+      const last = list.length ? list[list.length - 1].kg : getCurrentWeight();
+      const now = new Date();
+      const isToday = activeDate === formatDateISO(now);
+      document.getElementById('weigh-kg').value = Number(last).toFixed(1);
+      document.getElementById('weigh-time').value = isToday
+        ? String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
+        : '06:30';
+      document.getElementById('weigh-modal-date').textContent = isToday ? 'Hari ini' : formatDateID(activeDate);
+      const m = document.getElementById('weigh-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      const kg = document.getElementById('weigh-kg');
+      kg.focus();
+      kg.select();
+    }
+
+    function closeWeighModal() {
+      const m = document.getElementById('weigh-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveWeighModal() {
+      const kg = parseFloat(String(document.getElementById('weigh-kg').value).replace(',', '.'));
+      if (isNaN(kg) || kg < 25 || kg > 300) {
+        showToast('Berat badan harus antara 25–300 kg.', 'error');
+        return;
+      }
+      const log = ensureDayLog(activeDate);
+      addWeighIn(log, kg, hmToIso(document.getElementById('weigh-time').value));
+      syncSW(log);
+      saveStudioState();
+      closeWeighModal();
+      renderAll();
+      showToast(`Timbangan ${kg.toFixed(1).replace('.', ',')} kg tercatat.`, 'success');
+    }
+
     function deleteWeighIn(i) {
       const log = ensureDayLog(activeDate);
       log.weighIns.splice(i, 1);
@@ -2017,7 +2094,7 @@
       const list = getDayLog(activeDate).weighIns;
       const avg = analytics && analytics.latest ? ` · rata-rata 7H ${analytics.currentAvg7.toFixed(1)}` : '';
       if (!list.length) {
-        el.innerHTML = '<p class="text-xs text-[#76736A]">Belum ada timbangan hari ini. Tulis misalnya <b>BB 82.4 jam 6 pagi</b> di kolom catat.</p>';
+        el.innerHTML = '<p class="text-xs text-[#76736A]">Belum ada timbangan hari ini. Ketuk <b>Timbang</b> di bawah untuk mencatat.</p>';
         return;
       }
       el.innerHTML = list.map((w, i) => {
@@ -3081,10 +3158,22 @@
       return { ex, rest };
     }
 
+    /* ===== Catat Instan: kotak melebar ke bawah + pratinjau yang bisa diedit sebelum disimpan ===== */
+    let quickDropDraft = null;
+    const QD_INP = 'w-full bg-[#F0EEE6] border border-[#E6E3D8] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#2A2823] focus:outline-none focus:border-[#36734E] focus:bg-white';
+    const QD_LBL = 'block text-[10px] font-bold text-[#76736A] mb-0.5';
+
+    function autoGrowQuickDrop(el) {
+      el = el || document.getElementById('home-quick-drop-input');
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight + (el.offsetHeight - el.clientHeight)) + 'px';
+    }
+    window.addEventListener('resize', () => autoGrowQuickDrop());
+
     async function submitHomeQuickDrop() {
       const inp = document.getElementById('home-quick-drop-input');
       const btn = document.getElementById('btn-home-quick-drop');
-      const resBox = document.getElementById('home-quick-drop-result');
       const text = (inp ? inp.value : '').trim();
       if (!text) {
         showToast('Ketik makanan, aktivitas, atau berat badan dulu.', 'error');
@@ -3135,59 +3224,224 @@
         data = Object.assign({}, x.ex, { items: offlineDiary(x.rest) });
       }
 
+      btn.disabled = false;
+      btn.textContent = 'Catat';
+
+      const items = (data.items || []).map(it => {
+        const isAct = it.kind === 'activity';
+        const qty = isAct ? 1 : (Number(it.qty) || 1);
+        const uc = Number(it.calories) || 0, up = Number(it.protein) || 0;
+        return {
+          kind: isAct ? 'activity' : 'food',
+          name: it.name || 'Catatan',
+          qty, _uc: uc, _up: up,
+          cal: Math.round(uc * qty),
+          prot: isAct ? 0 : Math.round(up * qty)
+        };
+      });
+      const draft = {
+        weight: data.weight >= 25 && data.weight <= 300 ? Number(data.weight) : null,
+        weightTime: data.weightTime ? String(data.weightTime).replace('.', ':') : '',
+        sleepHours: (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) ? Number(data.sleepHours) : null,
+        waterMl: data.waterMl > 0 ? Math.round(Number(data.waterMl)) : null,
+        habits: hl.filter(h => (data.habitIds || []).includes(h.id)).map(h => ({ id: h.id, title: h.title, on: true })),
+        items
+      };
+
+      if (draft.weight == null && draft.sleepHours == null && draft.waterMl == null && !draft.habits.length && !items.length) {
+        showToast('Belum terbaca. Coba tulis lebih spesifik (mis: Nasi telur, Lari 3 km, BB 82).', 'error');
+        return;
+      }
+
+      quickDropDraft = draft;
+      renderQuickDropDraft();
+      const resBox = document.getElementById('home-quick-drop-result');
+      if (resBox && resBox.scrollIntoView) resBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function renderQuickDropDraft() {
+      const resBox = document.getElementById('home-quick-drop-result');
+      if (!resBox) return;
+      const d = quickDropDraft;
+      if (!d) {
+        resBox.classList.add('hidden');
+        resBox.innerHTML = '';
+        return;
+      }
+      let h = '<div class="border border-[#C6DF8A] bg-[#F7FAF3] rounded-2xl p-3 space-y-3">';
+      h += '<p class="text-xs font-extrabold text-[#2A2823]">Periksa &amp; edit dulu sebelum disimpan</p>';
+
+      const ex = [];
+      if (d.weight != null) {
+        ex.push(`<div><label class="${QD_LBL}">Berat badan (kg)</label><input type="number" step="0.1" inputmode="decimal" value="${d.weight}" oninput="qdSet('weight', this.value)" class="${QD_INP}"></div>`);
+        ex.push(`<div><label class="${QD_LBL}">Jam timbang</label><input type="time" value="${escapeHTML(d.weightTime)}" oninput="qdSet('weightTime', this.value)" class="${QD_INP}"></div>`);
+      }
+      if (d.sleepHours != null) {
+        ex.push(`<div><label class="${QD_LBL}">Tidur (jam)</label><input type="number" step="0.5" inputmode="decimal" value="${d.sleepHours}" oninput="qdSet('sleepHours', this.value)" class="${QD_INP}"></div>`);
+      }
+      if (d.waterMl != null) {
+        ex.push(`<div><label class="${QD_LBL}">Minum (ml)</label><input type="number" step="50" inputmode="numeric" value="${d.waterMl}" oninput="qdSet('waterMl', this.value)" class="${QD_INP}"></div>`);
+      }
+      if (ex.length) h += `<div class="grid grid-cols-2 gap-2">${ex.join('')}</div>`;
+
+      if (d.habits.length) {
+        h += '<div class="space-y-1.5">' + d.habits.map((hb, i) =>
+          `<label class="flex items-center gap-2 text-xs font-semibold text-[#2A2823] cursor-pointer"><input type="checkbox" ${hb.on ? 'checked' : ''} onchange="qdHabit(${i}, this.checked)" class="w-4 h-4 rounded accent-[#36734E]"><span>${escapeHTML(hb.title)}</span></label>`
+        ).join('') + '</div>';
+      }
+
+      d.items.forEach((it, i) => {
+        const isAct = it.kind === 'activity';
+        h += `<div class="bg-white border border-[#E6E3D8] rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5EFE2] text-[#36734E] shrink-0">${isAct ? 'Olahraga' : 'Makanan'}</span>
+            <input type="text" value="${escapeHTML(it.name)}" oninput="qdItem(${i}, 'name', this.value)" aria-label="Nama" class="${QD_INP}">
+            <button type="button" onclick="qdRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#C76B65] hover:bg-[#F0EEE6] text-lg font-bold leading-none">×</button>
+          </div>`;
+        if (isAct) {
+          h += `<div><label class="${QD_LBL}">Kkal terbakar</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>`;
+        } else {
+          h += `<div class="grid grid-cols-3 gap-2">
+            <div><label class="${QD_LBL}">Porsi</label><input type="number" step="0.5" min="0" inputmode="decimal" value="${it.qty}" oninput="qdItem(${i}, 'qty', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL}">Kkal (total)</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL}">Protein (g)</label><input id="qd-prot-${i}" type="number" inputmode="numeric" value="${it.prot}" oninput="qdItem(${i}, 'prot', this.value)" class="${QD_INP}"></div>
+          </div>`;
+        }
+        h += '</div>';
+      });
+
+      if (d.items.length) h += '<p id="qd-total" class="text-[11px] font-semibold text-[#76736A]"></p>';
+      h += `<div class="flex items-center gap-2 pt-0.5">
+          <button type="button" onclick="cancelQuickDropDraft()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E6E3D8] text-[#76736A] hover:text-[#2A2823] font-bold text-xs sm:text-sm transition">Batal</button>
+          <button type="button" onclick="saveQuickDropDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#36734E] hover:bg-[#28563A] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
+        </div></div>`;
+
+      resBox.innerHTML = h;
+      resBox.classList.remove('hidden');
+      updateQuickDropTotal();
+    }
+
+    function updateQuickDropTotal() {
+      const el = document.getElementById('qd-total');
+      if (!el || !quickDropDraft) return;
+      let fc = 0, fp = 0, ac = 0;
+      quickDropDraft.items.forEach(it => {
+        if (it.kind === 'activity') ac += it.cal;
+        else { fc += it.cal; fp += it.prot; }
+      });
+      const parts = [];
+      if (quickDropDraft.items.some(it => it.kind === 'food')) parts.push(`Makanan: ${fc.toLocaleString('id-ID')} kkal • ${fp} g protein`);
+      if (quickDropDraft.items.some(it => it.kind === 'activity')) parts.push(`Olahraga: -${ac.toLocaleString('id-ID')} kkal`);
+      el.textContent = parts.join('  |  ');
+    }
+
+    function qdSet(key, val) {
+      if (!quickDropDraft) return;
+      if (key === 'weightTime') { quickDropDraft.weightTime = val; return; }
+      const n = parseFloat(String(val).replace(',', '.'));
+      quickDropDraft[key] = isNaN(n) ? null : (key === 'waterMl' ? Math.round(n) : n);
+    }
+
+    function qdHabit(i, on) {
+      if (quickDropDraft && quickDropDraft.habits[i]) quickDropDraft.habits[i].on = !!on;
+    }
+
+    function qdItem(i, key, val) {
+      const it = quickDropDraft && quickDropDraft.items[i];
+      if (!it) return;
+      if (key === 'name') { it.name = val; return; }
+      const n = Math.max(0, parseFloat(String(val).replace(',', '.')) || 0);
+      if (key === 'qty') {
+        it.qty = n;
+        it.cal = Math.round(it._uc * n);
+        it.prot = Math.round(it._up * n);
+        const c = document.getElementById('qd-cal-' + i), p = document.getElementById('qd-prot-' + i);
+        if (c) c.value = it.cal;
+        if (p) p.value = it.prot;
+      } else if (key === 'cal') {
+        it.cal = Math.round(n);
+        it._uc = it.qty > 0 ? n / it.qty : n;
+      } else if (key === 'prot') {
+        it.prot = Math.round(n);
+        it._up = it.qty > 0 ? n / it.qty : n;
+      }
+      updateQuickDropTotal();
+    }
+
+    function qdRemove(i) {
+      if (!quickDropDraft) return;
+      quickDropDraft.items.splice(i, 1);
+      renderQuickDropDraft();
+    }
+
+    function cancelQuickDropDraft() {
+      quickDropDraft = null;
+      renderQuickDropDraft();
+    }
+
+    function saveQuickDropDraft() {
+      const d = quickDropDraft;
+      if (!d) return;
+      if (d.weight != null && !(d.weight >= 25 && d.weight <= 300)) {
+        showToast('Berat badan harus antara 25–300 kg.', 'error');
+        return;
+      }
+      if (d.sleepHours != null && !(d.sleepHours >= 0 && d.sleepHours <= 24)) {
+        showToast('Jam tidur harus antara 0–24 jam.', 'error');
+        return;
+      }
+
       const log = ensureDayLog(activeDate);
       const summaryParts = [];
       let addedFood = false;
 
-      if (data.weight >= 25 && data.weight <= 300) {
-        addWeighIn(log, data.weight, hmToIso(data.weightTime));
-        summaryParts.push(`BB ${Number(data.weight).toFixed(1)} kg${data.weightTime ? ' (' + String(data.weightTime).replace(':', '.') + ')' : ''}`);
+      if (d.weight != null) {
+        addWeighIn(log, d.weight, hmToIso(d.weightTime));
+        summaryParts.push(`BB ${Number(d.weight).toFixed(1)} kg${d.weightTime ? ' (' + String(d.weightTime).replace(':', '.') + ')' : ''}`);
       }
-      if (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) {
-        log.sleepHours = Number(data.sleepHours);
+      if (d.sleepHours != null) {
+        log.sleepHours = Number(d.sleepHours);
         summaryParts.push(`Tidur ${log.sleepHours}j`);
       }
-      if (data.waterMl > 0) {
-        const wMl = Math.round(Number(data.waterMl));
-        log.waterMl = (log.waterMl || 0) + wMl;
-        summaryParts.push(`Minum +${wMl}ml`);
+      if (d.waterMl != null && d.waterMl > 0) {
+        log.waterMl = (log.waterMl || 0) + d.waterMl;
+        summaryParts.push(`Minum +${d.waterMl}ml`);
       }
-      (data.habitIds || []).filter(id => hl.some(h => h.id === id)).forEach(id => {
-        if (!log.completedHabits.includes(id)) {
-          log.completedHabits.push(id);
-          const hObj = hl.find(h => h.id === id);
-          if (hObj) summaryParts.push(hObj.title);
+      d.habits.filter(hb => hb.on).forEach(hb => {
+        if (!log.completedHabits.includes(hb.id)) {
+          log.completedHabits.push(hb.id);
+          summaryParts.push(hb.title);
         }
       });
-      (data.items || []).forEach(it => {
-        const qty = Number(it.qty) || 1;
-        const c = Math.round((Number(it.calories) || 0) * qty);
-        const pr = Math.round((Number(it.protein) || 0) * qty);
-        const name = it.name || 'Catatan';
+      d.items.forEach(it => {
+        const name = (it.name || '').trim();
+        if (!name && !(it.cal > 0) && !(it.prot > 0)) return;
+        const nm = name || 'Catatan';
         if (it.kind === 'activity') {
-          log.activities.push({ name, kcal: c, source: 'Catat Instan' });
-          summaryParts.push(`${name} (-${c} kkal)`);
+          log.activities.push({ name: nm, kcal: it.cal, source: 'Catat Instan' });
+          summaryParts.push(`${nm} (-${it.cal} kkal)`);
         } else {
-          log.foods.push({ name, calories: c, protein: pr, qty, at: mealStamp() });
-          summaryParts.push(`${name} (${c} kkal)`);
+          log.foods.push({ name: nm, calories: it.cal, protein: it.prot, qty: it.qty || 1, at: mealStamp() });
+          summaryParts.push(`${nm} (${it.cal} kkal)`);
           addedFood = true;
         }
       });
 
-      btn.disabled = false;
-      btn.textContent = 'Catat';
-
       if (summaryParts.length === 0) {
-        showToast('Belum terbaca. Coba tulis lebih spesifik (mis: Nasi telur, Lari 3 km, BB 82).', 'error');
+        showToast('Tidak ada yang bisa disimpan. Isi atau tambahkan catatan dulu.', 'error');
         return;
       }
 
       if (addedFood) recordLastMealNow();
       syncSW(log);
       saveStudioState();
-      inp.value = '';
+
+      const inp = document.getElementById('home-quick-drop-input');
+      if (inp) { inp.value = ''; autoGrowQuickDrop(inp); }
+      quickDropDraft = null;
       renderAll();
 
+      const resBox = document.getElementById('home-quick-drop-result');
       if (resBox) {
         resBox.innerHTML = `
           <div class="flex items-center justify-between gap-2 bg-[#E5EFE2]/80 border border-[#C6DF8A] rounded-xl px-3 py-2 text-xs text-[#2A2823]">
@@ -3279,7 +3533,8 @@
         age,
         heightCm: Number(document.getElementById('body-height').value) || 0,
         activity: Number(document.getElementById('body-act').value) || 1.375,
-        autoTargets: document.getElementById('body-auto').checked
+        autoTargets: document.getElementById('body-auto').checked,
+        deficit: Number(document.getElementById('body-deficit').value) || 650
       };
     }
 
@@ -3291,6 +3546,43 @@
         `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="text-[#36734E]">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="text-[#36734E]">${t.prot} g</b> • Kebutuhan air: <b>${t.water} liter/hari</b>` +
         (v.autoTargets ? '' : '<br><span class="text-[#76736A]">Mode otomatis dimatikan: kamu bisa mengatur angka manual di kartu Target & Program.</span>');
+      renderDeficitEstimate(v, t);
+    }
+
+    function renderDeficitEstimate(v, t) {
+      const box = document.getElementById('body-deficit-est');
+      const valEl = document.getElementById('body-deficit-val');
+      if (!box || !valEl) return;
+      const g = studioState.goals;
+      valEl.textContent = Number(v.deficit).toLocaleString('id-ID');
+      const limit = v.autoTargets ? t.cal : (Number(g.dailyCalories) || t.cal);
+      const eff = Math.max(0, t.maint - limit);
+      const weekly = eff * 7 / 7700;
+      const target = Number(g.targetWeight);
+      const left = target > 20 ? Math.max(0, t.w - target) : 0;
+      const fmt = x => x.toFixed(2).replace('.', ',');
+      let html;
+      if (eff <= 0) {
+        html = 'Dengan batas kalori saat ini tidak ada defisit, jadi berat badan tidak turun.';
+      } else {
+        html = `Batas makan <b>${limit.toLocaleString('id-ID')} kkal/hari</b> → defisit efektif <b>${eff.toLocaleString('id-ID')} kkal</b> ≈ turun <b>${fmt(weekly)} kg/minggu</b> (±${(weekly * 4.345).toFixed(1).replace('.', ',')} kg/bulan).`;
+        if (left > 0) {
+          const weeks = left / weekly;
+          const dt = new Date();
+          dt.setDate(dt.getDate() + Math.round(weeks * 7));
+          html += `<br>Menuju <b>${target.toFixed(1).replace('.', ',')} kg</b> (sisa ${left.toFixed(1).replace('.', ',')} kg): sekitar <b>${Math.ceil(weeks)} minggu</b>, kira-kira <b>${formatDateID(formatDateISO(dt))}</b>.`;
+        } else {
+          html += '<br>Berat badanmu sudah mencapai target.';
+        }
+        html += '<br><span class="text-[#76736A]">Perkiraan kasar (7.700 kkal ≈ 1 kg lemak); hasil nyata bisa berbeda.</span>';
+      }
+      if (v.autoTargets && eff < v.deficit) {
+        html += `<br><span class="text-[#D69A50] font-semibold">Defisit dibatasi karena batas minimal ${t.min.toLocaleString('id-ID')} kkal/hari.</span>`;
+      }
+      if (!v.autoTargets) {
+        html += '<br><span class="text-[#D69A50] font-semibold">Mode otomatis mati: slider tidak mengubah batas kalori. Estimasi memakai batas kalori manualmu.</span>';
+      }
+      box.innerHTML = html;
     }
 
     function saveBody() {
@@ -3318,6 +3610,7 @@
         document.getElementById('body-height').value = g.heightCm || '';
         document.getElementById('body-act').value = String(g.activity || 1.375);
         document.getElementById('body-auto').checked = g.autoTargets !== false;
+        document.getElementById('body-deficit').value = String(Number(g.deficit) || 650);
         updateAgeBadge(g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0));
         previewBody();
       }
