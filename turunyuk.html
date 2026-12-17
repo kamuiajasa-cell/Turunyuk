@@ -239,7 +239,7 @@
     }
     .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
     .rounded-\[24px\] { border-radius: 20px !important; }
-    #confirm-modal > div, #meal-time-modal > div, #onboarding-modal > div { box-shadow: 0 8px 30px rgba(42,40,35,.12) !important; }
+    #confirm-modal > div, #meal-time-modal > div { box-shadow: 0 8px 30px rgba(42,40,35,.12) !important; }
     input[type="range"]::-webkit-slider-thumb { box-shadow: none; }
   </style>
 </head>
@@ -317,95 +317,6 @@
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeLastMealModal()" class="touch-target px-4 py-2.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-sm font-semibold transition">Batal</button>
         <button type="button" onclick="saveLastMealTimeModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white text-sm font-bold transition">Simpan</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Onboarding Bertahap untuk Pemula -->
-  <div id="onboarding-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#10231B]/60 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E0ECE6] rounded-[24px] max-w-lg w-full p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E0ECE6]">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#DFF7EA] text-[#07875A]">
-            Langkah Awal • <span id="onboard-step-indicator">1 dari 2</span>
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#10231B] mt-2">Selamat Datang di Turun Yuk</h2>
-          <p class="text-xs sm:text-sm text-[#5A6B64] mt-1">Pendamping santai & terukur untuk mencapai berat badan sehat tanpa menyiksa diri.</p>
-        </div>
-        <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target p-2 rounded-xl text-[#5A6B64] hover:text-[#10231B] hover:bg-[#F4FAF7] transition shrink-0" title="Tutup & pakai bawaan">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Langkah 1: Kenalan & Target Berat -->
-      <div id="onboard-step-1" class="space-y-4 mt-4">
-        <div>
-          <label for="onboard-name" class="block text-xs font-bold text-[#10231B] mb-1.5">Nama Panggilan (Opsional)</label>
-          <input type="text" id="onboard-name" placeholder="Contoh: Raka atau Nadia" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="onboard-start-weight" class="block text-xs font-bold text-[#10231B] mb-1.5">Berat Awal (kg)</label>
-            <input type="number" step="0.1" id="onboard-start-weight" value="83" placeholder="83.0" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
-          </div>
-          <div>
-            <label for="onboard-target-weight" class="block text-xs font-bold text-[#10231B] mb-1.5">Target Berat (kg)</label>
-            <input type="number" step="0.1" id="onboard-target-weight" value="75" placeholder="75.0" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] focus:outline-none focus:border-[#07875A] focus:bg-white" />
-          </div>
-          <div>
-            <label for="onboard-weeks" class="block text-xs font-bold text-[#10231B] mb-1.5">Durasi (Minggu)</label>
-            <input type="number" min="2" max="52" id="onboard-weeks" value="12" placeholder="12" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
-          </div>
-        </div>
-
-        <div class="bg-[#DFF7EA]/70 border border-[#A3E635] rounded-2xl p-3.5 text-xs text-[#10231B] flex items-center justify-between gap-3">
-          <div>
-            <p class="font-bold text-[#046C47]">Laju Aman Pemula: 0,5 – 0,7 kg/minggu</p>
-            <p class="text-[#5A6B64] mt-0.5">Contoh ideal: turun 8 kg dalam 12 minggu terasa ringan dan berkelanjutan.</p>
-          </div>
-          <button type="button" onclick="applyRecommendedOnboardingValues()" class="touch-target px-3 py-2 rounded-xl bg-white hover:bg-[#F4FAF7] border border-[#07875A]/30 text-[#07875A] font-bold text-xs shrink-0 transition">
-            Pakai Contoh
-          </button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button type="button" onclick="goOnboardingStep(2)" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
-            Lanjut ke Target Nutrisi →
-          </button>
-          <button type="button" onclick="skipOnboardingWithDefaults()" class="touch-target py-3 px-4 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#5A6B64] font-semibold text-sm transition">
-            Lewati
-          </button>
-        </div>
-      </div>
-
-      <!-- Langkah 2: Batas Kalori & Protein Harian -->
-      <div id="onboard-step-2" class="hidden space-y-4 mt-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="onboard-calories" class="block text-xs font-bold text-[#10231B] mb-1.5">Batas Kalori Harian (kkal)</label>
-            <input type="number" step="25" id="onboard-calories" value="1850" placeholder="1850" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white" />
-            <p class="text-[11px] text-[#5A6B64] mt-1">Energi makan harian agar berat turun stabil.</p>
-          </div>
-          <div>
-            <label for="onboard-protein" class="block text-xs font-bold text-[#10231B] mb-1.5">Target Protein Harian (gram)</label>
-            <input type="number" step="5" id="onboard-protein" value="115" placeholder="115" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] focus:outline-none focus:border-[#07875A] focus:bg-white" />
-            <p class="text-[11px] text-[#5A6B64] mt-1">Membantu kenyang lebih lama & menjaga otot.</p>
-          </div>
-        </div>
-
-        <div class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3.5 text-xs text-[#5A6B64] leading-relaxed">
-          Tenang, semua angka ini bisa kamu ubah kapan saja di tab <strong class="text-[#10231B]">Profil</strong> atau dihitung otomatis berdasarkan tinggi, umur, dan aktivitasmu.
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button type="button" onclick="goOnboardingStep(1)" class="touch-target py-3 px-4 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] font-semibold text-sm transition">
-            ← Kembali
-          </button>
-          <button type="button" onclick="saveOnboardingSetup()" class="touch-target flex-1 py-3 px-4 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition shadow-md">
-            Mulai Perjalanan Saya
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -582,7 +493,7 @@
             <span class="text-[11px] text-[#5A6B64]">Tulis singkat, periksa, lalu simpan</span>
           </div>
           <div class="flex items-end gap-2">
-            <textarea id="home-quick-drop-input" rows="1" oninput="autoGrowQuickDrop(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitHomeQuickDrop();}" placeholder="Contoh: nasi ayam, lari 3 km, BB 82.4 jam 6 pagi" class="touch-target flex-1 min-w-0 resize-none overflow-hidden leading-snug bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white"></textarea>
+            <textarea id="home-quick-drop-input" rows="1" oninput="autoGrowQuickDrop(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitHomeQuickDrop();}" placeholder="Nasi ayam, lari 3 km, BB 82.4" class="touch-target flex-1 min-w-0 resize-none overflow-hidden leading-snug bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#10231B] focus:outline-none focus:border-[#07875A] focus:bg-white"></textarea>
             <button type="button" id="btn-home-quick-drop" onclick="submitHomeQuickDrop()" class="touch-target px-4 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs sm:text-sm shrink-0 transition">
               Catat
             </button>
@@ -876,8 +787,8 @@
         <!-- 1. PROFIL & PENGATURAN TUBUH -->
         <div id="body-card" data-pgroup="target" class="card-main space-y-4">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Profil & Pengaturan Tubuh</h2>
-            <p class="text-xs text-[#5A6B64] mt-0.5">Digunakan untuk menghitung umur otomatis, kebutuhan kalori harian (maintenance), dan protein yang pas.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Profil</h2>
+            <p class="text-xs text-[#5A6B64] mt-0.5">Data dirimu dipakai untuk menghitung kebutuhan kalori harian (maintenance), protein, dan air.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -913,34 +824,15 @@
             </div>
           </div>
 
-          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#10231B] cursor-pointer pt-1">
-            <input id="body-auto" type="checkbox" oninput="previewBody()" class="w-5 h-5 rounded accent-[#07875A]" />
-            <span>Hitung target kalori, protein & air secara otomatis</span>
-          </label>
-
-          <div class="space-y-2 pt-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <label for="body-deficit" class="block text-xs font-bold text-[#10231B]">Defisit Kalori Harian</label>
-              <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
-            </div>
-            <input id="body-deficit" type="range" min="250" max="1000" step="50" value="650" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
-            <div class="flex justify-between text-[10px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
-            <div id="body-deficit-est" class="bg-[#DFF7EA]/70 border border-[#A3E635] rounded-xl px-3 py-2.5 text-xs text-[#10231B] leading-relaxed"></div>
-          </div>
-
-          <div id="body-result" class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3.5 text-xs text-[#10231B] leading-relaxed"></div>
-
-          <button type="button" onclick="saveBody()" class="touch-target w-full py-3 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
-            Simpan Profil & Preferensi
-          </button>
+          <input id="body-auto" type="checkbox" class="hidden" />
         </div>
 
         <!-- 2. TARGET DAN PROGRAM -->
-        <div data-pgroup="target" class="card-main space-y-4">
+        <div id="target-card" data-pgroup="target" class="card-main space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Target & Program</h2>
-              <p class="text-xs text-[#5A6B64] mt-0.5">Sesuaikan target berat badan, durasi minggu, dan batas nutrisi.</p>
+              <p class="text-xs text-[#5A6B64] mt-0.5">Atur periode, berat badan, dan batas nutrisi harianmu.</p>
             </div>
             <button type="button" onclick="resetGoalsToDefault()" class="text-xs font-bold text-[#07875A] hover:underline">
               Reset Rekomendasi
@@ -964,18 +856,45 @@
               <label for="cust-target-weight" class="block text-xs font-bold text-[#10231B] mb-1">Target Berat (kg)</label>
               <input type="number" step="0.1" id="cust-target-weight" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] focus:outline-none focus:border-[#07875A]" />
             </div>
-            <div>
-              <label for="cust-calories" class="block text-xs font-bold text-[#10231B] mb-1">Batas Kalori (kkal)</label>
-              <input type="number" step="25" id="cust-calories" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
-            </div>
-            <div>
-              <label for="cust-protein" class="block text-xs font-bold text-[#10231B] mb-1">Target Protein (g)</label>
-              <input type="number" step="5" id="cust-protein" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
-            </div>
           </div>
 
-          <button type="button" onclick="saveCustomizationGoals()" class="touch-target w-full sm:w-auto px-6 py-3 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
-            Simpan Target Program
+          <!-- KALORI & PROTEIN: OTOMATIS ATAU MANUAL -->
+          <div class="space-y-3 pt-3 border-t border-[#E0ECE6]">
+            <div>
+              <p class="text-sm font-extrabold text-[#10231B]">Batas Kalori & Protein</p>
+              <p id="nut-mode-hint" class="text-xs text-[#5A6B64] mt-0.5"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl" role="group" aria-label="Cara menentukan target">
+              <button type="button" id="nut-mode-auto" onclick="setNutritionMode(true)" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm transition">Otomatis</button>
+              <button type="button" id="nut-mode-manual" onclick="setNutritionMode(false)" class="touch-target py-2.5 rounded-xl text-xs sm:text-sm transition">Manual</button>
+            </div>
+
+            <div id="nut-deficit-block" class="space-y-2">
+              <div class="flex items-baseline justify-between gap-2">
+                <label for="body-deficit" class="block text-xs font-bold text-[#10231B]">Defisit Kalori Harian</label>
+                <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
+              </div>
+              <input id="body-deficit" type="range" min="250" max="1000" step="50" value="650" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
+              <div class="flex justify-between text-[10px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="cust-calories" class="block text-xs font-bold text-[#10231B] mb-1">Batas Kalori (kkal)</label>
+                <input type="number" step="25" id="cust-calories" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
+              </div>
+              <div>
+                <label for="cust-protein" class="block text-xs font-bold text-[#10231B] mb-1">Target Protein (g)</label>
+                <input type="number" step="5" id="cust-protein" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
+              </div>
+            </div>
+
+            <div id="body-deficit-est" class="bg-[#DFF7EA]/70 border border-[#A3E635] rounded-xl px-3 py-2.5 text-xs text-[#10231B] leading-relaxed"></div>
+            <div id="body-result" class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3.5 text-xs text-[#10231B] leading-relaxed"></div>
+          </div>
+
+          <button type="button" onclick="saveAllProfile()" class="touch-target w-full py-3 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">
+            Simpan Profil & Target
           </button>
         </div>
 
@@ -1476,86 +1395,6 @@
      * =========================================================================
      */
 
-    function goOnboardingStep(stepNum) {
-      const s1 = document.getElementById('onboard-step-1');
-      const s2 = document.getElementById('onboard-step-2');
-      const ind = document.getElementById('onboard-step-indicator');
-      if (stepNum === 2) {
-        s1.classList.add('hidden');
-        s2.classList.remove('hidden');
-        ind.textContent = '2 dari 2';
-      } else {
-        s2.classList.add('hidden');
-        s1.classList.remove('hidden');
-        ind.textContent = '1 dari 2';
-      }
-    }
-
-    function openOnboardingModal() {
-      const g = studioState.goals;
-      document.getElementById('onboard-name').value = g.userName || '';
-      document.getElementById('onboard-start-weight').value = g.startWeight;
-      document.getElementById('onboard-target-weight').value = g.targetWeight;
-      document.getElementById('onboard-weeks').value = g.durationWeeks;
-      document.getElementById('onboard-calories').value = g.dailyCalories;
-      document.getElementById('onboard-protein').value = g.dailyProtein;
-      goOnboardingStep(1);
-
-      const modal = document.getElementById('onboarding-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeOnboardingModal() {
-      const modal = document.getElementById('onboarding-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function applyRecommendedOnboardingValues() {
-      document.getElementById('onboard-start-weight').value = RECOMMENDED_GOALS.startWeight;
-      document.getElementById('onboard-target-weight').value = RECOMMENDED_GOALS.targetWeight;
-      document.getElementById('onboard-weeks').value = RECOMMENDED_GOALS.durationWeeks;
-      document.getElementById('onboard-calories').value = RECOMMENDED_GOALS.dailyCalories;
-      document.getElementById('onboard-protein').value = RECOMMENDED_GOALS.dailyProtein;
-      showToast('Contoh program ideal diterapkan.', 'info');
-    }
-
-    function saveOnboardingSetup() {
-      const name = document.getElementById('onboard-name').value.trim();
-      const startWeight = parseFloat(document.getElementById('onboard-start-weight').value);
-      const targetWeight = parseFloat(document.getElementById('onboard-target-weight').value);
-      const durationWeeks = parseInt(document.getElementById('onboard-weeks').value, 10);
-      const dailyCalories = parseInt(document.getElementById('onboard-calories').value, 10);
-      const dailyProtein = parseInt(document.getElementById('onboard-protein').value, 10);
-
-      studioState.goals = {
-        ...studioState.goals,
-        userName: name,
-        startWeight: !isNaN(startWeight) && startWeight > 20 ? startWeight : 83,
-        targetWeight: !isNaN(targetWeight) && targetWeight > 20 ? targetWeight : 75,
-        durationWeeks: !isNaN(durationWeeks) && durationWeeks >= 1 ? durationWeeks : 12,
-        dailyCalories: !isNaN(dailyCalories) && dailyCalories >= 600 ? dailyCalories : 1850,
-        dailyProtein: !isNaN(dailyProtein) && dailyProtein >= 10 ? dailyProtein : 115
-      };
-      studioState.onboardingCompleted = true;
-      activeDate = computeInitialActiveDate();
-      saveStudioState();
-      closeOnboardingModal();
-      renderAll();
-      showToast('Program pribadimu siap dimulai!', 'success');
-    }
-
-    function skipOnboardingWithDefaults() {
-      studioState.goals = { ...studioState.goals, ...RECOMMENDED_GOALS, userName: studioState.goals.userName || '' };
-      studioState.onboardingCompleted = true;
-      activeDate = computeInitialActiveDate();
-      saveStudioState();
-      closeOnboardingModal();
-      renderAll();
-      showToast('Menggunakan target bawaan (83 kg → 75 kg).', 'info');
-    }
-
     // Mapping alias tab lama ke tab baru agar kompatibel penuh
     function switchProfilGroup(g) {
       document.querySelectorAll('[data-pgroup]').forEach(el => el.classList.toggle('hidden', el.dataset.pgroup !== g));
@@ -1777,16 +1616,41 @@
 
       if (sessions.length === 0) {
         if (subEl) subEl.textContent = '';
-        el.innerHTML = `<p class="text-xs text-[#5A6B64] py-3 text-center bg-[#F4FAF7] rounded-2xl">${
-          log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada catatan waktunya.' : ('Belum ada makanan yang dicatat. Jam makan akan muncul di sini.' + (isToday && studioState.lastMealAt ? ` Makan terakhir ${formatClockHM(studioState.lastMealAt)} • ${formatElapsedSince(studioState.lastMealAt)} lalu.` : ''))
-        }</p>`;
+        if (log.foods.length || !isToday) {
+          el.innerHTML = `<p class="text-xs text-[#5A6B64] py-3 text-center bg-[#F4FAF7] rounded-2xl">${
+            log.foods.length ? 'Makanan di hari ini dicatat sebelum fitur jam, jadi belum ada catatan waktunya.' : 'Belum ada makanan yang dicatat.'
+          }</p>`;
+          return;
+        }
+        // Hari ini belum makan: garis dari makan terakhir (jika ada) → jeda → sekarang
+        const last = studioState.lastMealAt && !isNaN(new Date(studioState.lastMealAt).getTime()) ? new Date(studioState.lastMealAt) : null;
+        let html0 = '<div class="relative pl-6 pt-2">';
+        html0 += '<div class="absolute left-[7px] -top-2 bottom-2 w-px" style="background:linear-gradient(to bottom,rgba(185,211,199,0),#B9D3C7 14px,#E0ECE6)"></div>';
+        if (last) {
+          const dayLabel = formatDateISO(last) === activeDate ? '' : (formatDateISO(last) === addDaysISO(activeDate, -1) ? 'Kemarin, ' : `${formatDateID(formatDateISO(last), true)}, `);
+          html0 += `
+            <div class="relative">
+              <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-[#07875A] border-[3px] border-white ring-1 ring-[#07875A]"></span>
+              <p class="text-sm font-extrabold text-[#10231B] tabular-nums">${dayLabel}${formatClockHM(last.toISOString())}</p>
+              <p class="text-[11px] text-[#5A6B64]">Makan terakhir</p>
+            </div>
+            <div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4FAF7] text-[11px] font-bold text-[#5A6B64] tabular-nums">Jeda ${formatGapMins((Date.now() - last.getTime()) / 60000)}</span></div>`;
+        }
+        html0 += `
+          <div class="relative">
+            <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-white border-2 border-[#A3E635] ring-1 ring-[#07875A]"></span>
+            <p class="text-sm font-extrabold text-[#07875A]">Sekarang</p>
+            <p class="text-[11px] text-[#5A6B64]">Belum ada makanan dicatat hari ini</p>
+          </div>
+        </div>`;
+        el.innerHTML = html0;
         return;
       }
 
       if (subEl) subEl.textContent = `${sessions.length} sesi makan`;
 
-      let html = '<div class="relative pl-6">';
-      html += '<div class="absolute left-[7px] top-2 bottom-2 w-px bg-[#E0ECE6]"></div>';
+      let html = '<div class="relative pl-6 pt-2">';
+      html += '<div class="absolute left-[7px] -top-2 bottom-2 w-px" style="background:linear-gradient(to bottom,rgba(185,211,199,0),#B9D3C7 14px,#E0ECE6)"></div>';
 
       sessions.forEach((ses, n) => {
         if (n > 0) {
@@ -2864,6 +2728,7 @@
       document.getElementById('cust-target-weight').value = g.targetWeight;
       document.getElementById('cust-calories').value = g.dailyCalories;
       document.getElementById('cust-protein').value = g.dailyProtein;
+      renderBodyCard();
 
       const keyInput = document.getElementById('cust-gemini-key');
       keyInput.value = getSavedGeminiKey();
@@ -2873,29 +2738,36 @@
 
     }
 
-    function saveCustomizationGoals() {
-      const userName = document.getElementById('cust-name').value.trim();
-      const startDate = document.getElementById('cust-start-date').value || RECOMMENDED_GOALS.startDate;
-      const durationWeeks = Math.max(1, parseInt(document.getElementById('cust-weeks').value, 10) || 12);
+    function saveAllProfile() {
+      const v = bodyFormValues();
+      if (v.birthDate && (v.age < 14 || v.age > 90)) {
+        showToast('Umur dari tanggal lahir harus antara 14–90 tahun.', 'error');
+        return;
+      }
+      if (v.heightCm && (v.heightCm < 120 || v.heightCm > 220)) {
+        showToast('Tinggi badan harus antara 120–220 cm.', 'error');
+        return;
+      }
       const startWeight = parseFloat(document.getElementById('cust-start-weight').value);
       const targetWeight = parseFloat(document.getElementById('cust-target-weight').value);
-      const dailyCalories = Math.max(600, parseInt(document.getElementById('cust-calories').value, 10) || 1850);
-      const dailyProtein = Math.max(10, parseInt(document.getElementById('cust-protein').value, 10) || 115);
-
       studioState.goals = {
         ...studioState.goals,
-        userName,
-        startDate,
-        durationWeeks,
+        ...v,
+        userName: document.getElementById('cust-name').value.trim(),
+        startDate: document.getElementById('cust-start-date').value || RECOMMENDED_GOALS.startDate,
+        durationWeeks: Math.max(1, parseInt(document.getElementById('cust-weeks').value, 10) || 12),
         startWeight: !isNaN(startWeight) && startWeight > 20 ? startWeight : 83,
-        targetWeight: !isNaN(targetWeight) && targetWeight > 20 ? targetWeight : 75,
-        dailyCalories,
-        dailyProtein
+        targetWeight: !isNaN(targetWeight) && targetWeight > 20 ? targetWeight : 75
       };
+      if (!v.autoTargets) {
+        studioState.goals.dailyCalories = Math.max(600, parseInt(document.getElementById('cust-calories').value, 10) || 1850);
+        studioState.goals.dailyProtein = Math.max(10, parseInt(document.getElementById('cust-protein').value, 10) || 115);
+      }
       studioState.onboardingCompleted = true;
+      syncAutoTargets();
       saveStudioState();
       renderAll();
-      showToast('Target program & nutrisi diperbarui!', 'success');
+      showToast('Profil & target tersimpan!', 'success');
     }
 
     function resetGoalsToDefault() {
@@ -3049,7 +2921,6 @@
           activeDate = computeInitialActiveDate();
           saveStudioState();
           renderAll();
-          openOnboardingModal();
           showToast('Seluruh data telah direset.', 'info');
         }
       );
@@ -3548,12 +3419,16 @@
 
     function previewBody() {
       const v = bodyFormValues(), t = computeTargets(v);
+      if (v.autoTargets) {
+        document.getElementById('cust-calories').value = t.cal;
+        document.getElementById('cust-protein').value = t.prot;
+      }
       document.getElementById('body-result').innerHTML =
         (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}${t.bmr ? ' • Metabolisme dasar ' + Math.round(t.bmr) + ' kkal' : ''}<br>` +
         `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="text-[#07875A]">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="text-[#07875A]">${t.prot} g</b> • Kebutuhan air: <b>${t.water} liter/hari</b>` +
-        (v.autoTargets ? '' : '<br><span class="text-[#5A6B64]">Mode otomatis dimatikan: kamu bisa mengatur angka manual di kartu Target & Program.</span>');
+        '';
       renderDeficitEstimate(v, t);
     }
 
@@ -3563,7 +3438,7 @@
       if (!box || !valEl) return;
       const g = studioState.goals;
       valEl.textContent = Number(v.deficit).toLocaleString('id-ID');
-      const limit = v.autoTargets ? t.cal : (Number(g.dailyCalories) || t.cal);
+      const limit = v.autoTargets ? t.cal : (parseInt(document.getElementById('cust-calories').value, 10) || Number(g.dailyCalories) || t.cal);
       const eff = Math.max(0, t.maint - limit);
       const weekly = eff * 7 / 7700;
       const target = Number(g.targetWeight);
@@ -3587,46 +3462,36 @@
       if (v.autoTargets && eff < v.deficit) {
         html += `<br><span class="text-[#F08C00] font-semibold">Defisit dibatasi karena batas minimal ${t.min.toLocaleString('id-ID')} kkal/hari.</span>`;
       }
-      if (!v.autoTargets) {
-        html += '<br><span class="text-[#F08C00] font-semibold">Mode otomatis mati: slider tidak mengubah batas kalori. Estimasi memakai batas kalori manualmu.</span>';
-      }
       box.innerHTML = html;
     }
 
-    function saveBody() {
-      const v = bodyFormValues();
-      const userName = document.getElementById('cust-name').value.trim();
-      if (v.birthDate && (v.age < 14 || v.age > 90)) {
-        showToast('Umur dari tanggal lahir harus antara 14–90 tahun.', 'error');
-        return;
-      }
-      if (v.heightCm && (v.heightCm < 120 || v.heightCm > 220)) {
-        showToast('Tinggi badan harus antara 120–220 cm.', 'error');
-        return;
-      }
-      Object.assign(studioState.goals, v, { userName });
-      saveStudioState();
-      renderAll();
-      showToast('Profil & pengaturan tersimpan!', 'success');
+    function setNutritionMode(auto) {
+      document.getElementById('body-auto').checked = auto;
+      const on = 'touch-target py-2.5 rounded-xl text-xs sm:text-sm transition font-bold bg-white text-[#07875A] border border-[#E0ECE6]';
+      const off = 'touch-target py-2.5 rounded-xl text-xs sm:text-sm transition font-semibold text-[#5A6B64] hover:text-[#10231B]';
+      document.getElementById('nut-mode-auto').className = auto ? on : off;
+      document.getElementById('nut-mode-manual').className = auto ? off : on;
+      document.getElementById('nut-deficit-block').classList.toggle('hidden', !auto);
+      document.getElementById('cust-calories').disabled = auto;
+      document.getElementById('cust-protein').disabled = auto;
+      document.getElementById('nut-mode-hint').textContent = auto
+        ? 'Dihitung dari profilmu: kebutuhan kalori dikurangi defisit. Angkanya ikut berubah saat berat badanmu berubah.'
+        : 'Isi sendiri batas kalori dan protein. Angka tidak berubah otomatis.';
+      previewBody();
     }
 
     function renderBodyCard() {
-      const g = studioState.goals, card = document.getElementById('body-card');
-      if (!card.contains(document.activeElement)) {
-        document.getElementById('body-sex').value = g.sex || '';
-        document.getElementById('body-birthdate').value = g.birthDate || '';
-        document.getElementById('body-height').value = g.heightCm || '';
-        document.getElementById('body-act').value = String(g.activity || 1.375);
-        document.getElementById('body-auto').checked = g.autoTargets !== false;
-        document.getElementById('body-deficit').value = String(Number(g.deficit) || 650);
-        updateAgeBadge(g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0));
-        previewBody();
-      }
-      const auto = g.autoTargets !== false;
-      ['cust-calories', 'cust-protein'].forEach(id => {
-        const e = document.getElementById(id);
-        if (e) e.disabled = auto;
-      });
+      const g = studioState.goals;
+      const busy = document.getElementById('body-card').contains(document.activeElement)
+        || document.getElementById('target-card').contains(document.activeElement);
+      if (busy) return;
+      document.getElementById('body-sex').value = g.sex || '';
+      document.getElementById('body-birthdate').value = g.birthDate || '';
+      document.getElementById('body-height').value = g.heightCm || '';
+      document.getElementById('body-act').value = String(g.activity || 1.375);
+      document.getElementById('body-deficit').value = String(Number(g.deficit) || 650);
+      updateAgeBadge(g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0));
+      setNutritionMode(g.autoTargets !== false);
     }
 
     function waterTarget() {
@@ -4481,9 +4346,6 @@
         runScheduledNotificationTick();
       }, 60000);
       renderAll();
-      if (!studioState.onboardingCompleted) {
-        openOnboardingModal();
-      }
     });
   
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.error)); }
