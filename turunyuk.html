@@ -1605,6 +1605,23 @@
       return sessions;
     }
 
+    // Makan terakhir sebelum tanggal yang dilihat (maks. 7 hari ke belakang)
+    function findPrevMeal(dateIso) {
+      for (let k = 1; k <= 7; k++) {
+        const iso = addDaysISO(dateIso, -k);
+        const times = (getDayLog(iso).foods || [])
+          .map(f => (f && f.at ? new Date(f.at).getTime() : NaN))
+          .filter(t => !isNaN(t));
+        if (times.length) return { t: Math.max(...times), iso };
+      }
+      return null;
+    }
+
+    // Hanya jeda dari makan terakhir hari sebelumnya; rinciannya dilihat di tanggal itu
+    function prevMealHTML(prev, toT) {
+      return `<div class="relative pb-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4FAF7] text-[11px] font-bold text-[#5A6B64] tabular-nums">Jeda ${formatGapMins((toT - prev.t) / 60000)}</span></div>`;
+    }
+
     function renderMealTimeline() {
       const el = document.getElementById('home-meal-timeline');
       if (!el) return;
@@ -1623,19 +1640,10 @@
           return;
         }
         // Hari ini belum makan: garis dari makan terakhir (jika ada) → jeda → sekarang
-        const last = studioState.lastMealAt && !isNaN(new Date(studioState.lastMealAt).getTime()) ? new Date(studioState.lastMealAt) : null;
+        const prev = findPrevMeal(activeDate);
         let html0 = '<div class="relative pl-6 pt-2">';
         html0 += '<div class="absolute left-[7px] -top-2 bottom-2 w-px" style="background:linear-gradient(to bottom,rgba(185,211,199,0),#B9D3C7 14px,#E0ECE6)"></div>';
-        if (last) {
-          const dayLabel = formatDateISO(last) === activeDate ? '' : (formatDateISO(last) === addDaysISO(activeDate, -1) ? 'Kemarin, ' : `${formatDateID(formatDateISO(last), true)}, `);
-          html0 += `
-            <div class="relative">
-              <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-[#07875A] border-[3px] border-white ring-1 ring-[#07875A]"></span>
-              <p class="text-sm font-extrabold text-[#10231B] tabular-nums">${dayLabel}${formatClockHM(last.toISOString())}</p>
-              <p class="text-[11px] text-[#5A6B64]">Makan terakhir</p>
-            </div>
-            <div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4FAF7] text-[11px] font-bold text-[#5A6B64] tabular-nums">Jeda ${formatGapMins((Date.now() - last.getTime()) / 60000)}</span></div>`;
-        }
+        if (prev) html0 += prevMealHTML(prev, Date.now());
         html0 += `
           <div class="relative">
             <span class="absolute -left-6 top-0.5 w-[15px] h-[15px] rounded-full bg-white border-2 border-[#A3E635] ring-1 ring-[#07875A]"></span>
@@ -1652,12 +1660,15 @@
       let html = '<div class="relative pl-6 pt-2">';
       html += '<div class="absolute left-[7px] -top-2 bottom-2 w-px" style="background:linear-gradient(to bottom,rgba(185,211,199,0),#B9D3C7 14px,#E0ECE6)"></div>';
 
+      const prevMeal = findPrevMeal(activeDate);
+      if (prevMeal && prevMeal.t < sessions[0].startT) html += prevMealHTML(prevMeal, sessions[0].startT);
+
       sessions.forEach((ses, n) => {
         if (n > 0) {
           const gap = (ses.startT - sessions[n - 1].endT) / 60000;
           html += `<div class="relative py-2"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4FAF7] text-[11px] font-bold text-[#5A6B64] tabular-nums">Jeda ${formatGapMins(gap)}</span></div>`;
         }
-        const kcal = Math.round(ses.items.reduce((sum, x) => sum + (Number(x.f.calories) || 0) * (Number(x.f.qty) || 1), 0));
+        const kcal = Math.round(ses.items.reduce((sum, x) => sum + (Number(x.f.calories) || 0), 0));
         const rows = ses.items.map(x => foodRowHTML(x.f, x.i)).join('');
         const idxs = ses.items.map(x => x.i).join(',');
         html += `
@@ -1691,7 +1702,7 @@
 
     function foodRowHTML(f, i) {
       const q = Number(f.qty) || 1;
-      const kcal = Math.round((Number(f.calories) || 0) * q);
+      const kcal = Math.round(Number(f.calories) || 0); // calories sudah total untuk semua porsi
       return `<div class="flex items-center justify-between gap-2"><p class="text-xs text-[#10231B] min-w-0 break-words">${escapeHTML(f.name)}${q !== 1 ? ` <span class="text-[#5A6B64]">×${q}</span>` : ''} <span class="text-[#5A6B64] tabular-nums">· ${kcal.toLocaleString('id-ID')} kkal</span></p><button type="button" onclick="deleteFood(${i})" aria-label="Hapus makanan" class="w-6 h-6 shrink-0 rounded-full text-[#5A6B64] hover:bg-[#E0ECE6] leading-none">×</button></div>`;
     }
 
@@ -2211,7 +2222,7 @@
               role: 'user',
               parts: [
                 {
-                  text: 'Analisis foto makanan ini untuk pelacakan kalori dan protein harian. Identifikasi komponen makanan, perkiraan porsi, total kalori (kkal), total protein (gram), dan catatan singkat cara masak/porsi dalam Bahasa Indonesia.'
+                  text: 'Analisis foto makanan ini untuk pelacakan kalori dan protein harian. Identifikasi komponen makanan, perkiraan porsi, total kalori (kkal), total protein (gram), dan catatan singkat cara masak/porsi dalam Bahasa Indonesia. Untuk setiap item, isi calories dan protein sebagai TOTAL untuk seluruh porsi item itu yang terlihat di foto (bukan per 100 gram dan bukan per satuan), dan jangan hitung item yang sama dua kali.'
                 },
                 {
                   inlineData: {
@@ -3136,11 +3147,15 @@
           prot: isAct ? 0 : Math.round(up * qty)
         };
       });
+      const mentionsWeight = /\b(bb|berat|timbang\w*|kg)\b/i.test(text);
+      const mentionsSleep = /tidur/i.test(text);
+      const mentionsWater = /minum|air|gelas|botol|\bml\b|liter|\bl\b/i.test(text);
       const draft = {
-        weight: data.weight >= 25 && data.weight <= 300 ? Number(data.weight) : null,
-        weightTime: data.weightTime ? String(data.weightTime).replace('.', ':') : '',
-        sleepHours: (data.sleepHours != null && data.sleepHours >= 0 && data.sleepHours <= 24) ? Number(data.sleepHours) : null,
-        waterMl: data.waterMl > 0 ? Math.round(Number(data.waterMl)) : null,
+        // Angka dari AI hanya dipakai kalau memang disebut di tulisan (AI kadang mengarang BB dari konteks)
+        weight: mentionsWeight && data.weight >= 25 && data.weight <= 300 ? Number(data.weight) : null,
+        weightTime: mentionsWeight && data.weightTime ? String(data.weightTime).replace('.', ':') : '',
+        sleepHours: (mentionsSleep && data.sleepHours != null && data.sleepHours > 0 && data.sleepHours <= 24) ? Number(data.sleepHours) : null,
+        waterMl: mentionsWater && data.waterMl > 0 ? Math.round(Number(data.waterMl)) : null,
         items
       };
 
