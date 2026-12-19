@@ -813,8 +813,8 @@
                 <label for="body-deficit" class="block text-xs font-bold text-[#10231B]">Defisit Kalori Harian</label>
                 <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">500</span> kkal</span>
               </div>
-              <input id="body-deficit" type="range" min="250" max="1000" step="50" value="500" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
-              <div class="flex justify-between text-[11px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
+              <input id="body-deficit" type="range" min="200" max="1000" step="50" value="500" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
+              <div class="flex justify-between text-[11px] font-semibold text-[#5A6B64]"><span>Ringan · 200</span><span>Agresif · 1.000</span></div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -3428,23 +3428,29 @@
       const g = Object.assign({}, studioState.goals, o || {}), w = getCurrentWeight();
       const computedAge = g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0);
       const h = Number(g.heightCm), ok = !!g.sex && computedAge >= 14 && h >= 120;
-      let bmr = null, maint;
+      let bmr;
       if (ok) {
         bmr = 10 * w + 6.25 * h - 5 * computedAge + (g.sex === 'L' ? 5 : -161);
-        // Target dasar memakai BMR murni; bonus olahraga dihitung terpisah per hari.
-        maint = bmr;
       } else {
-        // Estimasi BMR kasar berbasis berat jika profil belum lengkap.
-        maint = w * 22;
+        // Estimasi kasar sementara; lengkapi profil untuk estimasi Mifflin-St Jeor.
+        bmr = w * 22;
       }
+      // PAL 1,2 sebagai titik awal aktivitas harian rendah (bukan BMR).
+      // Olahraga yang dicatat tetap dihitung terpisah melalui bonus 50%.
+      const maint = bmr * 1.2;
       const r50 = x => Math.round(x / 50) * 50;
-      const def = Number(g.deficit) || 500;
-      const min = g.sex === 'P' ? 1200 : g.sex === 'L' ? 1500 : 1400;
+      const rawDef = Number(g.deficit);
+      const def = Math.min(1000, Math.max(200, Number.isFinite(rawDef) && rawDef > 0 ? rawDef : 500));
+      // Batas minimum adalah pagar awal berdasarkan jenis kelamin, bukan target universal.
+      // Jika jenis kelamin belum diisi, gunakan pagar sementara 1.500 dan tampilkan peringatan.
+      const min = g.sex === 'P' ? 1200 : 1500;
+      const requestedCal = r50(maint - def);
+      const cal = Math.max(min, requestedCal);
       return {
-        w, bmr, ok, age: computedAge,
+        w, bmr: r50(bmr), ok, age: computedAge,
         maint: r50(maint),
-        def, min,
-        cal: Math.max(min, r50(maint - def)),
+        def, min, requestedCal, minApplied: requestedCal < min,
+        cal,
         prot: Math.round(w * 1.4 / 5) * 5,
         water: Math.round(w * 35 / 100) / 10
       };
@@ -3483,9 +3489,9 @@
         document.getElementById('cust-protein').value = t.prot;
       }
       document.getElementById('body-result').innerHTML =
-        (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
+        (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Estimasi sementara. Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan agar perhitungan lebih tepat. Batas minimum 1.500 kkal sementara dipakai sampai jenis kelamin diisi.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}<br>` +
-`BMR (basal): <b>${t.maint} kkal</b> • Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
+`BMR perkiraan: <b>${t.bmr} kkal</b> • Kebutuhan harian dasar (×1,2): <b>${t.maint} kkal</b><br>Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b>` +
         `Target protein: <b class="t-prot">${t.prot} g</b> • Kebutuhan air: <b class="t-water">${t.water} liter/hari</b>` +
         '';
       renderDeficitEstimate(v, t);
@@ -3534,7 +3540,7 @@
       document.getElementById('cust-calories').disabled = auto;
       document.getElementById('cust-protein').disabled = auto;
       document.getElementById('nut-mode-hint').textContent = auto
-        ? 'Dihitung dari BMR (metabolisme basal) dikurangi defisit. Bonus olahraga 50% ditambahkan terpisah sesuai aktivitas harian.'
+        ? 'Dihitung dari estimasi kebutuhan harian (BMR × 1,2), lalu dikurangi defisit pilihan. Bonus olahraga 50% ditambahkan terpisah.'
         : 'Isi sendiri batas kalori dan protein. Bonus olahraga 50% tetap ditambahkan terpisah.';
       previewBody();
     }
