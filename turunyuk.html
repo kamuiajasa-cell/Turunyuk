@@ -757,14 +757,9 @@
               <label class="block text-xs font-bold text-[#10231B] mb-1">Tinggi Badan (cm)</label>
               <input id="body-height" type="number" placeholder="Contoh: 170" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-[#10231B] mb-1">Aktivitas Sehari-hari</label>
-              <select id="body-act" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]">
-                <option value="1.2">Jarang olahraga (banyak duduk)</option>
-                <option value="1.375">Olahraga ringan 1–3x/minggu</option>
-                <option value="1.55">Olahraga sedang 3–5x/minggu</option>
-              </select>
-              <p class="text-[11px] text-[#5A6B64] mt-1">Faktor ini sudah memperhitungkan olahraga rutin. Catatan olahraga hanya untuk riwayat, tidak menambah jatah makan agar kalori tidak terhitung dua kali.</p>
+            <div class="sm:col-span-2 rounded-xl bg-[#F4FAF7] border border-[#E0ECE6] px-3 py-3">
+              <p class="text-xs font-bold text-[#10231B]">Perhitungan berbasis metabolisme basal (BMR)</p>
+              <p class="text-[11px] text-[#5A6B64] mt-1">Target dasar tidak memakai pengali aktivitas. Aktivitas yang dicatat harian menambahkan bonus makan sebesar 50% dari kalori terbakar.</p>
             </div>
           </div>
 
@@ -1188,13 +1183,13 @@
         name: act.name || 'Aktivitas',
         source: act.source || 'Catatan Bebas / Manual',
         burnedKcal: Math.max(0, Number(act.kcal) || 0),
-        // Kalori aktivitas hanya dicatat sebagai informasi, bukan tambahan jatah makan.
-        bonusKcal: 0
+        // Bonus makan konservatif: 50% dari kalori aktivitas yang dicatat.
+        bonusKcal: Math.round(Math.max(0, Number(act.kcal) || 0) * 0.5)
       }));
       return {
         items,
         totalBurned: items.reduce((sum, x) => sum + x.burnedKcal, 0),
-        totalBonus: 0
+        totalBonus: items.reduce((sum, x) => sum + x.bonusKcal, 0)
       };
     }
 
@@ -1207,11 +1202,11 @@
       const usedProtein = (log.foods || []).reduce((sum, f) => sum + (Number(f.protein) || 0), 0);
       return {
         baseCal,
-        bonusCal: 0,
+        bonusCal: actSummary.totalBonus,
         burnedCal: actSummary.totalBurned,
-        allowedCalories: baseCal,
+        allowedCalories: baseCal + actSummary.totalBonus,
         usedCalories,
-        remainingCalories: baseCal - usedCalories,
+        remainingCalories: baseCal + actSummary.totalBonus - usedCalories,
         targetProt,
         usedProtein,
         remainingProtein: Math.max(0, targetProt - usedProtein)
@@ -3436,9 +3431,11 @@
       let bmr = null, maint;
       if (ok) {
         bmr = 10 * w + 6.25 * h - 5 * computedAge + (g.sex === 'L' ? 5 : -161);
-        maint = bmr * (Number(g.activity) || 1.375);
+        // Target dasar memakai BMR murni; bonus olahraga dihitung terpisah per hari.
+        maint = bmr;
       } else {
-        maint = w * 30;
+        // Estimasi BMR kasar berbasis berat jika profil belum lengkap.
+        maint = w * 22;
       }
       const r50 = x => Math.round(x / 50) * 50;
       const def = Number(g.deficit) || 500;
@@ -3474,7 +3471,6 @@
         birthDate,
         age,
         heightCm: Number(document.getElementById('body-height').value) || 0,
-        activity: Number(document.getElementById('body-act').value) || 1.375,
         autoTargets: document.getElementById('body-auto').checked,
         deficit: Number(document.getElementById('body-deficit').value) || 500
       };
@@ -3489,7 +3485,7 @@
       document.getElementById('body-result').innerHTML =
         (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}${t.bmr ? ' • Metabolisme dasar ' + Math.round(t.bmr) + ' kkal' : ''}<br>` +
-        `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
+`BMR (basal): <b>${t.maint} kkal</b> • Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="t-prot">${t.prot} g</b> • Kebutuhan air: <b class="t-water">${t.water} liter/hari</b>` +
         '';
       renderDeficitEstimate(v, t);
@@ -3538,8 +3534,8 @@
       document.getElementById('cust-calories').disabled = auto;
       document.getElementById('cust-protein').disabled = auto;
       document.getElementById('nut-mode-hint').textContent = auto
-        ? 'Dihitung dari profilmu: kebutuhan kalori dikurangi defisit. Angkanya ikut berubah saat berat badanmu berubah.'
-        : 'Isi sendiri batas kalori dan protein. Angka tidak berubah otomatis.';
+        ? 'Dihitung dari BMR (metabolisme basal) dikurangi defisit. Bonus olahraga 50% ditambahkan terpisah sesuai aktivitas harian.'
+        : 'Isi sendiri batas kalori dan protein. Bonus olahraga 50% tetap ditambahkan terpisah.';
       previewBody();
     }
 
@@ -3551,7 +3547,6 @@
       document.getElementById('body-sex').value = g.sex || '';
       document.getElementById('body-birthdate').value = g.birthDate || '';
       document.getElementById('body-height').value = g.heightCm || '';
-      document.getElementById('body-act').value = String(g.activity || 1.375);
       document.getElementById('body-deficit').value = String(Number(g.deficit) || 500);
       updateAgeBadge(g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0));
       setNutritionMode(g.autoTargets !== false);
