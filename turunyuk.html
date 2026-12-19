@@ -95,7 +95,7 @@
     .dnav-main { flex:1; min-width:0; height:60px; border-radius:16px; background:#FFFFFF; color:#10231B; border:2px solid #CFE1D8; box-shadow:inset 0 -4px 0 #07875A; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
     .dnav-date { display:flex; align-items:baseline; gap:6px; white-space:nowrap; }
     .dnav-date b { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; color:#07875A; }
-    .dnav-date span { font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; }
+    .dnav-date span { font-size:13px; font-weight:800; }
     .dnav-sub { font-size:11px; font-weight:600; margin-top:3px; white-space:nowrap; color:#07875A; }
     .dnav-mk { font-style:normal; font-size:10px; font-weight:800; line-height:1; height:10px; }
     .dnav-mk.m-start { color:#6BB10F; } .dnav-mk.m-safe { color:#07875A; } .dnav-mk.m-near { color:#C98A00; } .dnav-mk.m-over { color:#D9480F; }
@@ -289,7 +289,7 @@
         </button>
 
         <div class="pt-4 border-t border-[#E0ECE6]">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64] mb-1.5">Tanggal Aktif</p>
+          <p class="text-xs font-bold text-[#5A6B64] mb-1.5">Tanggal Aktif</p>
           <div class="flex items-center justify-between bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-2.5 py-1.5">
             <button type="button" onclick="shiftActiveDate(-1)" class="p-1.5 rounded-lg text-[#5A6B64] hover:text-[#10231B]" title="Hari Sebelumnya">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -344,7 +344,7 @@
         <div class="contents lg:flex lg:flex-col lg:gap-4 lg:col-span-7">
         <!-- 2b. KARTU RING HARIAN -->
         <div class="card-main space-y-3" id="home-rings-card">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Ring Harian</p>
+          <p class="text-xs font-bold text-[#5A6B64]">Ring Harian</p>
           <div class="flex items-center gap-3">
             <div id="home-rings-svg" class="shrink-0" style="width:47%;max-width:178px"></div>
             <div class="flex-1 min-w-0 space-y-1.5">
@@ -353,6 +353,7 @@
               <span class="min-w-0">
                 <span id="home-rings-name-cal" class="block text-sm font-extrabold leading-tight" style="color:#07875A">Kalori</span>
                 <span class="block text-xs text-[#10231B] tabular-nums leading-tight mt-0.5"><span id="home-rings-val-cal" class="font-bold">0</span><span id="home-rings-tgt-cal" class="text-[#5A6B64]">/0</span></span>
+                <span id="home-rings-bonus-cal" class="hidden text-[11px] font-bold t-cal leading-tight mt-0.5"></span>
               </span>
             </button>
             <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target w-full flex items-center gap-2.5 rounded-xl py-1 px-1 text-left">
@@ -416,7 +417,7 @@
         <div id="home-weekly-quests-card" class="card-main space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Tantangan Mingguan</p>
+              <p class="text-xs font-bold text-[#5A6B64]">Tantangan Mingguan</p>
               <p id="weekly-quest-period" class="text-[11px] text-[#5A6B64]"></p>
             </div>
           </div>
@@ -426,7 +427,7 @@
         <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
         <div id="home-quick-drop-card" class="card-main p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Catat Instan</span>
+            <span class="text-xs font-bold text-[#5A6B64]">Catat Instan</span>
             <span class="text-[11px] text-[#5A6B64]">Tulis singkat, periksa, lalu simpan</span>
           </div>
           <div class="flex items-end gap-2">
@@ -441,7 +442,7 @@
         <!-- 3b. GARIS WAKTU MAKAN -->
         <div class="card-main space-y-3">
           <div class="flex items-baseline justify-between gap-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Timeline Makan</p>
+            <p class="text-xs font-bold text-[#5A6B64]">Timeline Makan</p>
             <span id="home-meal-timeline-sub" class="text-[11px] text-[#5A6B64]"></span>
           </div>
           <div id="home-meal-timeline"></div>
@@ -562,7 +563,7 @@
           <div class="flex items-start gap-3">
             <img id="ai-preview-img" src="" alt="Foto makanan" class="w-20 h-20 rounded-xl object-cover border border-[#E0ECE6] shrink-0" />
             <div class="flex-1 min-w-0">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#DFF7EA] text-[#07875A]">Hasil Scan AI</span>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-[#DFF7EA] text-[#07875A]">Hasil Scan AI</span>
               <p id="ai-preview-note" class="text-xs text-[#5A6B64] mt-1.5 leading-relaxed"></p>
             </div>
           </div>
@@ -644,7 +645,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 lg:col-span-5">
           <!-- Laju Perubahan -->
           <div class="card-main space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Laju Perubahan</p>
+            <p class="text-xs font-bold text-[#5A6B64]">Laju Perubahan</p>
             <p id="kpi-actual-rate" class="text-2xl font-extrabold text-[#10231B]">0.00 <span class="text-xs font-normal text-[#5A6B64]">kg/minggu</span></p>
             <p id="kpi-target-rate" class="text-xs font-semibold text-[#07875A]">Rencana target: -0.67 kg/minggu</p>
             <p id="rate-interpretation" class="text-xs text-[#5A6B64] pt-1 leading-relaxed">Catat minimal 2 hari untuk melihat laju perubahan mingguan.</p>
@@ -652,7 +653,7 @@
 
           <!-- Estimasi Target -->
           <div class="card-main space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Perkiraan Waktu Target</p>
+            <p class="text-xs font-bold text-[#5A6B64]">Perkiraan Waktu Target</p>
             <p id="kpi-eta-date" class="text-xl sm:text-2xl font-extrabold text-[#10231B]">-</p>
             <p id="kpi-eta-sub" class="text-xs font-semibold text-[#07875A]">Berdasarkan tren saat ini</p>
             <p class="text-xs text-[#5A6B64] pt-1 leading-relaxed">Ini adalah perkiraan dinamis yang menyesuaikan dengan konsistensi mingguanmu.</p>
@@ -4090,6 +4091,13 @@
         if (tgt) tgt.textContent = `/${fmt(r.target)} ${r.key === 'prot' ? 'g' : r.unit}`;
       });
 
+      const bonusEl = document.getElementById('home-rings-bonus-cal');
+      if (bonusEl) {
+        const b = Math.round(Number(nut.bonusCal) || 0);
+        bonusEl.textContent = b > 0 ? `termasuk +${fmt(b)} dari olahraga` : '';
+        bonusEl.classList.toggle('hidden', b <= 0);
+        bonusEl.classList.toggle('block', b > 0);
+      }
       const num = document.getElementById('home-ring-center-num');
       const lbl = document.getElementById('home-ring-center-lbl');
       const diff = allowCal - usedCal;
