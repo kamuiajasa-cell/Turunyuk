@@ -43,20 +43,6 @@
     };
   </script>
   <style>
-    :root {
-      --bg-main: #F4FAF7;
-      --surface: #FFFFFF;
-      --primary: #07875A;
-      --primary-dark: #046C47;
-      --soft-green: #DFF7EA;
-      --accent-lime: #A3E635;
-      --text-main: #10231B;
-      --text-sub: #5A6B64;
-      --border-subtle: #E0ECE6;
-      --warning: #F08C00;
-      --danger: #E5484D;
-    }
-
     body {
       padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
       padding-left: env(safe-area-inset-left, 0px);
@@ -64,8 +50,15 @@
     }
     @media (min-width: 768px) { body { padding-bottom: 3rem; } }
     .safe-bottom-nav { padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px)); }
-    [data-num], .tabular-nums { font-variant-numeric: tabular-nums; }
-    [id^="home-"][id$="-used"], [id^="hero-"], [id^="food-cal"], [id^="card-avg"], #home-cal-remaining, #home-ws-water, #home-prot-target, #home-cal-limit { font-variant-numeric: tabular-nums; }
+    .tabular-nums, [id^="hero-"] { font-variant-numeric: tabular-nums; }
+
+    /* Warna ring: kalori (hijau/amber/koral sesuai status), protein (ungu), air (biru langit) */
+    :root { --c-cal:#07875A; --c-prot:#7C5CFC; --c-prot-text:#5B3FD6; --c-water:#0EA5E9; --c-water-text:#0369A1; }
+    .t-cal { color:var(--c-cal) !important; }
+    .t-prot { color:var(--c-prot-text) !important; }
+    .t-water { color:var(--c-water-text) !important; }
+    .cdot { display:inline-block; width:7px; height:7px; border-radius:9999px; margin-right:5px; vertical-align:middle; }
+    .cdot-cal { background:var(--c-cal); } .cdot-prot { background:var(--c-prot); } .cdot-water { background:var(--c-water); }
 
     * {
       box-sizing: border-box;
@@ -73,27 +66,22 @@
     }
 
     html, body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FCFA !important;
+      color: #10231B;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+    body, button, input, select, textarea, svg text {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+    h1, h2, h3 { letter-spacing: -0.01em; }
 
     /* Scrollbar halus */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F4FAF7;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #BFDCCD;
-      border-radius: 9999px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F8FCFA; }
+    ::-webkit-scrollbar-thumb { background: #BFDCCD; border-radius: 9999px; }
 
     /* Navigator tanggal Beranda */
     .dnav { display:flex; align-items:center; gap:8px; width:100%; max-width:30rem; margin:0 auto; }
@@ -102,88 +90,67 @@
     .dnav button:active { transform:scale(.95); }
     .dnav-arrow { width:36px; background:transparent; color:#07875A; border-radius:12px; }
     .dnav-arrow svg { width:20px; height:20px; }
-    .dnav-side { width:52px; border-radius:16px; background:#FFFFFF; color:#52645C; border:1px solid #E0ECE6 !important; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .dnav-side { width:52px; flex-direction:column; gap:3px; border-radius:16px; background:#FFFFFF; color:#52645C; border:1px solid #E0ECE6 !important; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
     .dnav-side.is-today { color:#10231B; box-shadow:inset 0 -4px 0 #07875A; }
-    .dnav-main { flex:1; min-width:0; height:60px; border-radius:16px; background:#FFFFFF; color:#10231B; border:2px solid #CFE1D8 !important; box-shadow:inset 0 -4px 0 #07875A; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
+    .dnav-main { flex:1; min-width:0; height:60px; border-radius:16px; background:#FFFFFF; color:#10231B; border:2px solid #CFE1D8; box-shadow:inset 0 -4px 0 #07875A; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
     .dnav-date { display:flex; align-items:baseline; gap:6px; white-space:nowrap; }
-    .dnav-date b { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .dnav-date b { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; color:#07875A; }
     .dnav-date span { font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; }
     .dnav-sub { font-size:11px; font-weight:600; margin-top:3px; white-space:nowrap; color:#07875A; }
-    .dnav-date b { color:#07875A; }
-    .dnav-main.not-today { box-shadow:none; }
+    .dnav-mk { font-style:normal; font-size:10px; font-weight:800; line-height:1; height:10px; }
+    .dnav-mk.m-start { color:#6BB10F; } .dnav-mk.m-safe { color:#07875A; } .dnav-mk.m-near { color:#C98A00; } .dnav-mk.m-over { color:#D9480F; }
+    /* Urutan penting: hari lain (not-today) dulu, lalu status (menang di teks), terakhir not-today meniadakan garis bawah */
     .dnav-main.not-today .dnav-date b { color:#10231B; }
     .dnav-main.not-today .dnav-sub { color:#5A6B64; }
+    .dnav-main.st-safe { border-color:#07875A; }
+    .dnav-main.st-near { border-color:#F2B705; box-shadow:inset 0 -4px 0 #F2B705; }
+    .dnav-main.st-over { border-color:#F08A6C; box-shadow:inset 0 -4px 0 #EF6A4C; }
+    .dnav-main.st-near .dnav-date b, .dnav-main.st-near .dnav-sub { color:#9A6500; }
+    .dnav-main.st-over .dnav-date b, .dnav-main.st-over .dnav-sub { color:#C2410C; }
+    .dnav-main.not-today { box-shadow:none; }
     @media (max-width:359px) { .dnav { gap:5px; } .dnav-arrow { width:32px; } .dnav-side { width:42px; } .dnav-date b { font-size:22px; } .dnav-date span { font-size:11px; } .dnav-sub { font-size:10px; } }
 
+    /* Status kalori harian (kalender Progres) */
+    .dst-start { background:rgba(163,230,53,.6); border-color:#A3E635; color:#10231B; font-weight:600; }
+    .dst-safe  { background:#07875A; border-color:#07875A; color:#fff; font-weight:700; }
+    .dst-near  { background:#FCEBB0; border-color:#F2B705; color:#6B4700; font-weight:700; }
+    .dst-over  { background:#FFD8CC; border-color:#F08A6C; color:#8F2A10; font-weight:700; }
+    .dst-future { opacity:.45; }
+    .dst-mark { position:absolute; top:2px; right:4px; font-size:8px; line-height:1; font-weight:800; font-style:normal; pointer-events:none; }
+    .dst-safe .dst-mark { color:#fff; } .dst-near .dst-mark { color:#9A6500; } .dst-over .dst-mark { color:#B23A1C; }
+
     /* Animasi ringan dan fungsional */
-    .tab-fade {
-      animation: tabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    }
+    .tab-fade { animation: tabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
     @keyframes tabFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    .spinner-ring { animation: spinRing 0.85s linear infinite; }
 
-    @keyframes spinRing {
-      to {
-        transform: rotate(360deg);
-      }
+    /* Sistem Kartu Modular (gaya datar) */
+    .card-hero { background: #07875A !important; color: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: none !important; }
+    .card-main, .card-secondary {
+      background-color: #FFFFFF;
+      border: 1px solid #E0ECE6;
+      border-radius: 18px;
+      box-shadow: none !important;
     }
-    .spinner-ring {
-      animation: spinRing 0.85s linear infinite;
-    }
-
-    /* Sistem Kartu Modular */
-    .card-hero {
-      background: linear-gradient(145deg, #046C47 0%, #07875A 65%, #0A9D69 100%);
-      color: #FFFFFF;
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 12px 28px -8px rgba(40, 86, 58, 0.28);
-    }
-
-    .card-main {
-      background-color: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 4px 16px -4px rgba(32, 57, 44, 0.04);
-    }
+    .card-main { padding: 18px; }
+    .card-secondary { padding: 14px; }
+    .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+    .rounded-\[24px\] { border-radius: 20px !important; }
+    #confirm-modal > div, #meal-time-modal > div { box-shadow: 0 8px 30px rgba(42,40,35,.12) !important; }
 
     /* Ring Harian */
     .home-ring-fill { transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease; }
-    .home-ring-grp { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-    .home-ring-grp:focus-visible circle.home-ring-fill { stroke-width: 20; }
-    .home-rings-col { -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
+    .home-ring-grp { cursor: pointer; outline: none; }
     .home-rings-col:active { background-color: #F4FAF7; }
     @media (prefers-reduced-motion: reduce) { .home-ring-fill { transition: none; } }
 
-    .card-secondary {
-      background-color: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-
     /* Range Slider Custom */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #DFF7EA;
-    }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: #DFF7EA; }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -192,55 +159,17 @@
       border-radius: 50%;
       background: #07875A;
       border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(32, 57, 44, 0.25);
       margin-top: -8px;
     }
-
-    input[type="date"] {
-      color-scheme: light;
-    }
+    input[type="date"] { color-scheme: light; }
 
     /* Touch target minimum 44px */
-    .touch-target {
-      min-height: 44px;
-      min-width: 44px;
-    }
+    .touch-target { min-height: 44px; min-width: 44px; }
 
     /* Accordion smooth details */
-    details > summary {
-      list-style: none;
-    }
-    details > summary::-webkit-details-marker {
-      display: none;
-    }
-    details[open] .accordion-chevron {
-      transform: rotate(180deg);
-    }
-  
-
-
-    /* ===== Tema minimalis (gaya hangat & datar) ===== */
-    html, body { background-color: #F8FCFA !important; }
-    ::-webkit-scrollbar-track { background: #F8FCFA; }
-    body, button, input, select, textarea, svg text {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    }
-    h1, h2, h3 { letter-spacing: -0.01em; }
-    .card-hero {
-      background: #07875A !important;
-      border-radius: 20px;
-      box-shadow: none !important;
-    }
-    .card-main, .card-secondary {
-      background-color: #FFFFFF;
-      border: 1px solid #E0ECE6;
-      border-radius: 18px;
-      box-shadow: none !important;
-    }
-    .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
-    .rounded-\[24px\] { border-radius: 20px !important; }
-    #confirm-modal > div, #meal-time-modal > div { box-shadow: 0 8px 30px rgba(42,40,35,.12) !important; }
-    input[type="range"]::-webkit-slider-thumb { box-shadow: none; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .accordion-chevron { transform: rotate(180deg); }
   </style>
 </head>
 <body class="bg-[#F4FAF7] text-[#10231B] min-h-screen pb-28 md:pb-12 selection:bg-[#A3E635] selection:text-[#10231B]">
@@ -254,7 +183,7 @@
       <div class="w-11 h-11 rounded-2xl bg-[#E5484D]/15 text-[#E5484D] flex items-center justify-center mb-3">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       </div>
-      <h3 id="confirm-title" class="text-lg font-bold text-[#10231B] mb-1.5">Konfirmasi</h3>
+      <h3 id="confirm-title" class="text-base font-extrabold text-[#10231B] mb-1.5">Konfirmasi</h3>
       <p id="confirm-message" class="text-sm text-[#5A6B64] mb-5 leading-relaxed">Apakah Anda yakin?</p>
       <div class="flex justify-end gap-2.5">
         <button id="confirm-cancel" type="button" class="touch-target px-4 py-2.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#10231B] text-sm font-semibold transition">
@@ -290,7 +219,7 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeWeighModal()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-bold text-sm transition">Batal</button>
+        <button type="button" onclick="closeWeighModal()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-semibold text-sm transition">Batal</button>
         <button type="button" onclick="saveWeighModal()" class="touch-target px-5 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-sm transition">Simpan</button>
       </div>
     </div>
@@ -360,7 +289,7 @@
         </button>
 
         <div class="pt-4 border-t border-[#E0ECE6]">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5A6B64] mb-1.5">Tanggal Aktif</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64] mb-1.5">Tanggal Aktif</p>
           <div class="flex items-center justify-between bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-2.5 py-1.5">
             <button type="button" onclick="shiftActiveDate(-1)" class="p-1.5 rounded-lg text-[#5A6B64] hover:text-[#10231B]" title="Hari Sebelumnya">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -416,28 +345,36 @@
         <!-- 2b. KARTU RING HARIAN -->
         <div class="card-main space-y-3" id="home-rings-card">
           <p class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Ring Harian</p>
-          <div id="home-rings-svg" class="mx-auto w-full" style="max-width:196px"></div>
-          <div class="grid grid-cols-3 gap-1 pt-1">
-            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0">
-              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5A6B64]"><span id="home-rings-dot-cal" class="inline-block w-2 h-2 rounded-full bg-[#07875A]"></span>Kalori</span>
-              <span id="home-rings-val-cal" class="block text-xl font-extrabold text-[#10231B] tabular-nums leading-tight mt-0.5">0</span>
-              <span id="home-rings-tgt-cal" class="block text-[11px] text-[#5A6B64] tabular-nums">/0 kkal</span>
+          <div class="flex items-center gap-3">
+            <div id="home-rings-svg" class="shrink-0" style="width:47%;max-width:178px"></div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target w-full flex items-center gap-2.5 rounded-xl py-1 px-1 text-left">
+              <span id="home-rings-dot-cal" class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center" style="background:#E7F6EE;color:#07875A"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+              <span class="min-w-0">
+                <span id="home-rings-name-cal" class="block text-sm font-extrabold leading-tight" style="color:#07875A">Kalori</span>
+                <span class="block text-xs text-[#10231B] tabular-nums leading-tight mt-0.5"><span id="home-rings-val-cal" class="font-bold">0</span><span id="home-rings-tgt-cal" class="text-[#5A6B64]">/0</span></span>
+              </span>
             </button>
-            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0 border-l border-r border-[#E0ECE6]">
-              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5A6B64]"><span id="home-rings-dot-prot" class="inline-block w-2 h-2 rounded-full bg-[#07875A]"></span>Protein</span>
-              <span id="home-rings-val-prot" class="block text-xl font-extrabold text-[#10231B] tabular-nums leading-tight mt-0.5">0</span>
-              <span id="home-rings-tgt-prot" class="block text-[11px] text-[#5A6B64] tabular-nums">/0 g</span>
+            <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target w-full flex items-center gap-2.5 rounded-xl py-1 px-1 text-left">
+              <span id="home-rings-dot-prot" class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center" style="background:#E7F6EE;color:#07875A"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/></svg></span>
+              <span class="min-w-0">
+                <span id="home-rings-name-prot" class="block text-sm font-extrabold leading-tight" style="color:#07875A">Protein</span>
+                <span class="block text-xs text-[#10231B] tabular-nums leading-tight mt-0.5"><span id="home-rings-val-prot" class="font-bold">0</span><span id="home-rings-tgt-prot" class="text-[#5A6B64]">/0</span></span>
+              </span>
             </button>
-            <button type="button" onclick="addWaterMl(250)" aria-label="Tambah 250 ml air" class="home-rings-col touch-target rounded-xl py-1.5 px-1 text-center min-w-0">
-              <span class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5A6B64]"><span id="home-rings-dot-water" class="inline-block w-2 h-2 rounded-full bg-[#07875A]"></span>Air</span>
-              <span id="home-rings-val-water" class="block text-xl font-extrabold text-[#10231B] tabular-nums leading-tight mt-0.5">0</span>
-              <span id="home-rings-tgt-water" class="block text-[11px] text-[#5A6B64] tabular-nums">/0 ml</span>
+            <button type="button" onclick="addWaterMl(250)" aria-label="Tambah 250 ml air" class="home-rings-col touch-target w-full flex items-center gap-2.5 rounded-xl py-1 px-1 text-left">
+              <span id="home-rings-dot-water" class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center" style="background:#E7F6EE;color:#07875A"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+              <span class="min-w-0">
+                <span id="home-rings-name-water" class="block text-sm font-extrabold leading-tight" style="color:#07875A">Air</span>
+                <span class="block text-xs text-[#10231B] tabular-nums leading-tight mt-0.5"><span id="home-rings-val-water" class="font-bold">0</span><span id="home-rings-tgt-water" class="text-[#5A6B64]">/0</span></span>
+              </span>
             </button>
+            </div>
           </div>
           <div class="flex items-center gap-2 pt-1" role="group" aria-label="Tambah minum air">
             <button type="button" onclick="addWaterMl(-250)" aria-label="Kurangi 250 ml" class="touch-target w-11 shrink-0 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-extrabold text-lg leading-none transition">−</button>
-            <button type="button" onclick="addWaterMl(250)" class="touch-target flex-1 py-2.5 rounded-xl bg-[#1B7FAE] hover:bg-[#166A92] text-white font-bold text-sm transition">+ 1 gelas · 250 ml</button>
-            <button type="button" onclick="addWaterMl(500)" class="touch-target px-4 py-2.5 rounded-xl bg-[#E3F3FA] hover:bg-[#CDE8F5] text-[#17719A] font-bold text-sm transition">+ 500</button>
+            <button type="button" onclick="addWaterMl(250)" class="touch-target flex-1 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-sm transition">+ 1 gelas · 250 ml</button>
+            <button type="button" onclick="addWaterMl(500)" class="touch-target px-4 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0369A1] font-bold text-sm transition">+ 500</button>
           </div>
         </div>
 
@@ -489,7 +426,7 @@
         <!-- QUICK DROP: CATAT INSTAN 1 KETUK (UNTUK UPLOAD CEPAT & TINGGAL) -->
         <div id="home-quick-drop-card" class="card-main p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#10231B]">Catat Instan</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#5A6B64]">Catat Instan</span>
             <span class="text-[11px] text-[#5A6B64]">Tulis singkat, periksa, lalu simpan</span>
           </div>
           <div class="flex items-end gap-2">
@@ -531,10 +468,10 @@
                 <span id="hero-current-weight" class="text-4xl font-extrabold text-[#10231B] tabular-nums">83.0</span>
                 <span class="text-sm font-bold text-[#5A6B64]">kg</span>
               </div>
-              <p id="hero-weight-badge" class="text-[11px] font-semibold text-[#5A6B64] mt-0.5">Rata-rata 7H</p>
+              <p id="hero-weight-badge" class="text-[11px] font-semibold text-[#5A6B64] mt-0.5">Rata-Rata 7H</p>
             </div>
             <div class="text-right">
-              <p class="text-[11px] font-semibold text-[#5A6B64]">Menuju target</p>
+              <p class="text-[11px] font-semibold text-[#5A6B64]">Menuju Target</p>
               <p id="hero-diff-target" class="text-sm font-extrabold text-[#07875A] mt-1">8.0 kg lagi</p>
             </div>
           </div>
@@ -727,12 +664,15 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Kalender Konsistensi</h2>
-              <p class="text-xs text-[#5A6B64]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#07875A]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Hari konsisten = makan tercatat dan tidak melewati batas kalori. Ketuk tanggal untuk membuka catatan.</p>
+              <p class="text-xs text-[#5A6B64]">Skor konsistensi: <strong id="kpi-consistency-score" class="text-[#07875A]">0%</strong> (<span id="kpi-consistency-sub">0 hari baik</span>). Hari konsisten = makan tercatat dan tidak melewati batas kalori (Aman atau Ambang). Ketuk tanggal untuk membuka catatan.</p>
+              <p id="consistency-breakdown" class="text-xs font-bold text-[#10231B] mt-0.5"></p>
             </div>
-            <div class="flex items-center gap-3 text-xs text-[#5A6B64]">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5A6B64]">
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F4FAF7] border border-[#E0ECE6] inline-block"></span> Kosong</span>
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#A3E635]/60 border border-[#A3E635] inline-block"></span> Mulai</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#07875A] inline-block"></span> Konsisten</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#07875A] inline-block"></span> Aman ✓</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#FCEBB0] border border-[#F2B705] inline-block"></span> Ambang ! <span class="text-[11px]">(≥90%)</span></span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#FFD8CC] border border-[#F08A6C] inline-block"></span> Lewat ▲</span>
             </div>
           </div>
 
@@ -742,13 +682,15 @@
           <button type="button" id="btn-heatmap-toggle" onclick="toggleHeatmapWeeks()" class="touch-target hidden w-full py-2.5 rounded-xl bg-[#F4FAF7] hover:bg-[#DFF7EA] text-[#07875A] text-xs font-bold transition"></button>
         </div>
 
-        <!-- 6. KALORI 14 HARI -->
+        <!-- 6. NUTRISI 14 HARI -->
         <div class="card-main space-y-3 lg:col-span-5">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Kalori 14 Hari</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#10231B]">Nutrisi 14 Hari</h2>
             <p id="cal-chart-sub" class="text-xs text-[#5A6B64] mt-0.5"></p>
           </div>
+          <div id="nutri-tabs" role="tablist" aria-label="Pilih grafik nutrisi" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F4FAF7]"></div>
           <div id="cal-chart"></div>
+          <div id="nutri-chart-detail" aria-live="polite"></div>
         </div>
 
 
@@ -771,9 +713,9 @@
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
-            <div><p class="text-[11px] text-white/70">Batas kalori</p><p id="ps-cal" class="text-sm font-extrabold tabular-nums mt-0.5">-</p></div>
-            <div><p class="text-[11px] text-white/70">Protein</p><p id="ps-prot" class="text-sm font-extrabold tabular-nums mt-0.5">-</p></div>
-            <div><p class="text-[11px] text-white/70">Target air</p><p id="ps-water" class="text-sm font-extrabold tabular-nums mt-0.5">-</p></div>
+            <div><p class="text-[11px] text-white/70"><i class="cdot" style="background:#A3E635"></i>Batas Kalori</p><p id="ps-cal" class="text-sm font-extrabold tabular-nums mt-0.5">-</p></div>
+            <div><p class="text-[11px] text-white/70"><i class="cdot" style="background:#B9A6FF"></i>Protein</p><p id="ps-prot" class="text-sm font-extrabold tabular-nums mt-0.5">-</p></div>
+            <div><p class="text-[11px] text-white/70"><i class="cdot" style="background:#7DD3FC"></i>Target Air</p><p id="ps-water" class="text-sm font-extrabold tabular-nums mt-0.5">-</p></div>
           </div>
         </div>
 
@@ -875,17 +817,17 @@
                 <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
               </div>
               <input id="body-deficit" type="range" min="250" max="1000" step="50" value="650" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
-              <div class="flex justify-between text-[10px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
+              <div class="flex justify-between text-[11px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="cust-calories" class="block text-xs font-bold text-[#10231B] mb-1">Batas Kalori (kkal)</label>
+                <label for="cust-calories" class="block text-xs font-bold text-[#10231B] mb-1"><i class="cdot cdot-cal"></i>Batas Kalori (kkal)</label>
                 <input type="number" step="25" id="cust-calories" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#10231B] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
               </div>
               <div>
-                <label for="cust-protein" class="block text-xs font-bold text-[#10231B] mb-1">Target Protein (g)</label>
-                <input type="number" step="5" id="cust-protein" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#07875A] disabled:opacity-60 focus:outline-none focus:border-[#07875A]" />
+                <label for="cust-protein" class="block text-xs font-bold text-[#10231B] mb-1"><i class="cdot cdot-prot"></i>Target Protein (g)</label>
+                <input type="number" step="5" id="cust-protein" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm font-bold text-[#5B3FD6] disabled:opacity-60 focus:outline-none focus:border-[#7C5CFC]" />
               </div>
             </div>
 
@@ -928,7 +870,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label for="notif-water-interval" class="block text-xs font-bold text-[#10231B] mb-1">Pengingat Minum (menit)</label>
+              <label for="notif-water-interval" class="block text-xs font-bold text-[#10231B] mb-1"><i class="cdot cdot-water"></i>Pengingat Minum (menit)</label>
               <input type="number" id="notif-water-interval" min="0" max="720" step="1" inputmode="numeric" onchange="saveNotificationPrefs()" placeholder="mis. 90" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2 text-xs font-bold text-[#10231B] focus:outline-none focus:border-[#07875A]" />
               <p class="text-[11px] text-[#5A6B64] mt-1">Isi 0 untuk menonaktifkan.</p>
             </div>
@@ -1276,6 +1218,26 @@
       };
     }
 
+    // Status harian: future | empty | start | safe | near | over
+    const DAY_NEAR_RATIO = 0.9; // >= 90% batas = Ambang
+    const DAY_STATUS_INFO = {
+      future: { label: 'Belum tiba', mark: '' },
+      empty:  { label: 'Kosong', mark: '' },
+      start:  { label: 'Mulai', mark: '•' },
+      safe:   { label: 'Aman', mark: '✓' },
+      near:   { label: 'Ambang', mark: '!' },
+      over:   { label: 'Lewat batas', mark: '▲' }
+    };
+    function getDayStatus(isoStr) {
+      if (isoStr > formatDateISO(new Date())) return 'future';
+      const log = getDayLog(isoStr);
+      if (!log.foods.length) return log.weight !== null ? 'start' : 'empty';
+      const n = getDayNutritionSummary(isoStr);
+      if (n.usedCalories > n.allowedCalories) return 'over';
+      if (n.allowedCalories > 0 && n.usedCalories / n.allowedCalories >= DAY_NEAR_RATIO) return 'near';
+      return 'safe';
+    }
+
     function isGoodCalorieDay(isoStr) {
       const log = getDayLog(isoStr);
       if (!log.foods.length) return false;
@@ -1343,7 +1305,7 @@
 
       if (remainingToTarget <= 0 && targetWeight < startWeight) {
         etaLabel = 'Target Tercapai!';
-        etaSub = `Rata-rata 7H sudah ≤ ${targetWeight} kg`;
+        etaSub = `Rata-Rata 7H sudah ≤ ${targetWeight} kg`;
       } else if (targetWeight < startWeight && actualWeeklyRate < -0.05) {
         const weeksLeft = Math.max(0, remainingToTarget / Math.abs(actualWeeklyRate));
         const baseRefDate = latest ? latest.date : activeDate;
@@ -1500,14 +1462,23 @@
 
       document.getElementById('dnav-day').textContent = dt.getDate();
       document.getElementById('dnav-month').textContent = months[dt.getMonth()] + year;
-      document.getElementById('dnav-sub').textContent = `${days[dt.getDay()]}, ${rel.toLowerCase()}`;
-      document.getElementById('dnav-main').classList.toggle('not-today', diff !== 0);
+      const mainSt = getDayStatus(activeDate);
+      const mainMk = DAY_STATUS_INFO[mainSt].mark;
+      document.getElementById('dnav-sub').innerHTML = `${days[dt.getDay()]}, ${rel.toLowerCase()}` +
+        (mainMk ? ` <i class="dnav-mk m-${mainSt}" style="font-size:11px" aria-hidden="true">${mainMk}</i>` : '');
+      const mainEl = document.getElementById('dnav-main');
+      mainEl.classList.toggle('not-today', diff !== 0);
+      ['safe', 'near', 'over'].forEach(k => mainEl.classList.toggle('st-' + k, mainSt === k));
+      mainEl.setAttribute('aria-label', `${formatFullDateID(activeDate)}, status: ${DAY_STATUS_INFO[mainSt].label}`);
 
       [['dnav-prev', -1], ['dnav-next', 1]].forEach(([id, step]) => {
         const iso = addDaysISO(activeDate, step);
         const btn = document.getElementById(id);
-        btn.textContent = parseISO(iso).getDate();
-        btn.setAttribute('aria-label', `Pilih ${formatFullDateID(iso)}`);
+        const st = getDayStatus(iso);
+        const mk = DAY_STATUS_INFO[st].mark;
+        btn.innerHTML = `<span>${parseISO(iso).getDate()}</span><i class="dnav-mk m-${st}" aria-hidden="true">${mk}</i>`;
+        const stLabel = (st === 'empty' || st === 'future') ? '' : `, status: ${DAY_STATUS_INFO[st].label}`;
+        btn.setAttribute('aria-label', `Pilih ${formatFullDateID(iso)}${stLabel}`);
         btn.classList.toggle('is-today', iso === todayIso);
       });
     }
@@ -1546,7 +1517,7 @@
       // 2. Hero Card — Perjalanan Berat Badan
       const displayWeight = analytics.latest ? analytics.currentAvg7 : g.startWeight;
       document.getElementById('hero-current-weight').textContent = displayWeight.toFixed(1);
-      document.getElementById('hero-weight-badge').textContent = analytics.latest ? 'Rata-rata 7H' : 'Berat Awal';
+      document.getElementById('hero-weight-badge').textContent = analytics.latest ? 'Rata-Rata 7H' : 'Berat Awal';
       document.getElementById('hero-start-weight').textContent = `${g.startWeight.toFixed(1)} kg`;
       document.getElementById('hero-goal-weight').textContent = `${g.targetWeight.toFixed(1)} kg`;
 
@@ -1703,7 +1674,8 @@
     function foodRowHTML(f, i) {
       const q = Number(f.qty) || 1;
       const kcal = Math.round(Number(f.calories) || 0); // calories sudah total untuk semua porsi
-      return `<div class="flex items-center justify-between gap-2"><p class="text-xs text-[#10231B] min-w-0 break-words">${escapeHTML(f.name)}${q !== 1 ? ` <span class="text-[#5A6B64]">×${q}</span>` : ''} <span class="text-[#5A6B64] tabular-nums">· ${kcal.toLocaleString('id-ID')} kkal</span></p><button type="button" onclick="deleteFood(${i})" aria-label="Hapus makanan" class="w-6 h-6 shrink-0 rounded-full text-[#5A6B64] hover:bg-[#E0ECE6] leading-none">×</button></div>`;
+      const protG = Math.round(Number(f.protein) || 0);
+      return `<div class="flex items-center justify-between gap-2"><p class="text-xs text-[#10231B] min-w-0 break-words">${escapeHTML(f.name)}${q !== 1 ? ` <span class="text-[#5A6B64]">×${q}</span>` : ''} <span class="text-[#5A6B64] tabular-nums">· ${kcal.toLocaleString('id-ID')} kkal</span>${protG > 0 ? ` <span class="t-prot font-semibold tabular-nums">· ${protG} g protein</span>` : ''}</p><button type="button" onclick="deleteFood(${i})" aria-label="Hapus makanan" class="w-6 h-6 shrink-0 rounded-full text-[#5A6B64] hover:bg-[#E0ECE6] leading-none">×</button></div>`;
     }
 
     function deleteFood(i) {
@@ -1959,15 +1931,51 @@
       document.getElementById('hero-weight-badge').textContent = (last.at ? `Terakhir ${formatClockHM(last.at)}` : 'Terakhir ditimbang') + avg;
     }
 
-    /* ===== Grafik kalori 14 hari (Progres) ===== */
-    function renderCalorieChart() {
+    /* ===== Grafik nutrisi 14 hari (Progres): kalori / protein / air, bisa disentuh ===== */
+    const NUTRI_METRICS = {
+      cal:   { label: 'Kalori',  unit: 'kkal', text: '#07875A', dot: '#07875A' },
+      prot:  { label: 'Protein', unit: 'g',    text: '#5B3FD6', dot: '#7C5CFC' },
+      water: { label: 'Air',     unit: 'ml',   text: '#0369A1', dot: '#0EA5E9' }
+    };
+    let nutriMetric = 'cal';
+    let nutriSel = -1; // -1 = hari ini (paling kanan)
+
+    function setNutriMetric(k) { if (NUTRI_METRICS[k]) { nutriMetric = k; renderNutritionChart(); } }
+    function nutriSelect(i) { nutriSel = i; renderNutritionChart(); }
+
+    function nutriBarColor(k, r) {
+      if (r.used <= 0) return '#E0ECE6';
+      if (k === 'cal') return r.used > r.lim ? '#EF6A4C' : (r.lim > 0 && r.used / r.lim >= DAY_NEAR_RATIO ? '#F2B705' : '#07875A');
+      const hit = r.lim > 0 && r.used >= r.lim;
+      if (k === 'prot') return hit ? '#7C5CFC' : '#C4B5FD';
+      return hit ? '#0EA5E9' : '#7DD3FC';
+    }
+
+    function renderNutritionChart() {
       const el = document.getElementById('cal-chart');
       if (!el) return;
+      const k = nutriMetric, m = NUTRI_METRICS[k];
+      const fmt = n => Math.round(Number(n) || 0).toLocaleString('id-ID');
       const days = 14, end = formatDateISO(new Date()), rows = [];
+      const waterTgt = Number(waterTarget()) || 0;
       for (let i = days - 1; i >= 0; i--) {
         const d = addDaysISO(end, -i), n = getDayNutritionSummary(d);
-        rows.push({ d, used: n.usedCalories, lim: n.allowedCalories });
+        if (k === 'cal') rows.push({ d, used: n.usedCalories, lim: n.allowedCalories });
+        else if (k === 'prot') rows.push({ d, used: n.usedProtein, lim: n.targetProt });
+        else rows.push({ d, used: Number(getDayLog(d).waterMl) || 0, lim: waterTgt });
       }
+      const sel = (nutriSel >= 0 && nutriSel < days) ? nutriSel : days - 1;
+
+      // tab
+      const tabs = document.getElementById('nutri-tabs');
+      if (tabs) {
+        tabs.innerHTML = Object.keys(NUTRI_METRICS).map(key => {
+          const mm = NUTRI_METRICS[key], on = key === k;
+          return `<button type="button" role="tab" aria-selected="${on}" onclick="setNutriMetric('${key}')" class="touch-target rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5" style="${on ? `background:#fff;border:1px solid #E0ECE6;color:${mm.text}` : 'border:1px solid transparent;color:#5A6B64'}"><i class="cdot" style="background:${mm.dot};margin-right:0"></i>${mm.label}</button>`;
+        }).join('');
+      }
+
+      // batang
       const W = 320, H = 150, pl = 6, pr = 6, pt = 10, pb = 20;
       const max = Math.max(...rows.map(r => Math.max(r.used, r.lim)), 1) * 1.1;
       const y = v => pt + (H - pt - pb) * (1 - v / max);
@@ -1976,21 +1984,46 @@
       rows.forEach((r, i) => {
         const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
         const h = Math.max(r.used > 0 ? H - pb - y(r.used) : 2, 2);
-        const col = r.used === 0 ? '#E0ECE6' : (r.used > r.lim ? '#F08C00' : '#07875A');
-        bars += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${col}"/>`;
-        if (i % 2 === (days - 1) % 2) bars += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" font-size="9" fill="#5A6B64" text-anchor="middle">${+r.d.slice(8)}</text>`;
+        const by = (H - pb - h).toFixed(1);
+        const isSel = i === sel;
+        const pctTxt = r.lim > 0 ? `, ${Math.round(r.used / r.lim * 100)} persen` : '';
+        const aria = `${formatDateID(r.d)}: ${fmt(r.used)} dari ${fmt(r.lim)} ${m.unit}${pctTxt}`;
+        bars += `<g role="button" tabindex="0" aria-label="${aria}" style="cursor:pointer;outline:none" onclick="nutriSelect(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nutriSelect(${i})}">` +
+          `<rect x="${(pl + i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H - pb}" fill="transparent"/>` +
+          `<rect x="${x.toFixed(1)}" y="${by}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${nutriBarColor(k, r)}"/>` +
+          (isSel ? `<rect x="${(x - 1.5).toFixed(1)}" y="${(H - pb - h - 1.5).toFixed(1)}" width="${(w + 3).toFixed(1)}" height="${(h + 3).toFixed(1)}" rx="4" fill="none" stroke="#10231B" stroke-width="1.5"/>` : '') +
+          `</g>`;
+        if (isSel || i % 2 === (days - 1) % 2) bars += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" font-size="9" fill="${isSel ? '#10231B' : '#5A6B64'}" font-weight="${isSel ? 800 : 400}" text-anchor="middle" pointer-events="none">${+r.d.slice(8)}</text>`;
         pts.push(`${(x + w / 2).toFixed(1)},${y(r.lim).toFixed(1)}`);
       });
-      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Kalori 14 hari terakhir">${bars}<polyline points="${pts.join(' ')}" fill="none" stroke="#10231B" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/></svg>`;
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="group" aria-label="${m.label} 14 hari terakhir. Ketuk batang untuk melihat detail.">${bars}<polyline points="${pts.join(' ')}" fill="none" stroke="#10231B" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55" pointer-events="none"/></svg>`;
+
+      // ringkasan
       const logged = rows.filter(r => r.used > 0);
       const sub = document.getElementById('cal-chart-sub');
       if (sub) {
-        if (!logged.length) sub.textContent = 'Belum ada makanan tercatat. Garis putus-putus = jatah harian.';
-        else {
+        if (!logged.length) {
+          sub.textContent = `Belum ada ${k === 'water' ? 'minum' : k === 'prot' ? 'protein' : 'makanan'} tercatat. Garis putus-putus = ${k === 'cal' ? 'jatah harian' : 'target harian'}.`;
+        } else {
           const avg = Math.round(logged.reduce((a, r) => a + r.used, 0) / logged.length);
-          const ok = logged.filter(r => r.used <= r.lim).length;
-          sub.textContent = `Rata-rata ${avg.toLocaleString('id-ID')} kkal/hari · ${ok} dari ${logged.length} hari dalam jatah. Garis putus-putus = jatah.`;
+          const hitN = k === 'cal' ? logged.filter(r => r.used <= r.lim).length : logged.filter(r => r.lim > 0 && r.used >= r.lim).length;
+          sub.textContent = k === 'cal'
+            ? `Rata-rata ${fmt(avg)} kkal/hari · ${hitN} dari ${logged.length} hari dalam jatah. Garis putus-putus = jatah.`
+            : `Rata-rata ${fmt(avg)} ${m.unit}/hari · ${hitN} dari ${logged.length} hari mencapai target. Garis putus-putus = target.`;
         }
+      }
+
+      // detail hari terpilih
+      const det = document.getElementById('nutri-chart-detail');
+      if (det) {
+        const r = rows[sel];
+        const pct = r.lim > 0 ? Math.round(r.used / r.lim * 100) : 0;
+        let note = r.used > 0 ? ` · ${pct}%` : ' · Belum ada catatan';
+        if (k === 'cal' && r.used > 0) note += ` · ${DAY_STATUS_INFO[getDayStatus(r.d)].label}`;
+        det.innerHTML = `<div class="flex items-center justify-between gap-2 bg-[#F4FAF7] rounded-xl pl-3 pr-1.5 py-1.5">` +
+          `<div class="min-w-0"><p class="text-[11px] font-bold text-[#5A6B64]">${formatDateID(r.d)}${r.d === end ? ' · Hari ini' : ''}</p>` +
+          `<p class="text-sm font-extrabold tabular-nums" style="color:${m.text}">${fmt(r.used)}<span class="text-xs font-semibold text-[#5A6B64]">/${fmt(r.lim)} ${m.unit}${note}</span></p></div>` +
+          `<button type="button" onclick="jumpFromHeatmapToDate('${r.d}')" class="touch-target shrink-0 px-3 rounded-lg bg-white border border-[#E0ECE6] text-xs font-bold text-[#07875A]">Buka catatan</button></div>`;
       }
     }
 
@@ -2352,14 +2385,14 @@
           ${it.portion ? `<p class="text-[11px] text-[#5A6B64] -mt-1">Perkiraan AI: ${escapeHTML(it.portion)}</p>` : ''}
           <div class="grid grid-cols-3 gap-2">
             <div><label class="${QD_LBL}">Porsi</label><input type="number" step="0.5" min="0" inputmode="decimal" value="${it.qty}" oninput="scanItem(${i}, 'qty', this.value)" class="${QD_INP}"></div>
-            <div><label class="${QD_LBL}">Kkal (total)</label><input id="sd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="scanItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
-            <div><label class="${QD_LBL}">Protein (g)</label><input id="sd-prot-${i}" type="number" inputmode="numeric" value="${it.prot}" oninput="scanItem(${i}, 'prot', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL} t-cal">Kkal (total)</label><input id="sd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="scanItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL} t-prot">Protein (g)</label><input id="sd-prot-${i}" type="number" inputmode="numeric" value="${it.prot}" oninput="scanItem(${i}, 'prot', this.value)" class="${QD_INP}"></div>
           </div>
         </div>`;
       });
       if (d.items.length) h += '<p id="sd-total" class="text-[11px] font-semibold text-[#5A6B64]"></p>';
       h += `<div class="flex items-center gap-2 pt-0.5">
-          <button type="button" onclick="closeAiPreviewCard()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-bold text-xs sm:text-sm transition">Batal</button>
+          <button type="button" onclick="closeAiPreviewCard()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-semibold text-xs sm:text-sm transition">Batal</button>
           <button type="button" onclick="saveScanDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
         </div></div>`;
       box.innerHTML = h;
@@ -2444,7 +2477,7 @@
      */
 
     function renderProgressTab() {
-      renderCalorieChart();
+      renderNutritionChart();
       const a = computeWeightSeries();
       const g = studioState.goals;
 
@@ -2673,21 +2706,21 @@
           const nutDay = getDayNutritionSummary(dateStr);
           const hasActivity = log.weight !== null || log.foods.length > 0;
 
+          const st = getDayStatus(dateStr);
+          const stInfo = DAY_STATUS_INFO[st];
           let boxStyle = 'bg-white border-[#E0ECE6] text-[#5A6B64]';
-          if (isGoodCalorieDay(dateStr)) {
-            boxStyle = 'bg-[#07875A] border-[#07875A] text-white font-bold';
-            goodDaysInWeek++;
-          } else if (hasActivity) {
-            boxStyle = 'bg-[#A3E635]/60 border-[#A3E635] text-[#10231B] font-semibold';
-          }
+          if (st !== 'empty' && st !== 'future') boxStyle = 'dst-' + st;
+          else if (st === 'future') boxStyle = 'bg-white border-[#E0ECE6] text-[#5A6B64] dst-future';
+          if (st === 'safe' || st === 'near') goodDaysInWeek++;
+          const markHtml = stInfo.mark && st !== 'start' ? `<i class="dst-mark" aria-hidden="true">${stInfo.mark}</i>` : '';
 
           const isCurrent = dateStr === activeDate ? 'ring-2 ring-[#10231B] ring-offset-1' : '';
           const dayNum = parseISO(dateStr).getDate();
 
           cells += `
-            <button type="button" onclick="jumpFromHeatmapToDate('${dateStr}')" title="${formatDateID(dateStr)}${log.foods.length ? ' • ' + Math.round(nutDay.usedCalories).toLocaleString('id-ID') + '/' + Math.round(nutDay.allowedCalories).toLocaleString('id-ID') + ' kkal' : ''}"
-              class="h-9 rounded-xl border ${boxStyle} ${isCurrent} flex items-center justify-center text-xs transition hover:scale-105">
-              ${dayNum}
+            <button type="button" onclick="jumpFromHeatmapToDate('${dateStr}')" title="${formatDateID(dateStr)}${(st === 'empty' || st === 'future') ? '' : ' • ' + stInfo.label}${log.foods.length ? ' • ' + Math.round(nutDay.usedCalories).toLocaleString('id-ID') + '/' + Math.round(nutDay.allowedCalories).toLocaleString('id-ID') + ' kkal' : ''}"
+              class="relative h-9 rounded-xl border ${boxStyle} ${isCurrent} flex items-center justify-center text-xs transition hover:scale-105">
+              ${dayNum}${markHtml}
             </button>
           `;
         }
@@ -2705,6 +2738,16 @@
       }
 
       gridEl.innerHTML = html;
+      const bdEl = document.getElementById('consistency-breakdown');
+      if (bdEl) {
+        const cnt = { safe: 0, near: 0, over: 0 };
+        const totalProgDays = Math.max(7, studioState.goals.durationWeeks * 7);
+        for (let i = 0; i < totalProgDays; i++) {
+          const k = getDayStatus(addDaysISO(startIso, i));
+          if (k in cnt) cnt[k]++;
+        }
+        bdEl.textContent = `${cnt.safe} aman · ${cnt.near} ambang · ${cnt.over} lewat batas`;
+      }
       const tb = document.getElementById('btn-heatmap-toggle');
       if (tb) {
         tb.classList.toggle('hidden', weeksCount <= 4);
@@ -3191,7 +3234,7 @@
         ex.push(`<div><label class="${QD_LBL}">Tidur (jam)</label><input type="number" step="0.5" inputmode="decimal" value="${d.sleepHours}" oninput="qdSet('sleepHours', this.value)" class="${QD_INP}"></div>`);
       }
       if (d.waterMl != null) {
-        ex.push(`<div><label class="${QD_LBL}">Minum (ml)</label><input type="number" step="50" inputmode="numeric" value="${d.waterMl}" oninput="qdSet('waterMl', this.value)" class="${QD_INP}"></div>`);
+        ex.push(`<div><label class="${QD_LBL} t-water">Minum (ml)</label><input type="number" step="50" inputmode="numeric" value="${d.waterMl}" oninput="qdSet('waterMl', this.value)" class="${QD_INP}"></div>`);
       }
       if (ex.length) h += `<div class="grid grid-cols-2 gap-2">${ex.join('')}</div>`;
 
@@ -3208,8 +3251,8 @@
         } else {
           h += `<div class="grid grid-cols-3 gap-2">
             <div><label class="${QD_LBL}">Porsi</label><input type="number" step="0.5" min="0" inputmode="decimal" value="${it.qty}" oninput="qdItem(${i}, 'qty', this.value)" class="${QD_INP}"></div>
-            <div><label class="${QD_LBL}">Kkal (total)</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
-            <div><label class="${QD_LBL}">Protein (g)</label><input id="qd-prot-${i}" type="number" inputmode="numeric" value="${it.prot}" oninput="qdItem(${i}, 'prot', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL} t-cal">Kkal (total)</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
+            <div><label class="${QD_LBL} t-prot">Protein (g)</label><input id="qd-prot-${i}" type="number" inputmode="numeric" value="${it.prot}" oninput="qdItem(${i}, 'prot', this.value)" class="${QD_INP}"></div>
           </div>`;
         }
         h += '</div>';
@@ -3217,7 +3260,7 @@
 
       if (d.items.length) h += '<p id="qd-total" class="text-[11px] font-semibold text-[#5A6B64]"></p>';
       h += `<div class="flex items-center gap-2 pt-0.5">
-          <button type="button" onclick="cancelQuickDropDraft()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-bold text-xs sm:text-sm transition">Batal</button>
+          <button type="button" onclick="cancelQuickDropDraft()" class="touch-target px-4 py-2.5 rounded-xl bg-white border border-[#E0ECE6] text-[#5A6B64] hover:text-[#10231B] font-semibold text-xs sm:text-sm transition">Batal</button>
           <button type="button" onclick="saveQuickDropDraft()" class="touch-target flex-1 px-4 py-2.5 rounded-xl bg-[#07875A] hover:bg-[#046C47] text-white font-bold text-xs sm:text-sm transition">Simpan</button>
         </div></div>`;
 
@@ -3441,8 +3484,8 @@
       document.getElementById('body-result').innerHTML =
         (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}${t.bmr ? ' • Metabolisme dasar ' + Math.round(t.bmr) + ' kkal' : ''}<br>` +
-        `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="text-[#07875A]">${t.cal} kkal/hari</b><br>` +
-        `Target protein: <b class="text-[#07875A]">${t.prot} g</b> • Kebutuhan air: <b>${t.water} liter/hari</b>` +
+        `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
+        `Target protein: <b class="t-prot">${t.prot} g</b> • Kebutuhan air: <b class="t-water">${t.water} liter/hari</b>` +
         '';
       renderDeficitEstimate(v, t);
     }
@@ -3934,7 +3977,7 @@
     }
 
     /* ===== Ring Harian: kalori (luar), protein, air (dalam) ===== */
-    const HOME_RINGS_GEO = { cx: 130, cy: 130, stroke: 18, sweep: 270, start: 135, radii: [112, 88, 64] };
+    const HOME_RINGS_GEO = { cx: 130, cy: 130, stroke: 20, sweep: 360, start: -90, radii: [118, 92, 66] };
     let homeRingsBuilt = false;
 
     function homeRingsPale(hex, mix) {
@@ -3956,7 +3999,7 @@
         const full = 2 * Math.PI * r;
         const arc = full * G.sweep / 360;
         const common = `cx="${G.cx}" cy="${G.cy}" r="${r}" fill="none" stroke-width="${G.stroke}" stroke-linecap="round" transform="rotate(${G.start} ${G.cx} ${G.cy})" stroke-dasharray="${arc.toFixed(2)} ${full.toFixed(2)}" pointer-events="stroke"`;
-        defs += `<linearGradient id="home-ring-grad-${n}" gradientUnits="userSpaceOnUse" x1="20" y1="210" x2="240" y2="40">` +
+        defs += `<linearGradient id="home-ring-grad-${n}" gradientUnits="userSpaceOnUse" x1="20" y1="240" x2="240" y2="20">` +
           `<stop id="home-ring-grad-${n}-a" offset="0" stop-color="#07875A" />` +
           `<stop id="home-ring-grad-${n}-b" offset="1" stop-color="#07875A" /></linearGradient>`;
         parts += `<g class="home-ring-grp" id="home-ring-${n}" role="button" tabindex="0" aria-label="">` +
@@ -3965,17 +4008,18 @@
           `</g>`;
       });
       wrap.innerHTML =
-        `<svg viewBox="0 0 260 226" width="100%" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Ring harian: kalori, protein, air" style="display:block;overflow:visible">` +
+        `<svg viewBox="0 0 260 260" width="100%" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Ring harian: kalori, protein, air" style="display:block;overflow:visible">` +
         `<defs>${defs}</defs>` +
         parts +
-        `<text id="home-ring-center-num" x="130" y="127" text-anchor="middle" font-size="30" font-weight="800" fill="#10231B" style="font-variant-numeric:tabular-nums" pointer-events="none">0</text>` +
-        `<text id="home-ring-center-lbl" x="130" y="147" text-anchor="middle" font-size="13" font-weight="600" fill="#5A6B64" pointer-events="none">kkal tersisa</text>` +
+        `<text id="home-ring-center-num" x="130" y="132" text-anchor="middle" font-size="28" font-weight="800" fill="#10231B" style="font-variant-numeric:tabular-nums" pointer-events="none">0</text>` +
+        `<text id="home-ring-center-lbl" x="130" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#5A6B64" pointer-events="none">kkal tersisa</text>` +
         `</svg>`;
       names.forEach(n => {
         const g = document.getElementById('home-ring-' + n);
-        g.addEventListener('click', () => addWaterMl(250));
+        const act = n === 'water' ? () => addWaterMl(250) : () => scrollToQuickDrop();
+        g.addEventListener('click', act);
         g.addEventListener('keydown', ev => {
-          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); addWaterMl(250); }
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(); }
         });
       });
       homeRingsBuilt = true;
@@ -4012,8 +4056,8 @@
       const tgtProt = Math.round(Number(nut.targetProt) || 0);
 
       const calRatio = ratioOf(usedCal, allowCal);
-      const GREEN = '#07875A', ORANGE = '#F08C00', RED = '#E5484D', VIOLET = '#7C5CFC', SKY = '#0EA5E9';
-      const calColor = usedCal > allowCal ? RED : (calRatio >= 0.9 ? ORANGE : GREEN);
+      const GREEN = '#07875A', ORANGE = '#F2A900', RED = '#EF6A4C', VIOLET = '#7C5CFC', SKY = '#0EA5E9';
+      const calColor = usedCal > allowCal ? RED : (calRatio >= DAY_NEAR_RATIO ? ORANGE : GREEN);
 
       const rings = [
         { key: 'cal',   ratio: calRatio,                       color: calColor, name: 'Kalori',  used: usedCal,  target: allowCal, unit: 'kkal' },
@@ -4033,11 +4077,13 @@
         if (gB) gB.setAttribute('stop-color', r.color);
         track.setAttribute('stroke', homeRingsPale(r.color, 0.8));
         const pctTxt = Math.round(r.ratio * 100);
-        grp.setAttribute('aria-label', `${r.name}: ${fmt(r.used)} dari ${fmt(r.target)} ${r.unit}, ${pctTxt} persen. Ketuk untuk menambah 250 ml air.`);
+        grp.setAttribute('aria-label', `${r.name}: ${fmt(r.used)} dari ${fmt(r.target)} ${r.unit}, ${pctTxt} persen. ${r.key === 'water' ? 'Ketuk untuk menambah 250 ml air.' : 'Ketuk untuk mencatat makanan.'}`);
 
         const dot = document.getElementById(`home-rings-dot-${r.key}`);
         const done = r.key !== 'cal' && r.target > 0 && r.ratio >= 1;
-        if (dot) { dot.style.backgroundColor = r.color; dot.style.boxShadow = done ? `0 0 0 3px ${homeRingsPale(r.color, 0.75)}` : 'none'; }
+        if (dot) { dot.style.backgroundColor = homeRingsPale(r.color, 0.86); dot.style.color = r.color; dot.style.boxShadow = done ? `0 0 0 3px ${homeRingsPale(r.color, 0.7)}` : 'none'; }
+        const nameEl = document.getElementById(`home-rings-name-${r.key}`);
+        if (nameEl) nameEl.style.color = r.color;
         const val = document.getElementById(`home-rings-val-${r.key}`);
         if (val) val.textContent = fmt(r.used) + (done ? ' ✓' : '');
         const tgt = document.getElementById(`home-rings-tgt-${r.key}`);
@@ -4054,8 +4100,9 @@
       } else {
         num.textContent = '+' + fmt(-diff);
         num.setAttribute('fill', RED);
-        lbl.textContent = 'kkal lewat';
+        lbl.textContent = 'kkal melebihi';
       }
+      renderDateNavigator();
     }
 
     /* ===== Tantangan Mingguan Acak (1-2x / minggu, verifikasi otomatis dari log) ===== */
@@ -4096,7 +4143,11 @@
       cardEl.classList.toggle('hidden', activeDate === todayIso && prog.done);
 
       const badge = prog.met ? 'Selesai ✓' : expired ? 'Hangus' : prog.label;
-      const tone = prog.met ? 'bg-[#DFF7EA] text-[#07875A]' : expired ? 'bg-rose-50 text-rose-700' : 'bg-white text-[#5A6B64] border border-[#E0ECE6]';
+      const accent = q.id === 'day_water_full'
+        ? { fill: '#0EA5E9', soft: '#E0F2FE', text: '#0369A1' }
+        : { fill: '#07875A', soft: '#DFF7EA', text: '#07875A' };
+      const tone = prog.met ? '' : expired ? 'bg-rose-50 text-rose-700' : 'bg-white text-[#5A6B64] border border-[#E0ECE6]';
+      const toneStyle = prog.met ? `background:${accent.soft};color:${accent.text}` : '';
 
       listEl.innerHTML = `
         <div class="bg-[#F4FAF7] border border-[#E0ECE6] rounded-2xl p-3 space-y-2">
@@ -4105,10 +4156,10 @@
               <p class="text-xs sm:text-sm font-extrabold text-[#10231B]">${escapeHTML(q.title)}</p>
               <p class="text-[11px] text-[#5A6B64] mt-0.5">${escapeHTML(q.desc)}</p>
             </div>
-            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${tone}">${escapeHTML(badge)}</span>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${tone}" style="${toneStyle}">${escapeHTML(badge)}</span>
           </div>
           <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#E0ECE6]">
-            <div class="h-full ${expired ? 'bg-[#5A6B64]' : 'bg-[#07875A]'} rounded-full transition-all duration-300" style="width: ${prog.pct}%"></div>
+            <div class="h-full rounded-full transition-all duration-300" style="width: ${prog.pct}%; background:${expired ? '#5A6B64' : accent.fill}"></div>
           </div>
         </div>`;
     }
