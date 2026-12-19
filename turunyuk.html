@@ -353,7 +353,7 @@
               <span class="min-w-0">
                 <span id="home-rings-name-cal" class="block text-sm font-extrabold leading-tight" style="color:#07875A">Kalori</span>
                 <span class="block text-xs text-[#10231B] tabular-nums leading-tight mt-0.5"><span id="home-rings-val-cal" class="font-bold">0</span><span id="home-rings-tgt-cal" class="text-[#5A6B64]">/0</span></span>
-                <span id="home-rings-bonus-cal" class="block text-[11px] font-semibold t-cal leading-tight mt-0.5">Dasar 0 + tambahan 0 kkal</span>
+                <span id="home-rings-bonus-cal" class="hidden text-[11px] font-bold t-cal leading-tight mt-0.5"></span>
               </span>
             </button>
             <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target w-full flex items-center gap-2.5 rounded-xl py-1 px-1 text-left">
@@ -757,21 +757,13 @@
               <label class="block text-xs font-bold text-[#10231B] mb-1">Tinggi Badan (cm)</label>
               <input id="body-height" type="number" placeholder="Contoh: 170" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]" />
             </div>
-            <div class="sm:col-span-2 rounded-xl bg-[#F4FAF7] border border-[#E0ECE6] px-3 py-3">
-              <p class="text-xs font-bold text-[#10231B]">Perhitungan kebutuhan energi harian</p>
-              <p class="text-[11px] text-[#5A6B64] mt-1">BMR Mifflin–St Jeor dikalikan faktor aktivitas pilihanmu. Faktor ini sudah mencakup aktivitas rutin dan olahraga yang biasa dilakukan. Bonus 50% hanya diberikan pada aktivitas tambahan di luar pola rutin tersebut.</p>
-            </div>
-          </div>
-
-          <div class="sm:col-span-2">
-              <label for="body-activity-factor" class="block text-xs font-bold text-[#10231B] mb-1">Faktor aktivitas harian</label>
-              <select id="body-activity-factor" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]">
-                <option value="1.2">1,2 · Sangat ringan / banyak duduk</option>
-                <option value="1.375">1,375 · Ringan / aktivitas ringan rutin</option>
-                <option value="1.55">1,55 · Sedang / cukup aktif</option>
-                <option value="1.725">1,725 · Tinggi / aktif hampir setiap hari</option>
+            <div>
+              <label class="block text-xs font-bold text-[#10231B] mb-1">Aktivitas Sehari-hari</label>
+              <select id="body-act" oninput="previewBody()" class="touch-target w-full bg-[#F4FAF7] border border-[#E0ECE6] rounded-xl px-3 py-2.5 text-sm text-[#10231B] focus:outline-none focus:border-[#07875A]">
+                <option value="1.2">Jarang olahraga (banyak duduk)</option>
+                <option value="1.375">Olahraga ringan 1–3x/minggu</option>
+                <option value="1.55">Olahraga sedang 3–5x/minggu</option>
               </select>
-              <p class="text-[11px] text-[#5A6B64] mt-1">Pilih berdasarkan pola aktivitas rata-rata, termasuk olahraga rutin. Jangan pilih faktor lebih tinggi hanya karena satu hari sangat aktif.</p>
             </div>
           </div>
 
@@ -823,10 +815,10 @@
             <div id="nut-deficit-block" class="space-y-2">
               <div class="flex items-baseline justify-between gap-2">
                 <label for="body-deficit" class="block text-xs font-bold text-[#10231B]">Defisit Kalori Harian</label>
-                <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">500</span> kkal</span>
+                <span class="text-sm font-extrabold text-[#07875A] tabular-nums"><span id="body-deficit-val">650</span> kkal</span>
               </div>
-              <input id="body-deficit" type="range" min="200" max="1000" step="50" value="500" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
-              <div class="flex justify-between text-[11px] font-semibold text-[#5A6B64]"><span>Ringan · 200</span><span>Agresif · 1.000</span></div>
+              <input id="body-deficit" type="range" min="250" max="1000" step="50" value="650" oninput="previewBody()" class="w-full" aria-label="Defisit kalori harian" />
+              <div class="flex justify-between text-[11px] font-semibold text-[#5A6B64]"><span>Santai · 250</span><span>Agresif · 1.000</span></div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -1013,7 +1005,6 @@
      */
 
     const STUDIO_STORAGE_KEY = 'target75_weight_habit_studio_v1';
-    const STUDIO_SCHEMA_VERSION = 2;
     const GEMINI_KEY_STORAGE = 'target75_gemini_api_key';
 
     const RECOMMENDED_GOALS = {
@@ -1045,7 +1036,6 @@
 
     function createInitialState() {
       return {
-        schemaVersion: STUDIO_SCHEMA_VERSION,
         onboardingCompleted: true,
         lastMealAt: null,
         goals: { ...RECOMMENDED_GOALS },
@@ -1076,16 +1066,13 @@
           : DEFAULT_FOOD_PRESETS.map(item => ({ ...item }));
 
         return {
-          schemaVersion: STUDIO_SCHEMA_VERSION,
           onboardingCompleted: Boolean(parsed.onboardingCompleted),
           lastMealAt: typeof parsed.lastMealAt === 'string' ? parsed.lastMealAt : null,
           goals: mergedGoals,
           foodPresets,
           logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {},
           dailyChallenges: parsed.dailyChallenges || {},
-          weeklyQuests: parsed.weeklyQuests || {},
-          // Pertahankan seluruh properti tambahan dari versi aplikasi sebelumnya.
-          ...Object.fromEntries(Object.entries(parsed).filter(([k]) => !['schemaVersion','onboardingCompleted','lastMealAt','goals','foodPresets','logs','dailyChallenges','weeklyQuests'].includes(k)))
+          weeklyQuests: parsed.weeklyQuests || {}
         };
       } catch (err) {
         return createInitialState();
@@ -1094,7 +1081,6 @@
 
     function saveStudioState() {
       try {
-        studioState.schemaVersion = STUDIO_SCHEMA_VERSION;
         localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify(studioState));
         schedulePushSync();
       } catch (err) {
@@ -1189,36 +1175,44 @@
 
     function getUnifiedDayActivities(isoStr) {
       const log = getDayLog(isoStr);
-      const items = (log.activities || []).map((act, idx) => ({
-        type: 'logged',
-        index: idx,
-        name: act.name || 'Aktivitas',
-        source: act.source || 'Catatan Bebas / Manual',
-        burnedKcal: Math.max(0, Number(act.kcal) || 0),
-        // Bonus makan konservatif: 50% dari kalori aktivitas yang dicatat.
-        bonusKcal: act.bonusEligible === true ? Math.round(Math.max(0, Number(act.kcal) || 0) * 0.5) : 0
-      }));
-      return {
-        items,
-        totalBurned: items.reduce((sum, x) => sum + x.burnedKcal, 0),
-        totalBonus: items.reduce((sum, x) => sum + x.bonusKcal, 0)
-      };
+      const unified = [];
+
+      // 1. Aktivitas yang tercatat langsung (Manual, Preset Olahraga, atau Catatan Bebas AI)
+      (log.activities || []).forEach((act, idx) => {
+        const burned = Math.max(0, Number(act.kcal) || 0);
+        unified.push({
+          type: 'logged',
+          index: idx,
+          name: act.name || 'Aktivitas',
+          source: act.source || 'Catatan Bebas / Manual',
+          burnedKcal: burned,
+          bonusKcal: Math.round(burned * 0.5)
+        });
+      });
+
+      const totalBurned = unified.reduce((s, x) => s + x.burnedKcal, 0);
+      const totalBonus = unified.reduce((s, x) => s + x.bonusKcal, 0);
+      return { items: unified, totalBurned, totalBonus };
     }
 
     function getDayNutritionSummary(isoStr) {
       const log = getDayLog(isoStr);
-      const baseCal = Math.max(0, Number(studioState.goals.dailyCalories) || 0);
-      const targetProt = Math.max(0, Number(studioState.goals.dailyProtein) || 0);
+      const baseCal = studioState.goals.dailyCalories;
+      const targetProt = studioState.goals.dailyProtein;
       const actSummary = getUnifiedDayActivities(isoStr);
-      const usedCalories = (log.foods || []).reduce((sum, f) => sum + (Number(f.calories) || 0), 0);
-      const usedProtein = (log.foods || []).reduce((sum, f) => sum + (Number(f.protein) || 0), 0);
+
+      const bonusCal = actSummary.totalBonus;
+      const allowedCalories = baseCal + bonusCal;
+      const usedCalories = log.foods.reduce((sum, f) => sum + (Number(f.calories) || 0), 0);
+      const usedProtein = log.foods.reduce((sum, f) => sum + (Number(f.protein) || 0), 0);
+
       return {
         baseCal,
-        bonusCal: actSummary.totalBonus,
+        bonusCal,
         burnedCal: actSummary.totalBurned,
-        allowedCalories: baseCal + actSummary.totalBonus,
+        allowedCalories,
         usedCalories,
-        remainingCalories: baseCal + actSummary.totalBonus - usedCalories,
+        remainingCalories: allowedCalories - usedCalories,
         targetProt,
         usedProtein,
         remainingProtein: Math.max(0, targetProt - usedProtein)
@@ -1252,30 +1246,25 @@
       return n.usedCalories <= n.allowedCalories;
     }
 
-    function getDailyWeightMean(dateStr) {
-      const log = getDayLog(dateStr);
-      const values = (log.weighIns || []).map(x => Number(x.kg)).filter(x => Number.isFinite(x) && x > 0);
-      if (values.length) return values.reduce((a, b) => a + b, 0) / values.length;
-      const legacy = Number(log.weight);
-      return Number.isFinite(legacy) && legacy > 0 ? legacy : null;
-    }
-
     function computeWeightSeries() {
       const { startDate, startWeight, targetWeight, durationWeeks } = studioState.goals;
-      const totalDays = Math.max(7, (Number(durationWeeks) || 12) * 7);
-      const todayIso = formatDateISO(new Date());
-      const dailyWeights = Object.keys(studioState.logs || {})
-        .filter(dateStr => dateStr <= todayIso)
-        .sort()
-        .map(dateStr => ({ date: dateStr, weight: getDailyWeightMean(dateStr) }))
-        .filter(x => x.weight !== null && Number.isFinite(x.weight) && x.weight > 0);
+      const totalDays = Math.max(7, durationWeeks * 7);
 
-      const series = dailyWeights.map(item => {
+      const sortedWeights = Object.keys(studioState.logs)
+        .sort()
+        .map(dateStr => {
+          const w = getDayLog(dateStr).weight;
+          return w !== null && w > 0 ? { date: dateStr, weight: w } : null;
+        })
+        .filter(Boolean);
+
+      const series = sortedWeights.map(item => {
         const windowStart = addDaysISO(item.date, -6);
-        const windowItems = dailyWeights.filter(x => x.date >= windowStart && x.date <= item.date);
+        const windowItems = sortedWeights.filter(x => x.date >= windowStart && x.date <= item.date);
         const avg7 = windowItems.reduce((acc, cur) => acc + cur.weight, 0) / windowItems.length;
         const dayOffset = diffDaysISO(startDate, item.date);
         const projected = startWeight - ((startWeight - targetWeight) * (Math.max(0, dayOffset) / totalDays));
+
         return {
           date: item.date,
           dayOffset,
@@ -1285,52 +1274,81 @@
         };
       });
 
-      const latest = series.length ? series[series.length - 1] : null;
+      const latest = series.length > 0 ? series[series.length - 1] : null;
       const currentAvg7 = latest ? latest.avg7 : startWeight;
       const diffFromAvg7 = latest ? Number((latest.weight - latest.avg7).toFixed(1)) : 0;
       const remainingToTarget = Number((currentAvg7 - targetWeight).toFixed(1));
       const lostSoFar = Number((startWeight - currentAvg7).toFixed(1));
+
+      // Hitung persentase progres dari data sebenarnya
       const totalJourney = Math.abs(startWeight - targetWeight);
       let progressPct = 0;
       if (totalJourney > 0.05) {
-        const achieved = targetWeight < startWeight ? startWeight - currentAvg7 : currentAvg7 - startWeight;
+        const achieved = targetWeight < startWeight
+          ? (startWeight - currentAvg7)
+          : (currentAvg7 - startWeight);
         progressPct = Math.max(0, Math.min(100, Math.round((achieved / totalJourney) * 100)));
       }
 
-      const targetWeeklyRate = (targetWeight - startWeight) / Math.max(1, Number(durationWeeks) || 12);
+      const targetWeeklyRate = (targetWeight - startWeight) / durationWeeks;
       let actualWeeklyRate = 0;
-      let etaLabel = formatDateID(addDaysISO(startDate, totalDays));
+      let etaLabel = `${formatDateID(addDaysISO(startDate, totalDays))}`;
       let etaSub = `Target durasi ${durationWeeks} minggu`;
+
       if (series.length >= 2) {
-        const first = series[0], last = series[series.length - 1];
+        const first = series[0];
+        const last = series[series.length - 1];
         const spanDays = Math.max(1, diffDaysISO(first.date, last.date));
-        if (spanDays >= 2) actualWeeklyRate = Number((((last.avg7 - first.avg7) / spanDays) * 7).toFixed(2));
+        if (spanDays >= 2) {
+          actualWeeklyRate = Number((((last.avg7 - first.avg7) / spanDays) * 7).toFixed(2));
+        }
       }
+
       if (remainingToTarget <= 0 && targetWeight < startWeight) {
         etaLabel = 'Target Tercapai!';
         etaSub = `Rata-Rata 7H sudah ≤ ${targetWeight} kg`;
       } else if (targetWeight < startWeight && actualWeeklyRate < -0.05) {
         const weeksLeft = Math.max(0, remainingToTarget / Math.abs(actualWeeklyRate));
-        etaLabel = formatDateID(addDaysISO(latest.date, Math.round(weeksLeft * 7)));
+        const baseRefDate = latest ? latest.date : activeDate;
+        const etaDate = addDaysISO(baseRefDate, Math.round(weeksLeft * 7));
+        etaLabel = formatDateID(etaDate);
         etaSub = `Perkiraan ±${weeksLeft.toFixed(1)} minggu lagi`;
       } else if (targetWeight > startWeight && actualWeeklyRate > 0.05) {
         const weeksLeft = Math.max(0, Math.abs(remainingToTarget) / actualWeeklyRate);
-        etaLabel = formatDateID(addDaysISO(latest.date, Math.round(weeksLeft * 7)));
+        const baseRefDate = latest ? latest.date : activeDate;
+        const etaDate = addDaysISO(baseRefDate, Math.round(weeksLeft * 7));
+        etaLabel = formatDateID(etaDate);
         etaSub = `Perkiraan ±${weeksLeft.toFixed(1)} minggu lagi`;
       }
 
-      let consistentDays = 0, elapsedDays = 0;
+      // Hari konsisten = ada makanan tercatat dan tidak melewati batas kalori
+      const todayIsoC = formatDateISO(new Date());
+      let consistentDays = 0;
+      let elapsedDays = 0;
       for (let i = 0; i < totalDays; i++) {
         const dIso = addDaysISO(startDate, i);
-        if (dIso > todayIso) break;
+        if (dIso > todayIsoC) break;
         elapsedDays++;
         if (isGoodCalorieDay(dIso)) consistentDays++;
       }
-      const avgConsistencyPct = elapsedDays ? Math.round((consistentDays / elapsedDays) * 100) : 0;
+      const avgConsistencyPct = elapsedDays > 0 ? Math.round((consistentDays / elapsedDays) * 100) : 0;
+
       return {
-        series, latest, currentAvg7, diffFromAvg7, remainingToTarget, lostSoFar,
-        progressPct, targetWeeklyRate, actualWeeklyRate, etaLabel, etaSub,
-        avgConsistencyPct, consistentDays, elapsedDays, totalDays
+        series,
+        latest,
+        currentAvg7,
+        diffFromAvg7,
+        remainingToTarget,
+        lostSoFar,
+        progressPct,
+        targetWeeklyRate,
+        actualWeeklyRate,
+        etaLabel,
+        etaSub,
+        avgConsistencyPct,
+        consistentDays,
+        elapsedDays,
+        totalDays
       };
     }
 
@@ -1394,8 +1412,6 @@
       if (targetTab === 'progres') {
         renderProgressTab();
       } else if (targetTab === 'profil') {
-        // Pengaturan target selalu berada di Profil > Target, bukan di tab Progres.
-        switchProfilGroup('target');
         renderCustomizationTab();
       }
     }
@@ -2396,7 +2412,6 @@
       const it = scanDraft && scanDraft.items[i];
       if (!it) return;
       if (key === 'name') { it.name = val; return; }
-      if (key === 'bonusEligible') { it.bonusEligible = Boolean(val); updateQuickDropTotal(); return; }
       const n = Math.max(0, parseFloat(String(val).replace(',', '.')) || 0);
       if (key === 'qty') {
         it.qty = n;
@@ -2889,7 +2904,7 @@
             };
           }
 
-          studioState.logs = { ...demoLogs, ...(studioState.logs || {}) };
+          studioState.logs = demoLogs;
           studioState.onboardingCompleted = true;
           activeDate = addDaysISO(startIso, 13);
           saveStudioState();
@@ -2902,7 +2917,6 @@
     function exportBackupJSON() {
       const payload = {
         app: 'Turun Yuk',
-        schemaVersion: STUDIO_SCHEMA_VERSION,
         exportedAt: new Date().toISOString(),
         data: studioState
       };
@@ -2921,42 +2935,29 @@
     function importBackupJSON(event) {
       const file = event.target.files?.[0];
       if (!file) return;
+
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          const incoming = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-          if (!incoming || !incoming.goals || !incoming.logs || typeof incoming.logs !== 'object' || Array.isArray(incoming.logs)) {
-            throw new Error('Struktur JSON tidak sesuai atau data log tidak valid.');
+          const incoming = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+          if (!incoming.goals || typeof incoming.logs !== 'object') {
+            throw new Error('Struktur JSON tidak sesuai.');
           }
-          const cleanLogs = {};
-          for (const [date, raw] of Object.entries(incoming.logs)) {
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
-            cleanLogs[date] = {
-              ...raw,
-              foods: Array.isArray(raw.foods) ? raw.foods : [],
-              activities: Array.isArray(raw.activities) ? raw.activities : [],
-              weighIns: Array.isArray(raw.weighIns) ? raw.weighIns : []
-            };
-          }
+
           studioState = {
-            ...createInitialState(),
-            ...incoming,
-            schemaVersion: STUDIO_SCHEMA_VERSION,
-            onboardingCompleted: incoming.onboardingCompleted !== false,
+            onboardingCompleted: true,
             lastMealAt: typeof incoming.lastMealAt === 'string' ? incoming.lastMealAt : null,
             goals: { ...RECOMMENDED_GOALS, ...incoming.goals },
-            foodPresets: Array.isArray(incoming.foodPresets) && incoming.foodPresets.length
+            foodPresets: Array.isArray(incoming.foodPresets) && incoming.foodPresets.length > 0
               ? incoming.foodPresets
               : DEFAULT_FOOD_PRESETS.map(item => ({ ...item })),
-            logs: cleanLogs,
-            dailyChallenges: incoming.dailyChallenges && typeof incoming.dailyChallenges === 'object' ? incoming.dailyChallenges : {},
-            weeklyQuests: incoming.weeklyQuests && typeof incoming.weeklyQuests === 'object' ? incoming.weeklyQuests : {}
+            logs: incoming.logs
           };
           activeDate = computeInitialActiveDate();
           saveStudioState();
           renderAll();
-          showToast('Data cadangan berhasil dipulihkan, termasuk tantangan dan pengaturan.', 'success');
+          showToast('Data cadangan JSON berhasil dipulihkan!', 'success');
         } catch (err) {
           showToast(`Gagal import JSON: ${err.message}`, 'error');
         } finally {
@@ -2965,8 +2966,6 @@
       };
       reader.readAsText(file);
     }
-
-    
 
     function confirmResetStudioData() {
       openConfirm(
@@ -3249,8 +3248,7 @@
             <button type="button" onclick="qdRemove(${i})" aria-label="Hapus baris" class="touch-target shrink-0 w-9 h-9 rounded-lg text-[#E5484D] hover:bg-[#F4FAF7] text-lg font-bold leading-none">×</button>
           </div>`;
         if (isAct) {
-          h += `<div><label class="${QD_LBL}">Kkal terbakar (estimasi)</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>
-            <label class="flex items-start gap-2 text-[11px] text-[#5A6B64] leading-relaxed"><input type="checkbox" ${it.bonusEligible === true ? 'checked' : ''} onchange="qdItem(${i}, 'bonusEligible', this.checked)" class="mt-0.5"> <span><b class="text-[#10231B]">Aktivitas tambahan di luar rutinitas</b><br>Centang hanya jika sesi ini memang di luar aktivitas/olahraga rutin yang sudah tercakup faktor aktivitas. Bonus makan 50% akan dihitung.</span></label>`;
+          h += `<div><label class="${QD_LBL}">Kkal terbakar</label><input id="qd-cal-${i}" type="number" inputmode="numeric" value="${it.cal}" oninput="qdItem(${i}, 'cal', this.value)" class="${QD_INP}"></div>`;
         } else {
           h += `<div class="grid grid-cols-3 gap-2">
             <div><label class="${QD_LBL}">Porsi</label><input type="number" step="0.5" min="0" inputmode="decimal" value="${it.qty}" oninput="qdItem(${i}, 'qty', this.value)" class="${QD_INP}"></div>
@@ -3282,10 +3280,7 @@
       });
       const parts = [];
       if (quickDropDraft.items.some(it => it.kind === 'food')) parts.push(`Makanan: ${fc.toLocaleString('id-ID')} kkal • ${fp} g protein`);
-      if (quickDropDraft.items.some(it => it.kind === 'activity')) {
-        const bonus = quickDropDraft.items.filter(it => it.kind === 'activity' && it.bonusEligible === true).reduce((sum, it) => sum + Math.round((Number(it.cal) || 0) * 0.5), 0);
-        parts.push(`Aktivitas: -${ac.toLocaleString('id-ID')} kkal • bonus tambahan ${bonus.toLocaleString('id-ID')} kkal`);
-      }
+      if (quickDropDraft.items.some(it => it.kind === 'activity')) parts.push(`Olahraga: -${ac.toLocaleString('id-ID')} kkal`);
       el.textContent = parts.join('  |  ');
     }
 
@@ -3300,7 +3295,6 @@
       const it = quickDropDraft && quickDropDraft.items[i];
       if (!it) return;
       if (key === 'name') { it.name = val; return; }
-      if (key === 'bonusEligible') { it.bonusEligible = Boolean(val); updateQuickDropTotal(); return; }
       const n = Math.max(0, parseFloat(String(val).replace(',', '.')) || 0);
       if (key === 'qty') {
         it.qty = n;
@@ -3363,7 +3357,7 @@
         if (!name && !(it.cal > 0) && !(it.prot > 0)) return;
         const nm = name || 'Catatan';
         if (it.kind === 'activity') {
-          log.activities.push({ name: nm, kcal: it.cal, source: 'Catat Instan', bonusEligible: it.bonusEligible === true });
+          log.activities.push({ name: nm, kcal: it.cal, source: 'Catat Instan' });
           summaryParts.push(`${nm} (-${it.cal} kkal)`);
         } else {
           log.foods.push({ name: nm, calories: it.cal, protein: it.prot, qty: it.qty || 1, at: mealStamp() });
@@ -3405,24 +3399,11 @@
     }
 
     function getCurrentWeight() {
-      const today = formatDateISO(new Date());
-      const from = addDaysISO(today, -6);
-      let values = Object.keys(studioState.logs || {})
-        .filter(date => date >= from && date <= today)
-        .map(date => getDailyWeightMean(date))
-        .filter(x => x !== null && Number.isFinite(x) && x > 0);
-      // Jika tidak ada timbang dalam 7 hari terakhir, gunakan maksimal 7 hari timbang terbaru
-      // agar target kalori tidak tiba-tiba kembali memakai berat awal program.
-      if (!values.length) {
-        values = Object.keys(studioState.logs || {}).filter(date => date <= today).sort().slice(-7)
-          .map(date => getDailyWeightMean(date))
-          .filter(x => x !== null && Number.isFinite(x) && x > 0);
-      }
-      if (!values.length) return Number(studioState.goals.startWeight) || 75;
-      return values.reduce((sum, value) => sum + value, 0) / values.length;
+      const L = studioState.logs || {};
+      const ks = Object.keys(L).filter(k => L[k] && L[k].weight != null && !isNaN(L[k].weight)).sort().slice(-7);
+      if (!ks.length) return Number(studioState.goals.startWeight) || 75;
+      return ks.reduce((a, k) => a + Number(L[k].weight), 0) / ks.length;
     }
-
-    
 
     function calcAgeFromBirthDate(birthDateIso) {
       if (!birthDateIso) return 0;
@@ -3448,30 +3429,21 @@
       const g = Object.assign({}, studioState.goals, o || {}), w = getCurrentWeight();
       const computedAge = g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0);
       const h = Number(g.heightCm), ok = !!g.sex && computedAge >= 14 && h >= 120;
-      let bmr;
+      let bmr = null, maint;
       if (ok) {
         bmr = 10 * w + 6.25 * h - 5 * computedAge + (g.sex === 'L' ? 5 : -161);
+        maint = bmr * (Number(g.activity) || 1.375);
       } else {
-        // Estimasi kasar sementara; lengkapi profil untuk estimasi Mifflin-St Jeor.
-        bmr = w * 22;
+        maint = w * 30;
       }
-      // Faktor aktivitas (PAL) berasal dari profil dan mencakup aktivitas rutin.
-      // Hanya aktivitas tambahan yang ditandai eksplisit yang mendapat bonus 50%.
-      const activityFactor = [1.2, 1.375, 1.55, 1.725].includes(Number(g.activity)) ? Number(g.activity) : 1.375;
-      const maint = bmr * activityFactor;
       const r50 = x => Math.round(x / 50) * 50;
-      const rawDef = Number(g.deficit);
-      const def = Math.min(1000, Math.max(200, Number.isFinite(rawDef) && rawDef > 0 ? rawDef : 500));
-      // Batas minimum adalah pagar awal berdasarkan jenis kelamin, bukan target universal.
-      // Jika jenis kelamin belum diisi, gunakan pagar sementara 1.500 dan tampilkan peringatan.
-      const min = g.sex === 'P' ? 1200 : 1500;
-      const requestedCal = r50(maint - def);
-      const cal = Math.max(min, requestedCal);
+      const def = Number(g.deficit) || 650;
+      const min = g.sex === 'P' ? 1200 : g.sex === 'L' ? 1500 : 1400;
       return {
-        w, bmr: r50(bmr), ok, age: computedAge,
-        activityFactor, maint: r50(maint),
-        def, min, requestedCal, minApplied: requestedCal < min,
-        cal,
+        w, bmr, ok, age: computedAge,
+        maint: r50(maint),
+        def, min,
+        cal: Math.max(min, r50(maint - def)),
         prot: Math.round(w * 1.4 / 5) * 5,
         water: Math.round(w * 35 / 100) / 10
       };
@@ -3498,9 +3470,9 @@
         birthDate,
         age,
         heightCm: Number(document.getElementById('body-height').value) || 0,
-        activity: Number(document.getElementById('body-activity-factor').value) || 1.375,
+        activity: Number(document.getElementById('body-act').value) || 1.375,
         autoTargets: document.getElementById('body-auto').checked,
-        deficit: Number(document.getElementById('body-deficit').value) || 500
+        deficit: Number(document.getElementById('body-deficit').value) || 650
       };
     }
 
@@ -3511,9 +3483,9 @@
         document.getElementById('cust-protein').value = t.prot;
       }
       document.getElementById('body-result').innerHTML =
-        (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Estimasi sementara. Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan agar perhitungan lebih tepat. Batas minimum 1.500 kkal sementara dipakai sampai jenis kelamin diisi.</p>') +
-        `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}<br>` +
-`BMR perkiraan: <b>${t.bmr} kkal</b> • Maintenance (×${String(t.activityFactor).replace('.', ',')}): <b>${t.maint} kkal</b><br>Defisit pilihan: <b>${t.def} kkal</b> • Defisit aktual: <b>${Math.max(0, t.maint - t.cal)} kkal</b><br>Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
+        (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan untuk perhitungan metabolisme yang lebih tepat.</p>') +
+        `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}${t.bmr ? ' • Metabolisme dasar ' + Math.round(t.bmr) + ' kkal' : ''}<br>` +
+        `Kalori maintenance: <b>${t.maint} kkal</b> • Batas makan: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="t-prot">${t.prot} g</b> • Kebutuhan air: <b class="t-water">${t.water} liter/hari</b>` +
         '';
       renderDeficitEstimate(v, t);
@@ -3562,8 +3534,8 @@
       document.getElementById('cust-calories').disabled = auto;
       document.getElementById('cust-protein').disabled = auto;
       document.getElementById('nut-mode-hint').textContent = auto
-        ? 'Dihitung dari estimasi kebutuhan harian (BMR × 1,2), lalu dikurangi defisit pilihan. Bonus olahraga 50% ditambahkan terpisah.'
-        : 'Isi sendiri batas kalori dan protein. Bonus olahraga 50% tetap ditambahkan terpisah.';
+        ? 'Dihitung dari profilmu: kebutuhan kalori dikurangi defisit. Angkanya ikut berubah saat berat badanmu berubah.'
+        : 'Isi sendiri batas kalori dan protein. Angka tidak berubah otomatis.';
       previewBody();
     }
 
@@ -3575,8 +3547,8 @@
       document.getElementById('body-sex').value = g.sex || '';
       document.getElementById('body-birthdate').value = g.birthDate || '';
       document.getElementById('body-height').value = g.heightCm || '';
-      document.getElementById('body-activity-factor').value = String([1.2,1.375,1.55,1.725].includes(Number(g.activity)) ? Number(g.activity) : 1.375);
-      document.getElementById('body-deficit').value = String(Number(g.deficit) || 500);
+      document.getElementById('body-act').value = String(g.activity || 1.375);
+      document.getElementById('body-deficit').value = String(Number(g.deficit) || 650);
       updateAgeBadge(g.birthDate ? calcAgeFromBirthDate(g.birthDate) : (Number(g.age) || 0));
       setNutritionMode(g.autoTargets !== false);
     }
@@ -4122,9 +4094,9 @@
       const bonusEl = document.getElementById('home-rings-bonus-cal');
       if (bonusEl) {
         const b = Math.round(Number(nut.bonusCal) || 0);
-        bonusEl.textContent = `Dasar ${fmt(nut.baseCal)} + tambahan ${fmt(b)} kkal`;
-        bonusEl.classList.remove('hidden');
-        bonusEl.classList.add('block');
+        bonusEl.textContent = b > 0 ? `termasuk +${fmt(b)} dari olahraga` : '';
+        bonusEl.classList.toggle('hidden', b <= 0);
+        bonusEl.classList.toggle('block', b > 0);
       }
       const num = document.getElementById('home-ring-center-num');
       const lbl = document.getElementById('home-ring-center-lbl');
