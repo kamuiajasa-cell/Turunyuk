@@ -353,7 +353,7 @@
               <span class="min-w-0">
                 <span id="home-rings-name-cal" class="block text-sm font-extrabold leading-tight" style="color:#07875A">Kalori</span>
                 <span class="block text-xs text-[#10231B] tabular-nums leading-tight mt-0.5"><span id="home-rings-val-cal" class="font-bold">0</span><span id="home-rings-tgt-cal" class="text-[#5A6B64]">/0</span></span>
-                <span id="home-rings-bonus-cal" class="hidden text-[11px] font-bold t-cal leading-tight mt-0.5"></span>
+                <span id="home-rings-bonus-cal" class="block text-[11px] font-semibold t-cal leading-tight mt-0.5">Dasar 0 + tambahan 0 kkal</span>
               </span>
             </button>
             <button type="button" onclick="scrollToQuickDrop()" class="home-rings-col touch-target w-full flex items-center gap-2.5 rounded-xl py-1 px-1 text-left">
@@ -1394,6 +1394,8 @@
       if (targetTab === 'progres') {
         renderProgressTab();
       } else if (targetTab === 'profil') {
+        // Pengaturan target selalu berada di Profil > Target, bukan di tab Progres.
+        switchProfilGroup('target');
         renderCustomizationTab();
       }
     }
@@ -4120,9 +4122,9 @@
       const bonusEl = document.getElementById('home-rings-bonus-cal');
       if (bonusEl) {
         const b = Math.round(Number(nut.bonusCal) || 0);
-        bonusEl.textContent = b > 0 ? `termasuk +${fmt(b)} dari olahraga` : '';
-        bonusEl.classList.toggle('hidden', b <= 0);
-        bonusEl.classList.toggle('block', b > 0);
+        bonusEl.textContent = `Dasar ${fmt(nut.baseCal)} + tambahan ${fmt(b)} kkal`;
+        bonusEl.classList.remove('hidden');
+        bonusEl.classList.add('block');
       }
       const num = document.getElementById('home-ring-center-num');
       const lbl = document.getElementById('home-ring-center-lbl');
