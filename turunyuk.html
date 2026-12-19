@@ -3491,7 +3491,7 @@
       document.getElementById('body-result').innerHTML =
         (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Estimasi sementara. Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan agar perhitungan lebih tepat. Batas minimum 1.500 kkal sementara dipakai sampai jenis kelamin diisi.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}<br>` +
-`BMR perkiraan: <b>${t.bmr} kkal</b> • Kebutuhan harian dasar (×1,2): <b>${t.maint} kkal</b><br>Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b>` +
+`BMR perkiraan: <b>${t.bmr} kkal</b> • Kebutuhan harian dasar (×1,2): <b>${t.maint} kkal</b><br>Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="t-prot">${t.prot} g</b> • Kebutuhan air: <b class="t-water">${t.water} liter/hari</b>` +
         '';
       renderDeficitEstimate(v, t);
