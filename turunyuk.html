@@ -3298,6 +3298,7 @@
       const it = quickDropDraft && quickDropDraft.items[i];
       if (!it) return;
       if (key === 'name') { it.name = val; return; }
+      if (key === 'bonusEligible') { it.bonusEligible = Boolean(val); updateQuickDropTotal(); return; }
       const n = Math.max(0, parseFloat(String(val).replace(',', '.')) || 0);
       if (key === 'qty') {
         it.qty = n;
@@ -3360,7 +3361,7 @@
         if (!name && !(it.cal > 0) && !(it.prot > 0)) return;
         const nm = name || 'Catatan';
         if (it.kind === 'activity') {
-          log.activities.push({ name: nm, kcal: it.cal, source: 'Catat Instan' });
+          log.activities.push({ name: nm, kcal: it.cal, source: 'Catat Instan', bonusEligible: it.bonusEligible === true });
           summaryParts.push(`${nm} (-${it.cal} kkal)`);
         } else {
           log.foods.push({ name: nm, calories: it.cal, protein: it.prot, qty: it.qty || 1, at: mealStamp() });
@@ -3510,7 +3511,7 @@
       document.getElementById('body-result').innerHTML =
         (t.ok ? '' : '<p class="text-[#F08C00] font-semibold mb-1">Estimasi sementara. Lengkapi jenis kelamin, tanggal lahir, dan tinggi badan agar perhitungan lebih tepat. Batas minimum 1.500 kkal sementara dipakai sampai jenis kelamin diisi.</p>') +
         `Berat acuan: <b>${t.w.toFixed(1)} kg</b>${t.age > 0 ? ' • Umur ' + t.age + ' th' : ''}<br>` +
-`BMR perkiraan: <b>${t.bmr} kkal</b> • Kebutuhan harian dasar (×1,2): <b>${t.maint} kkal</b><br>Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
+`BMR perkiraan: <b>${t.bmr} kkal</b> • Maintenance (×${String(t.activityFactor).replace('.', ',')}): <b>${t.maint} kkal</b><br>Defisit pilihan: <b>${t.def} kkal</b> • Defisit aktual: <b>${Math.max(0, t.maint - t.cal)} kkal</b><br>Batas makan dasar: <b class="t-cal">${t.cal} kkal/hari</b><br>` +
         `Target protein: <b class="t-prot">${t.prot} g</b> • Kebutuhan air: <b class="t-water">${t.water} liter/hari</b>` +
         '';
       renderDeficitEstimate(v, t);
