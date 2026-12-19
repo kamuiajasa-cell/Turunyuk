@@ -3065,7 +3065,7 @@
         const n = seg.match(/(\d+(?:[.,]\d+)?)/);
         if (n) q = parseFloat(n[1].replace(',', '.'));
         else for (const wd in NUM_W) if (seg.includes(wd)) q = NUM_W[wd];
-        out.push({ kind: 'food', name: k.charAt(0).toUpperCase() + k.slice(1), qty: q, calories: Math.round(FOOD_DB[k][0] * q), protein: Math.round(FOOD_DB[k][1] * q * 10) / 10 });
+        out.push({ kind: 'food', name: k.charAt(0).toUpperCase() + k.slice(1), qty: q, calories: FOOD_DB[k][0], protein: FOOD_DB[k][1] });
       });
       return out;
     }
