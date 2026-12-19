@@ -764,6 +764,7 @@
                 <option value="1.375">Olahraga ringan 1–3x/minggu</option>
                 <option value="1.55">Olahraga sedang 3–5x/minggu</option>
               </select>
+              <p class="text-[11px] text-[#5A6B64] mt-1">Faktor ini sudah memperhitungkan olahraga rutin. Catatan olahraga hanya untuk riwayat, tidak menambah jatah makan agar kalori tidak terhitung dua kali.</p>
             </div>
           </div>
 
@@ -3391,10 +3392,17 @@
     function getCurrentWeight() {
       const today = formatDateISO(new Date());
       const from = addDaysISO(today, -6);
-      const values = Object.keys(studioState.logs || {})
+      let values = Object.keys(studioState.logs || {})
         .filter(date => date >= from && date <= today)
         .map(date => getDailyWeightMean(date))
         .filter(x => x !== null && Number.isFinite(x) && x > 0);
+      // Jika tidak ada timbang dalam 7 hari terakhir, gunakan maksimal 7 hari timbang terbaru
+      // agar target kalori tidak tiba-tiba kembali memakai berat awal program.
+      if (!values.length) {
+        values = Object.keys(studioState.logs || {}).filter(date => date <= today).sort().slice(-7)
+          .map(date => getDailyWeightMean(date))
+          .filter(x => x !== null && Number.isFinite(x) && x > 0);
+      }
       if (!values.length) return Number(studioState.goals.startWeight) || 75;
       return values.reduce((sum, value) => sum + value, 0) / values.length;
     }
